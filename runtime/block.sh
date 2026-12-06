@@ -39,7 +39,7 @@ else
   rsync -a --exclude acquired --exclude runs "$NS/" "$WS/genome/"
 fi
 chmod -R a-w "$WS/genome"
-NUCLEUS=$(cd "$WS" && ls genome/genesis.hmd genome/genome.hmd 2>/dev/null | head -1)
+if [[ -f "$WS/genome/genome.hmd" ]]; then NUCLEUS=genome/genome.hmd; else NUCLEUS=genome/genesis.hmd; fi
 
 # What it learned so far in this generation, writable.
 mkdir -p "$WS/self"; cp -R "$NS/acquired" "$WS/self/acquired"
@@ -132,5 +132,5 @@ if [[ "$STATUS" != void-usage-allowance ]]; then
   git -C "$HIVE" commit -q -m "$ORG g$GEN: block $STAMP, $STATUS, successor $SUCCESSOR"
   git -C "$HIVE" tag "$TAG"
 fi
-rm -rf "$WS"
+chmod -R u+w "$WS"; rm -rf "$WS"
 echo "$ORG g$GEN $STATUS successor=$SUCCESSOR $RECORD"

@@ -1,0 +1,29 @@
+---
+uri: hive/genes/hive/integrity/validity/homeostasis/contract
+tags: [gene]
+gene:
+    name: homeostasis
+    domain: hive
+    category: integrity
+    function: validity
+    summary: Nothing invalid enters the hive
+    explains: hive/meta/concepts/card
+---
+
+# Homeostasis
+
+Nothing invalid enters the hive. The idea is explained in [[meta/concepts/card]]; this card states it as a
+contract, and [[genes/hive/integrity/validity/homeostasis/expression|its expression]] realizes it.
+
+## Terms
+
+- A file is *valid* when it is a card (`.hmd`), its front matter parses, and `hmd lint` accepts it.
+
+## Contract
+
+1. Every file committed to the hive is valid.
+2. No generation is sealed while a file in it is invalid.
+
+## Source
+
+The first attempt's learnings, on ada's invalid lesson cards.

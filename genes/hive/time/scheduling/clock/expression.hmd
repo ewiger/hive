@@ -1,0 +1,71 @@
+---
+uri: hive/genes/hive/time/scheduling/clock/expression
+tags: [gene, expression, status/draft]
+gene:
+    name: clock
+---
+
+# Clock: expression
+
+How [[genes/hive/time/scheduling/clock/contract|the Clock contract]] is realized: as a query that says who is waiting, and the prompt parts for whoever plays the clock and for whoever it wakes. It reads the files of [[genes/hive/communication/messaging/bus/expression|the bus]].
+
+## Waiting
+
+```hql#eval id=waiting
+// One row for each entry an actor is waiting on: an entry addressed to it
+// that it has not read, or a task addressed to it that no entry closes.
+// The clock wakes the actors named here, and no other.
+type BusEntry = { id: String, to: List<String>, kind: String, closes: String }
+type BusFile = { actor: String, read: List<String>, entries: List<BusEntry> }
+type Sent = { id: String, author: String, to: List<String>, kind: String, closes: String }
+type Reader = { name: String, read: List<String> }
+files = cards
+    | filter(c => c.path | starts_with("biomes/hive/bus/"))
+    | map(c => (c.header.bus | BusFile))
+sent = files
+    | flat_map(f => f.entries | map(e => {id: e.id, author: f.actor, to: e.to, kind: e.kind, closes: e.closes}))
+    | Sent
+readers = files | map(f => {name: f.actor, read: f.read}) | Reader
+closed = sent | map(e => e.closes)
+readers
+    | flat_map(r => sent
+        | filter(e => e.to | contains(r.name))
+        | filter(e => not (r.read | contains(e.id)) or (e.kind == "task" and not (closed | contains(e.id))))
+        | map(e => {actor: r.name, entry: e.id, kind: e.kind, from: e.author}))
+    | Table(columns = ["actor", "entry", "kind", "from"])
+```
+
+## Prompt parts
+
+### Tick
+
+You are the hive's clock. On each tick:
+
+1. Run the Waiting query: `hql render --cell waiting --emit after genes/hive/time/scheduling/clock/expression.hmd`, and read the table from the output. Do not write the output back into the card.
+2. If the table is empty, the tick ends: wake no one.
+3. For each actor in the table that is an agent or an organism, start one session with the Waking part below, filled with that actor's rows and the session's minutes. Wake no actor that is not in the table.
+4. For each actor in the table that is a person, start nothing. Tell the person which entries wait for them.
+5. Stop each session when its minutes are over, whether or not its work is finished. What it did not close stays in the table for the next tick.
+
+The minutes of a session, how many sessions a task may take, and when a generation ends and is sealed come from the hive's [[meta/concepts/protocol|protocol]]. While no protocol card exists, the person who starts the tick states the minutes, and the clock does not end or seal a generation.
+
+- Kept: the table names `ada` with the task `yy-1`. The clock starts one session for Ada, with that row, and none for Bob.
+- Broken: the table is empty and the clock wakes Ada to see whether she has anything to do.
+
+### Waking
+
+You are `<name>`. The clock woke you because these entries wait for you:
+
+`<rows of the Waiting table for this actor>`
+
+You have `<minutes>` minutes. Read each entry and act on it. Before the time is over, record in your own file what you read and what you did, so that the next tick finds only what is still open.
+
+## Editing
+
+- Fill `<name>`, the rows and `<minutes>` at each waking. Do not edit the stored parts.
+- Follow the Waking part with the [[genes/hive/communication/messaging/bus/expression#Bus|Bus part]], then with the prompt of the actor's own runtime.
+- The Tick part is the whole prompt of the clock. It is used alone.
+
+## Validation
+
+Not validated in the hive: no actor has a file on the bus yet, so the query returns nothing. On a test store with three files it named an actor with a read but unclosed task and an actor with an unread note, and left out an actor whose task was read and closed. The second clause of the contract cannot be met until the protocol is a card.

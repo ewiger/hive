@@ -1,0 +1,26 @@
+---
+uri: hive/genes/hive/governance/conventions/meta-work/contract
+tags: [gene]
+gene:
+    name: meta-work
+    domain: hive
+    category: governance
+    function: conventions
+    summary: Conventions, checks and reviews are the hive's own work
+    explains: hive/meta/concepts/meta-work
+---
+
+# Meta-work
+
+Conventions, checks and reviews are the hive's own work. The idea is explained in [[meta/concepts/meta-work]]; this card states it as a
+contract, and [[genes/hive/governance/conventions/meta-work/expression|its expression]] realizes it.
+
+## Contract
+
+1. A convention is written once, as a card, and applied without asking.
+2. A relay of an entry carries exactly what the entry says: nothing added, nothing removed.
+3. A review has a scope fixed before it starts, and ends: it does not extend its own scope.
+
+## Source
+
+The first attempt's learnings, on churned decisions, relaying and review loops.

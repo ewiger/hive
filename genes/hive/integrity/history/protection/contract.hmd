@@ -1,0 +1,29 @@
+---
+uri: hive/genes/hive/integrity/history/protection/contract
+tags: [gene]
+gene:
+    name: protection
+    domain: hive
+    category: integrity
+    function: history
+    summary: Keeps sealed history from being rewritten
+    explains: hive/meta/concepts/sealing
+---
+
+# Protection
+
+Keeps sealed history from being rewritten. The idea is explained in [[meta/concepts/sealing]]; this card states it as a
+contract, and [[genes/hive/integrity/history/protection/expression|its expression]] realizes it.
+
+## Terms
+
+- A generation is *sealed* by a tag naming a commit.
+
+## Contract
+
+1. A tag that seals a generation is never moved or deleted.
+2. No commit reachable from such a tag is rewritten.
+
+## Source
+
+The hive-runtime concept.

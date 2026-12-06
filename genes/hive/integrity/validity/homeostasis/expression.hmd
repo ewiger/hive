@@ -1,0 +1,21 @@
+---
+uri: hive/genes/hive/integrity/validity/homeostasis/expression
+tags: [gene, expression]
+gene:
+    name: homeostasis
+---
+
+# Homeostasis: expression
+
+How [[genes/hive/integrity/validity/homeostasis/contract|the Homeostasis contract]] is realized.
+
+```hql#eval id=not_cards
+// Files the vault holds that are not cards. Expressed when empty.
+// Cards whose front matter does not parse are skipped by the loader with a
+// warning; `hmd lint` covers them once it runs again.
+cards | filter(c => c.format != "Hmd") | map(c => c.path)
+```
+<!-- hql:output id=not_cards hash=43b2b36c15cf status=ok -->
+- biomes/hive/environment/internal/agents/ada/g1/runtime/session.md
+- biomes/hive/environment/internal/agents/ada/g2/runtime/session.md
+<!-- /hql:output -->

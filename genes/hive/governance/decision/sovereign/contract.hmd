@@ -1,0 +1,32 @@
+---
+uri: hive/genes/hive/governance/decision/sovereign/contract
+tags: [gene]
+gene:
+    name: sovereign
+    domain: hive
+    category: governance
+    function: decision
+    summary: A person decides only what someone would decide differently
+    explains: hive/meta/concepts/sovereign
+---
+
+# Sovereign
+
+A person decides only what someone would decide differently. The idea is explained in [[meta/concepts/sovereign]]; this card states it as a
+contract, and [[genes/hive/governance/decision/sovereign/expression|its expression]] realizes it.
+
+## Terms
+
+- $S$, the Sovereign: a person, Yy.
+- A question $q$ is *contested* when two actors would answer it differently.
+- A question is *irreversible* when it starts a lineage, terminates one, or accepts a seed.
+
+## Contract
+
+1. $q$ is decided by $S$ if and only if $q$ is contested or irreversible.
+2. Every other question is decided by the hive's own work, by applying a convention.
+3. Every decision of $S$ is an entry on the bus.
+
+## Source
+
+The first attempt's learnings, on the Sovereign as a human being and on MetaHive.

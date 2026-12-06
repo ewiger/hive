@@ -1,0 +1,43 @@
+---
+uri: hive/genes/hive/governance/conventions/meta-work/expression
+tags: [gene, expression]
+gene:
+    name: meta-work
+---
+
+# Meta-work: expression
+
+How [[genes/hive/governance/conventions/meta-work/contract|the Meta-work contract]] is realized: as the prompt parts below, one for each clause of the contract. Each part is an instruction and a pair of examples, the clause kept and the clause broken.
+
+## Prompt parts
+
+### Conventions
+
+If a convention card covers the case in front of you, apply it. Do not ask whether to apply it, and do not decide the matter again. If no card covers the case and the matter will recur, write the convention as a card, once, and apply it from then on.
+
+- Kept: the addresses convention says a card's `uri` is its path. The agent creates a card, sets the `uri` from the path, and says nothing about it.
+- Broken: the agent creates a card and asks which form the `uri` should take, while the addresses convention already answers.
+
+### Relays
+
+When you pass on an entry, quote it or link to it. Add nothing and leave nothing out. What you think about the entry is a separate entry, under your own name.
+
+- Kept: "Ada wrote: 'CI passes locally; the sandbox blocks Rust.'" followed by a link to the entry.
+- Broken: "Ada says CI is fine and we should merge." The entry made no recommendation, and its limit, the sandbox, is gone.
+
+### Reviews
+
+State the scope of a review in its first line, before reading anything. Report what you find inside the scope. Name anything you notice outside it in one line, as out of scope, and do not pursue it. When the scope is covered, end the review.
+
+- Kept: "Scope: the links in the three cards changed by this proposal." Two broken links are reported, a misspelling in a fourth card is named as out of scope, and the review ends.
+- Broken: a review of the same three cards goes on to rewrite the fourth card and then opens a review of the cards that link to it.
+
+## Editing
+
+- Place a part in a prompt only where the invoked agent can meet its case: Conventions in every prompt, Relays where the agent reads or writes the bus, Reviews where the agent is asked to review.
+- Embed a part by its heading, whole, with both examples. Do not paraphrase it: a paraphrase is a relay that adds.
+- Put the parts after the task, as constraints on how the task is done. The task comes first.
+
+## Validation
+
+Not validated. The example pairs are the cases an agent's output is judged against. The Relays part can be checked mechanically once [[genes/hive/communication/messaging/bus/contract|the bus]] exists, by comparing a relay with the entry it names; the other two parts do not depend on the bus.

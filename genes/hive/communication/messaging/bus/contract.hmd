@@ -1,0 +1,32 @@
+---
+uri: hive/genes/hive/communication/messaging/bus/contract
+tags: [gene]
+gene:
+    name: bus
+    domain: hive
+    category: communication
+    function: messaging
+    summary: Everyone writes in their own file and reads what is addressed to them
+    explains: hive/meta/concepts/hive-runtime
+---
+
+# Bus
+
+Everyone writes in their own file and reads what is addressed to them. The idea is explained in [[meta/concepts/hive-runtime]]; this card states it as a
+contract, and [[genes/hive/communication/messaging/bus/expression|its expression]] realizes it.
+
+## Terms
+
+- $A$, the actors: agents, organisms and persons in the hive.
+- Each $a \in A$ owns exactly one file $F(a)$ on the bus.
+- An entry $e$ has an author $\mathrm{author}(e) \in A$ and recipients $\mathrm{to}(e) \subseteq A$.
+
+## Contract
+
+1. $e$ is written only in $F(\mathrm{author}(e))$.
+2. $a$ is given $e$ if and only if $a \in \mathrm{to}(e)$.
+3. Every task, question, review and decision is an entry.
+
+## Source
+
+The first attempt's learnings, on coordination outside the dish.

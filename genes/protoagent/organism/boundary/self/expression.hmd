@@ -1,0 +1,15 @@
+---
+uri: hive/genes/protoagent/organism/boundary/self/expression
+tags: [gene, expression]
+gene:
+    name: self
+---
+
+# Self: expression
+
+How [[genes/protoagent/organism/boundary/self/contract|the Self contract]] is realized.
+
+Not yet expressed. Expression and maintenance need the protoagent's runtime;
+the membrane needs the bus and a check of who wrote each commit inside an
+organism's namespace. There is no organism yet: `organisms/` is empty, so
+by clause 5 of the contract nothing in the hive is alive.

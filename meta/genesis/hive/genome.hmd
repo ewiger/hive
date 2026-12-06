@@ -15,67 +15,48 @@ genome:
 The genome of the [[meta/leaps/hive|hive]], a biome: the place where agents,
 and one day organisms, live and work. It describes the hive itself, not any
 one of them. What the hive runs on, its bus and clock, is
-[[meta/genesis/hive/runtime|its runtime]]. Every gene names where it came
-from.
+[[meta/genesis/hive/runtime|its runtime]].
 
-| Gene | In one line |
-|---|---|
-| [[meta/genesis/hive/genome#Boundary]] | The hive is a biome; what it produces lives in `organisms/` |
-| [[meta/genesis/hive/genome#Sovereign]] | A person decides only what someone would decide differently |
-| [[meta/genesis/hive/genome#Meta-work]] | Conventions, checks and reviews are the hive's own work |
-| [[meta/genesis/hive/genome#Homeostasis]] | Nothing invalid enters the hive |
-| [[meta/genesis/hive/genome#Addresses]] | A card's address is its path |
-| [[meta/genesis/hive/genome#Work first]] | Something works before anything is measured |
+The genome only selects. Each gene lives in its own directory under
+`genes/`, as a contract and its expression; the concept it makes precise is
+named in the contract.
 
-## Boundary
-
-- The repository has the [[meta/concepts/levels|four levels]]: `biomes/`,
-  `organisms/`, `genes/` and `meta/`.
-- The hive lives at `biomes/hive/`. What lives within it besides organisms
-  is at `biomes/hive/environment/internal/<category>/<name>/`; agents,
-  role-played with a prompt, at
-  `biomes/hive/environment/internal/agents/<name>/`.
-- Forces from outside, such as the software products it works on, are at
-  `biomes/hive/environment/external/<category>/<name>/`.
-- `organisms/` holds what the hive itself produces, and is empty until it
-  produces an organism.
-- The hive depends on no external product, neither for its definition nor
-  for its runtime. Software products, such as Tab, are only what is worked
-  on.
-- Source: Yy, 2026-12-06, on the allocation and on independence from Tab and
-  TabHub.
-
-## Sovereign
-
-- The [[meta/concepts/sovereign|Sovereign]] is a person, Yy. The Sovereign
-  decides only real disagreements and the irreversible acts: starting a
-  lineage, terminating one, and accepting a seed.
-- If no one would decide it differently, it is not a Sovereign decision.
-- Source: the first attempt's learnings, on the Sovereign as a human being
-  and on MetaHive.
-
-## Meta-work
-
-- A convention is written once as a card and applied without asking.
-- A relay carries only what was said.
-- A review has a fixed scope and an end.
-- Source: the first attempt's learnings, on churned decisions, relaying and
-  review loops.
-
-## Homeostasis
-
-- Every card in the hive passes `hmd lint`. Nothing that fails it is
-  committed or carried into a next generation.
-- Source: the first attempt's learnings, on ada's invalid lesson cards.
-
-## Addresses
-
-- A card's `uri` is `hive/` plus its path without the extension.
-- Source: the first attempt, kept.
-
-## Work first
-
-- Biology is aspirational: its words guide the design and are not a
-  specification. The hive is judged by the work done in it.
-- Isolation, arms and evaluation come only once something lives and works.
-- Source: Yy, "value first", 2026-12-06.
+```hql#eval id=genes
+// The genome selects genes by their directory; each gene's contract card
+// supplies its summary. A successor sets `inherited` to its parent's
+// selection and appends its own: an ordered list, or a set by `union`.
+type Gene = { gene: String, active: Bool, origin: String }
+type GeneHead = { name: String, domain: String, category: String, function: String, summary: String, explains: String }
+type Contract = { dir: String, summary: String }
+contracts = cards
+    | filter(c => c.path | starts_with("genes/"))
+    | filter(c => c.path | ends_with("/contract.hmd"))
+    | map(c => {dir: c.path | replace_first("/contract.hmd", ""), summary: (c.header.gene | GeneHead).summary})
+    | Contract
+inherited : List<Data> = []
+new : List<Data> = [
+    {gene: "genes/hive/integrity/consistency/levels", active: true, origin: "new"},
+    {gene: "genes/hive/governance/decision/sovereign", active: true, origin: "new"},
+    {gene: "genes/hive/governance/conventions/meta-work", active: true, origin: "new"},
+    {gene: "genes/hive/integrity/validity/homeostasis", active: true, origin: "new"},
+    {gene: "genes/hive/integrity/identity/addresses", active: true, origin: "new"},
+    {gene: "genes/hive/governance/priority/work-first", active: true, origin: "new"}
+]
+inherited | concat(new) | Gene
+    | map(g => {
+        gene: "[[" + g.gene + "/contract]]",
+        summary: contracts | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing contract"),
+        active: g.active,
+        origin: g.origin})
+    | Table(columns = ["gene", "summary", "active", "origin"])
+```
+<!-- hql:output id=genes hash=d46a4261e33f status=ok -->
+| gene                                                     | summary                                                     | active | origin |
+| -------------------------------------------------------- | ----------------------------------------------------------- | ------ | ------ |
+| [[genes/hive/integrity/consistency/levels/contract]]     | Every card in the hive lies in exactly one level            | true   | new    |
+| [[genes/hive/governance/decision/sovereign/contract]]    | A person decides only what someone would decide differently | true   | new    |
+| [[genes/hive/governance/conventions/meta-work/contract]] | Conventions, checks and reviews are the hive's own work     | true   | new    |
+| [[genes/hive/integrity/validity/homeostasis/contract]]   | Nothing invalid enters the hive                             | true   | new    |
+| [[genes/hive/integrity/identity/addresses/contract]]     | A card's address is its path                                | true   | new    |
+| [[genes/hive/governance/priority/work-first/contract]]   | Something works before anything is measured                 | true   | new    |
+<!-- /hql:output -->

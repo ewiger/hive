@@ -13,6 +13,14 @@ A [[meta/concepts/gene|gene]] can be selected without its capability existing ye
 
 A fixed index is necessary to interpret a positional activation vector. Such a vector is a possible representation, not an implemented genetic process or a substitute for durable identity.
 
+## Transcription
+
+The hive's runtime acts through [[meta/concepts/prompt|prompts]], so a gene is expressed as prompt material. The contract is the heritable description. The gene's expression card holds what produces the prompt: HQL queries that select and assemble material from cards, the prompt parts they yield, and editing instructions for placing those parts in the prompt being built. The assembled prompt, or a part of one, is the realization.
+
+Examples of a contract kept and broken belong with the prompt parts. They instruct the invoked agent, and they are the cases its output is judged against.
+
+A query that inspects the store, such as one that returns nothing when a contract holds, is validation. It is not the realization.
+
 ## Interaction
 
 One contract can have different realizations in different environments, and several genes can contribute to one capability. Dependencies and incompatibilities constrain composition.
@@ -21,4 +29,4 @@ Expression needs [[meta/concepts/gene#Validation|validation]] against the contra
 
 ## Open
 
-How a genome card's abstract features are selected, composed and realized remains open.
+How a genome card's abstract features are selected and composed remains open, as do the order of prompt parts from several genes and what happens when two parts conflict.

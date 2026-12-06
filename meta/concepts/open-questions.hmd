@@ -26,7 +26,7 @@ Open questions are the unresolved design choices whose answers are not yet part 
 - [[meta/concepts/address#Open|Address]]: Address derivation, revision selection, relocation, archival resolution and integrity mechanisms remain open.
 - [[meta/concepts/genome#Open|Genome]]: The genome's gene-reference format, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
 - [[meta/concepts/gene#Open|Gene]]: The category vocabulary, function boundaries, gene naming, cards within each gene directory, composition rules and validation of equivalent or refined contracts remain open. The directory layout does not define the genetic process.
-- [[meta/concepts/expression#Open|Expression]]: How a genome card's abstract features are selected, composed and realized remains open.
+- [[meta/concepts/expression#Open|Expression]]: How a genome card's abstract features are selected and composed remains open, as do the order of prompt parts from several genes and what happens when two parts conflict.
 - [[meta/concepts/mutation#Open|Mutation]]: The distinction between an ordinary edit and a new semantic identity, and the mechanics of activation and structural change, remain open.
 - [[meta/concepts/reflection#Open|Reflection]]: What evidence is sufficient to promote a reflected claim into candidate hereditary material remains open.
 - [[meta/concepts/acquired-knowledge#Open|Acquired knowledge]]: Which run records are retained at sealing, and what may be pruned without losing necessary evidence, remain open.

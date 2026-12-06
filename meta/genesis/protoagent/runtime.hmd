@@ -22,12 +22,29 @@ Code, with [[meta/concepts/prompt|prompt cards]]. Each gene below is a
 contract; the prompts that realize it are written as cards beside this one,
 and none exists yet.
 
-| Gene | Active |
-|---|---|
-| [[meta/genesis/protoagent/runtime#Wake]] | yes |
-| [[meta/genesis/protoagent/runtime#Work]] | yes |
-| [[meta/genesis/protoagent/runtime#Reflect]] | yes |
-| [[meta/genesis/protoagent/runtime#Succeed]] | yes |
+```hql#eval id=genes
+// The gene table, computed: inherited genes, then new ones, in order.
+// A successor sets `inherited` to its parent's genes and appends its own.
+type Gene = { name: String, active: Bool, origin: String, source: String }
+inherited : List<Data> = []
+new : List<Data> = [
+    {name: "Wake", active: true, origin: "new", source: "hive/meta/leaps/protoagent"},
+    {name: "Work", active: true, origin: "new", source: "hive/meta/leaps/protoagent"},
+    {name: "Reflect", active: true, origin: "new", source: "hive/meta/leaps/protoagent"},
+    {name: "Succeed", active: true, origin: "new", source: "hive/meta/leaps/protoagent"}
+]
+inherited | concat(new) | Gene
+    | map(g => {gene: "[[meta/genesis/protoagent/runtime#" + g.name + "]]", active: g.active, origin: g.origin, source: g.source})
+    | Table(columns = ["gene", "active", "origin", "source"])
+```
+<!-- hql:output id=genes hash=caf1758603d7 status=ok -->
+| gene                                        | active | origin | source                     |
+| ------------------------------------------- | ------ | ------ | -------------------------- |
+| [[meta/genesis/protoagent/runtime#Wake]]    | true   | new    | hive/meta/leaps/protoagent |
+| [[meta/genesis/protoagent/runtime#Work]]    | true   | new    | hive/meta/leaps/protoagent |
+| [[meta/genesis/protoagent/runtime#Reflect]] | true   | new    | hive/meta/leaps/protoagent |
+| [[meta/genesis/protoagent/runtime#Succeed]] | true   | new    | hive/meta/leaps/protoagent |
+<!-- /hql:output -->
 
 ## Wake
 

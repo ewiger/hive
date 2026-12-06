@@ -15,19 +15,22 @@ Genes should be understandable separately. Their expressions can still depend on
 
 ## Layout
 
-Genes in the hive are organized as `genes/<category>/<function>/geneXYZ/` from the repository root.
+Genes in the hive are organized as `genes/<domain>/<category>/<function>/geneXYZ/` from the repository root.
 
+- `<domain>` names whose genes these are: the biome or the organism line whose genesis genome first selected them, such as `hive` or `protoagent`. Genes of a biome and genes of an organism are never mixed in one domain.
 - `<category>` groups related kinds of capability.
 - `<function>` names the purpose served within that category.
 - `geneXYZ` stands for the individual gene's directory name, not a prescribed numbering scheme.
 
-Each gene directory holds its description as `.hmd` cards. The [[meta/concepts/genome|genome card]] composes genes by linking to their cards. Categories and functions organize the material without prescribing a fixed taxonomy or a runtime workflow.
+Each gene directory holds its description as `.hmd` cards: `contract.hmd`, which states the gene as precisely as natural language and mathematical notation allow and names the concept it makes precise, and `expression.hmd`, which realizes it as [[meta/concepts/expression#Transcription|prompt material]]: HQL queries, the prompt parts they yield, examples and editing instructions. A concept explains an idea; a gene is its contract and its expression. The [[meta/concepts/genome|genome card]] composes genes by linking to their cards. Categories and functions organize the material without prescribing a fixed taxonomy or a runtime workflow.
 
 The `genes/` directory is its own [[meta/concepts/levels|repository level]], alongside `biomes/`, `organisms/` and `meta/`. Genome cards select genes by reference; storing a gene here does not automatically include it in any genome or grant another actor write authority. Product-specific features remain in the product's own records under the [[meta/concepts/knowledge-boundary|knowledge boundary]].
 
 ## Expression
 
-Identity, representation, selection and realized behavior are different concerns. Selecting a feature does not implement it. An actor's gene must pass the [[meta/concepts/knowledge-boundary#Gene test|gene test]]; a product feature belongs to its product.
+Identity, representation, selection and realized behavior are different concerns. Selecting a feature does not implement it.
+
+A gene whose expression card gives no implementation instructions is abstract: it states what must hold and nothing that makes it hold. An abstract gene can be selected by a genome, and cannot be expressed. Whatever depends on it waits: while the clock is abstract no one is woken, and nothing else in the hive runs. An actor's gene must pass the [[meta/concepts/knowledge-boundary#Gene test|gene test]]; a product feature belongs to its product.
 
 ## Validation
 

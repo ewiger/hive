@@ -35,7 +35,7 @@ attempt's runtime is kept. Every gene names where it came from.
   `biomes/hive/environment/internal/agents/<name>/`.
 - Forces from outside the biome, such as the software products it works on, are at
   `biomes/<name>/environment/external/<category>/<name>/`.
-- Everything about the hive rather than in it is at `meta/`: God, Genesis and
+- Everything about the hive rather than in it is at `meta/`: Goat, Genesis and
   its experiments, leaps, concepts and reports.
 - Source: Yy, 2026-12-06, on the allocation; learning 5.
 

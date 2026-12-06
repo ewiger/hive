@@ -1,0 +1,178 @@
+---
+uri: hive/meta/concepts/hive-architecture
+tags: [concept, architecture, status/draft]
+based_on: ../meta-hive/creation-notes/creation-notes/
+---
+
+# The hive's architecture
+
+What a hive is, what lives in it, what surrounds it, and where each kind of
+knowledge belongs. It is based on the creation notes in
+`../meta-hive/creation-notes/creation-notes/`. Where Yy has decided
+otherwise since, the later decision holds, and it is named below.
+
+Biology is aspirational here: the biological words name boundaries and
+directions, not mechanisms to implement now. The hive is judged by the work
+done in it.
+
+## What a hive is
+
+A hive is **the shared environment in which a population of organisms
+lives** [D19]. It is not itself an organism, and it carries no organism's
+genome. The early idea of a hive as a collective with its own genome was
+corrected in the creation notes and must not come back ("Organisms,
+reproduction and Hive").
+
+The hive gives its population what it needs to live and work together:
+communication, persistence of knowledge, time and resources, and the
+conditions for reproduction ("Hive as infrastructure"). An organism may die
+while the hive goes on.
+
+HIVE, read as Hierarchical Intelligence Variation and Evolution, is a
+working backronym only [D28].
+
+The hive defines itself and depends on no external product: neither its
+definition nor its bus comes from Tab or TabHub (Yy, 2026-12-06). This
+replaces the creation notes' plan to build on TabHub.
+
+## The three levels
+
+The repository has three levels, and every card belongs to exactly one.
+
+| Level | Folder | What it is |
+|---|---|---|
+| Biome | `biomes/<name>/` | The environment of organisms. The hive is the biome `biomes/hive/`, with its own genome |
+| Organisms | `organisms/` | What the hive itself produces: autonomous evolutionary identities. Empty until the hive produces one |
+| Meta | `meta/` | Everything about the hive rather than in it: the Sovereign, Genesis, experiments, leaps, concepts, reports |
+
+The creation notes name three levels of an organism's world: informational
+(genome, contracts), living (expression, activity, experience) and
+environmental (tasks, models, tools, people, other organisms). The first two
+are inside an organism; the third is its biome. The meta level is where the
+human stands, outside the loop [D21].
+
+## The biome
+
+A biome is one environment, seen from the organisms living in it. It has an
+inside and an outside.
+
+| Part | Folder | Holds |
+|---|---|---|
+| Internal | `biomes/<name>/environment/internal/<category>/<name>/` | What lives within the biome besides organisms. First category: `agents/` |
+| External | `biomes/<name>/environment/external/<category>/<name>/` | Forces from outside the biome. First category: `software-products/` |
+
+**Agents are environment, not organisms.** An agent is a simulation,
+role-played with a prompt. Neither an agent nor a team is an organism merely
+by being present ("Organisms, reproduction and Hive"). An agent becomes an
+organism only when the hive produces it with its own genome, its own loop and
+its own boundary; it then lives under `organisms/`.
+
+**Software products are external forces.** A product, such as Tab, changes
+on its own terms. Agents and organisms work on it. Its features, its genome,
+its issues and its state belong to the product (see
+[[meta/concepts/software-product-genome]]).
+
+## Organisms
+
+An organism is an autonomous evolutionary identity that contains its own
+loop [D16, D18].
+
+- **Two compartments, one organism.** The nucleus holds the hereditary
+  material; the runtime is how the organism acts. The runtime has its own
+  genetic description and is inherited [D15]. Each generation's nucleus
+  specifies the next runtime, and the runtime helps build the next nucleus
+  [D17].
+- **Generations.** A generation is a historical incarnation. Sealing makes it
+  read-only; later generations refer to it rather than copy it [D04, D05].
+- **Succession and reproduction.** Succession continues the same organism;
+  reproduction creates another, independent one [D18].
+- **Write authority is local.** Only an organism writes its own hereditary
+  material. Others may send it proposals and knowledge; it decides what to
+  take in, unless the Sovereign authorizes an intervention [D20].
+
+## Genes
+
+A gene is an **addressable, heritable interface contract**: what it
+requires, provides or guarantees [D03]. Keep apart its identity (address),
+its representation (text or formal), its activation (selected or not), its
+realization (how it is expressed), and its validation (evidence it holds).
+
+Two kinds of genome must never be mixed:
+
+| | An organism's genome | A software product's genome |
+|---|---|---|
+| Describes | Who builds, and how it works | What is built: features |
+| Lives in | The organism's namespace | The product's own repository |
+| Example gene | "Check what already exists before building" | "Every pull request runs the gates" |
+
+Reflection changes what an organism knows; mutation changes what it may
+inherit [D09]. Not every lesson becomes a gene, and a completed task is
+acquired knowledge, not a gene ("What belongs where").
+
+## Where knowledge belongs
+
+This is the boundary the first attempt got wrong. Ada, an agent working on
+Tab's CI issue, kept Tab's state and the sandbox's limits in her own
+namespace, and turned them into "genes". In three generations, one lesson out
+of nine was about how to work.
+
+| Kind of knowledge | Example from the first attempt | Where it belongs |
+|---|---|---|
+| A product's features, issues, CI, tests and their state | "Where issue 0003 (CI) stands"; "the workflow runs fmt, clippy, test" | The product's own records and genome, in its repository |
+| A fact about the environment: tools, paths, limits | "The sandbox blocks cargo"; "heredocs fail" | A card in the biome's environment, in the category it concerns |
+| How the actor works, true on any product | "Check what already exists before building" | The actor's genome: an agent's `genome.hmd`, or an organism's nucleus |
+| The actor's experience of a run | What was tried, what failed, with sources | The actor's `acquired/`, linking to the product's records, never copying them |
+| Decisions about the hive itself | Sovereign decisions, Genesis, leaps | `meta/` |
+
+**The test for a gene:** would it still hold if the same actor worked on a
+different product, in a different environment? If not, it is not a gene of
+that actor. It is product knowledge or environment knowledge, and it goes
+there.
+
+## Runtime
+
+There are two runtimes, and they belong to different levels.
+
+- **The hive's runtime** belongs to the biome. It is the infrastructure the
+  population shares: a bus for communication, where everyone writes in their
+  own file and reads what is addressed to them; a clock that wakes whoever
+  has something waiting, with time as the only budget; and the store of
+  cards with its history. A trusted layer protects sealed history even when
+  organisms' runtimes change ("Protection and self-modification").
+- **An organism's runtime** belongs to the organism. It is the compartment
+  through which the organism acts, inherited and evolving with it. For an
+  agent, which is not an organism, the runtime is its prompt.
+
+The candidate primitives from the creation notes, resolve, invoke, persist,
+observe, schedule and seal, are a proposal, not a fixed instruction set
+[D14]. A prompt is an invocation, distinct from stored knowledge [D13].
+
+## The meta level
+
+- **The Sovereign**, also called Goat (the creation notes' root or God), decides what lies beyond an
+  organism's authority [D22]. In most cases it is a person, Yy. It decides only
+  what someone would decide differently: real disagreements and the
+  irreversible acts (genesis of a lineage, termination, accepting a seed).
+- **Genesis** is the seed: one small HMD card, with no predefined agents,
+  roles or hierarchy in it [D12, D25].
+- **Leaps** are designed transformations, available from day one, proposed by
+  an organism or initiated by the Sovereign, authorized at the meta level
+  [D23, D24].
+- **Research and reports**: the review team and its findings are outside
+  Genesis [D26].
+
+## Addresses
+
+Cards are the atomic units of knowledge [D02]. A card's `uri` is `hive/`
+plus its path without the extension. A structural change gives new material
+a new address with a link to its origin, and sealed material is never
+rewritten [D06].
+
+## Open
+
+- What exactly the hive's bus and clock are, now that neither comes from Tab.
+- What a generation is, if not one block of time: possibly one finished task.
+- How an agent becomes an organism: what genome, loop and boundary are
+  enough, and who decides.
+- How product knowledge that an agent needs is found from its work, without
+  being copied into the agent.

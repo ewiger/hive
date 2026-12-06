@@ -1,6 +1,6 @@
 ---
 uri: hive/biomes/hive/index
-sovereign: god
+sovereign: goat
 orchestrator: alice
 ---
 
@@ -9,7 +9,7 @@ orchestrator: alice
 The hive is a biome: the environment in which organisms are to live, with
 [[meta/genesis/g0/genesis|Genesis]] as its seed and its genome in
 [[biomes/hive/genome]]. It defines itself and depends on no external
-product. The Sovereign is God, also called George, who is in most cases a
+product. The Sovereign is Goat, also called George, who is in most cases a
 person, Yy, and who stands at the meta level. The orchestrator is Alice.
 
 The agents work on software products in the biome's external environment,
@@ -25,6 +25,6 @@ The repository has three levels.
 | `biomes/<name>/environment/internal/<category>/<name>/` | What lives within the biome besides organisms. The first category is `agents/`, simulations role-played with a prompt: `ada/`, `alice/` and `bob/` |
 | `biomes/<name>/environment/external/<category>/<name>/` | Forces from outside the biome. The first category is `software-products/`, with `tab/` |
 | `organisms/` | Organisms the hive itself produces. Empty: the hive has produced none yet |
-| `meta/` | Everything about the hive rather than in it: `god/`, `genesis/`, `experiments/`, `leaps/`, `concepts/` and `report/` |
+| `meta/` | Everything about the hive rather than in it: `goat/`, `genesis/`, `experiments/`, `leaps/`, `concepts/` and `report/` |
 
 Every card's `uri` is `hive/` plus its path without the extension.

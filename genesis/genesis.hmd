@@ -178,6 +178,24 @@ outside the dish.
 The inbox and outbox are channels into and out of the dish. Every message
 through them is kept in the run's record, and none is part of the genome.
 
+### Addresses
+
+A sealed generation's tag is its universal resource identifier: an address
+that lives across generations and never changes.
+
+```text
+hive/<organism>/g<N>                       a sealed generation
+hive/<organism>/g<N>:<path>                a card in it
+hive/<organism>/g<N>:<path>#<heading>      a gene in it
+hive/genesis/g0                            this card, the seed
+```
+
+- A gene listed as inherited MUST be given by such an address, so that
+  every successor names exactly the version it inherits.
+- An address, once sealed, MUST NOT be moved or reused. `genesis` is
+  reserved as an organism name, so that the seed's address cannot collide
+  with an organism's.
+
 ### Isolation
 
 An organism's session MUST NOT be able to read anything outside what it is

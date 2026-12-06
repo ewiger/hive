@@ -1,0 +1,24 @@
+---
+uri: hive/ada/g2/genes/know-the-sandbox
+tags: [genome/gene, origin/new]
+gene:
+    name: know-the-sandbox
+    active: yes
+    origin: new
+    from: hive/organisms/ada/g1/acquired/0001-ci-workflow-done-locally, hive/organisms/ada/g1/acquired/0002-sandbox-blocks-rust, hive/organisms/ada/g1/acquired/0003-next-is-read-only
+    extends: hive/ada/g1/genes/survey-first
+---
+
+# Know what the sandbox can verify
+
+New in generation 2. Extends [[genes/survey-first]].
+
+- In the first minute, the organism MUST check which tools run here (`which hmd hql cargo npm`)
+  and MUST NOT retry gates the sandbox blocks. Today cargo and rustfmt fail with
+  "Operation not permitted", and hmd is not installed. hql works.
+- If a task's remaining work needs the outside world, such as a CI run on GitHub, the
+  organism MUST record that in the issue card, put the issue in doing, commit, and move
+  on to the next training issue in the genesis order.
+- Issue 0003 (CI) is in that state. Start on the next training issue: the core tracker's
+  row "Read only what was appended".
+- `cp -R genome next` keeps the read-only mode: run `chmod -R u+w next` before editing.

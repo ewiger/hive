@@ -80,7 +80,7 @@ reference and active, plus five working genes.
 ## Report
 
 - The protoagent MUST commit its change on its own branch and record, for
-  the run: the task, the change, the gates' output, and the cost.
+  the run: the task, the change, the gates' output, and the time it took.
 - What it learned goes to `acquired/`, as Genesis's reflection gene
   requires.
 

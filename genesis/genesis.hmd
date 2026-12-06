@@ -39,10 +39,9 @@ experiment:                # pre-registered by the Sovereign, 15:40 and 15:42; f
         runs_per_arm: 5
         threshold: 0.2
         pinned_commit: 3fd7cf9 (Tab, feat/hive)
-        money_per_session: 25 USD, hard stop
         wall_clock_per_session: 60 minutes
         sessions_in_generation_0: 3
-        ceiling: 500 USD for generation 0 and its evaluation together
+        budget: time only, by Yy's decision; no money bounds
 ---
 
 # Genesis: the generation-0 genome
@@ -199,13 +198,12 @@ whatever the account it runs as can read.
 | Bound | Value |
 |---|---|
 | Model | `claude-opus-5-5`, in headless Claude Code |
-| Money per session | 25 USD, hard stop |
 | Wall-clock time per session | 60 minutes |
 | Sessions in generation 0 | 3 |
-| Ceiling for generation 0 and its evaluation together | 500 USD |
 | Starting state of Tab | the pinned commit `3fd7cf9` on `feat/hive`, for every run of every arm |
 
-A run that reaches a bound ends, and counts as it stands.
+Time is the only budget, by Yy's decision on the human line: there are no
+money bounds. A run that reaches a bound ends, and counts as it stands.
 
 ### Before the first session
 

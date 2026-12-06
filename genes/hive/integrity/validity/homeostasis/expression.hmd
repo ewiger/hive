@@ -17,6 +17,4 @@ How [[genes/hive/integrity/validity/homeostasis/contract|the Homeostasis contrac
 cards | filter(c => c.format != "Hmd") | filter(c => c.path != "README.md") | map(c => c.path)
 ```
 <!-- hql:output id=not_cards hash=a6f2836b37e8 status=ok -->
-- biomes/hive/environment/internal/agents/ada/g1/runtime/session.md
-- biomes/hive/environment/internal/agents/ada/g2/runtime/session.md
 <!-- /hql:output -->

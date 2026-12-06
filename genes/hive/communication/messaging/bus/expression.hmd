@@ -14,14 +14,14 @@ How [[genes/hive/communication/messaging/bus/contract|the Bus contract]] is real
 The file of an actor `<name>` is the card `biomes/hive/bus/<name>.hmd`. Its front matter holds the actor's entries and what the actor has read:
 
 ```yaml
-uri: hive/biomes/hive/bus/ada
+uri: hive/biomes/hive/bus/bob
 tags: [bus]
 bus:
-    actor: ada
+    actor: bob
     read: [yy-1]
     entries:
-        - {id: ada-1, to: [yy], kind: question, closes: ""}
-        - {id: ada-2, to: [yy], kind: note, closes: yy-1}
+        - {id: bob-1, to: [yy], kind: question, closes: ""}
+        - {id: bob-2, to: [yy], kind: note, closes: yy-1}
 ```
 
 - `id` is the actor's name and a number, counted up within the file.
@@ -42,8 +42,8 @@ Your file on the bus is `biomes/hive/bus/<name>.hmd`. Write only in it.
 - To write: add an entry to `entries` in your own file, with the next number, and its text under a heading that is its `id`. Every task, question, review and decision you make is an entry.
 - To finish a task: write an entry whose `closes` is the task's `id`, saying what was done and where the evidence is.
 
-- Kept: Ada is asked a question in `yy-3`. She adds `yy-3` to her `read` and answers in `ada-4`, addressed to `yy`, in her own file.
-- Broken: Ada writes her answer under the heading `yy-3` in the file of `yy`.
+- Kept: Bob is asked a question in `yy-3`. Bob adds `yy-3` to `read` and answers in `bob-4`, addressed to `yy`, in the file `bob.hmd`.
+- Broken: Bob writes the answer under the heading `yy-3` in the file of `yy`.
 
 ## Editing
 
@@ -52,4 +52,4 @@ Your file on the bus is `biomes/hive/bus/<name>.hmd`. Write only in it.
 
 ## Validation
 
-Not validated: no actor has a file yet. The first clause of the contract can be checked from the store's history, by comparing the author of each change with the file changed. The second holds when a waking lists exactly the rows the [[genes/hive/time/scheduling/clock/expression|clock's]] waiting query gives for that actor.
+Not validated: the three agents have files but no entry yet. The first clause of the contract can be checked from the store's history, by comparing the author of each change with the file changed. The second holds when a waking lists exactly the rows the [[genes/hive/time/scheduling/clock/expression|clock's]] waiting query gives for that actor.

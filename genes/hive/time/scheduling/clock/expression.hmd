@@ -49,8 +49,8 @@ You are the hive's clock. On each tick:
 
 The minutes of a session, how many sessions a task may take, and when a generation ends and is sealed come from the hive's [[meta/concepts/protocol|protocol]]. While no protocol card exists, the person who starts the tick states the minutes, and the clock does not end or seal a generation.
 
-- Kept: the table names `ada` with the task `yy-1`. The clock starts one session for Ada, with that row, and none for Bob.
-- Broken: the table is empty and the clock wakes Ada to see whether she has anything to do.
+- Kept: the table names `bob` with the task `yy-1`. The clock starts one session for Bob, with that row, and none for Carol.
+- Broken: the table is empty and the clock wakes Bob to see whether there is anything to do.
 
 ### Waking
 
@@ -68,4 +68,4 @@ You have `<minutes>` minutes. Read each entry and act on it. Before the time is 
 
 ## Validation
 
-Not validated in the hive: no actor has a file on the bus yet, so the query returns nothing. On a test store with three files it named an actor with a read but unclosed task and an actor with an unread note, and left out an actor whose task was read and closed. The second clause of the contract cannot be met until the protocol is a card.
+Not validated in the hive: the three agents have files on the bus but no entry yet, so the query returns nothing. On a test store with three files it named an actor with a read but unclosed task and an actor with an unread note, and left out an actor whose task was read and closed. The second clause of the contract cannot be met until the protocol is a card.

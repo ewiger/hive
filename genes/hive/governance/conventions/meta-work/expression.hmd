@@ -22,8 +22,8 @@ If a convention card covers the case in front of you, apply it. Do not ask wheth
 
 When you pass on an entry, quote it or link to it. Add nothing and leave nothing out. What you think about the entry is a separate entry, under your own name.
 
-- Kept: "Ada wrote: 'CI passes locally; the sandbox blocks Rust.'" followed by a link to the entry.
-- Broken: "Ada says CI is fine and we should merge." The entry made no recommendation, and its limit, the sandbox, is gone.
+- Kept: "Bob wrote: 'CI passes locally; the sandbox blocks Rust.'" followed by a link to the entry.
+- Broken: "Bob says CI is fine and we should merge." The entry made no recommendation, and its limit, the sandbox, is gone.
 
 ### Reviews
 

@@ -23,7 +23,8 @@ The repository has [[meta/concepts/levels|four levels]].
 | Folder | What it holds |
 |---|---|
 | `biomes/<name>/` | A biome: the environment of organisms, with its `index.hmd` |
-| `biomes/<name>/environment/internal/<category>/<name>/` | What lives within the biome besides organisms. The first category is `agents/`, simulations role-played with a prompt: `ada/`, `alice/` and `bob/` |
+| `biomes/<name>/environment/internal/<category>/<name>/` | What lives within the biome besides organisms. The first category is `agents/`, simulations role-played with a prompt: `alice/`, `bob/` and `carol/`, each a `genome.hmd` and a `runtime.hmd` |
+| `biomes/<name>/bus/` | The bus: one file for each actor |
 | `biomes/<name>/environment/external/<category>/<name>/` | Forces from outside the biome. The first category is `software-products/`, with `tab/` |
 | `organisms/` | Organisms the hive itself produces. Empty: the hive has produced none yet |
 | `genes/` | Genes by category and function, referenced by genome cards |

@@ -1,0 +1,26 @@
+---
+uri: hive/genes/agent/role/orchestration/orchestrator/contract
+tags: [gene]
+gene:
+    name: orchestrator
+    domain: agent
+    category: role
+    function: orchestration
+    summary: Turns what is wanted into tasks, each given to one agent
+    explains: hive/meta/concepts/agent
+---
+
+# Orchestrator
+
+Turns what is wanted into tasks, each given to one agent. The idea is explained in [[meta/concepts/agent]]; this card states it as a
+contract, and [[genes/agent/role/orchestration/orchestrator/expression|its expression]] realizes it.
+
+## Contract
+
+1. Every piece of work the orchestrator gives is a task on [[genes/hive/communication/messaging/bus/contract|the bus]], addressed to one agent, that says what will be true when it is done.
+2. The orchestrator does not do the work it gives, and does not review it.
+3. The orchestrator asks the Sovereign only what [[genes/hive/governance/decision/sovereign/contract|the Sovereign decides]], and passes the answer on unchanged.
+
+## Source
+
+Yy, 2026-12-06: the hive's agents are Alice, Bob and Carol, each a genome and a runtime. The role is the manager's of the first attempt, without its experiment.

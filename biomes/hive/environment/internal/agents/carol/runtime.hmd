@@ -1,0 +1,72 @@
+---
+uri: hive/biomes/hive/environment/internal/agents/carol/runtime
+tags: [genome/runtime, agent, status/draft]
+genome:
+    name: carol-runtime
+    kind: runtime
+    lifecycle: open
+    nucleus: hive/biomes/hive/environment/internal/agents/carol/genome
+---
+
+# Carol: the runtime
+
+How [[biomes/hive/environment/internal/agents/carol/genome|Carol]] runs: as one session of the agent system, started in this repository by the clock, with the prompt below. Carol's file on the bus is [[biomes/hive/bus/carol]].
+
+The runtime only selects. Each gene lives in its own directory under `genes/`, as a contract and its expression.
+
+```hql#eval id=genes
+// The runtime selects the genes whose prompt parts wake the agent; each
+// gene's contract card supplies its summary.
+type Gene = { gene: String, active: Bool, origin: String }
+type GeneHead = { name: String, domain: String, category: String, function: String, summary: String, explains: String }
+type Contract = { dir: String, summary: String }
+contracts = cards
+    | filter(c => c.path | starts_with("genes/"))
+    | filter(c => c.path | ends_with("/contract.hmd"))
+    | map(c => {dir: c.path | replace_first("/contract.hmd", ""), summary: (c.header.gene | GeneHead).summary})
+    | Contract
+inherited : List<Data> = []
+new : List<Data> = [
+    {gene: "genes/hive/time/scheduling/clock", active: true, origin: "new"},
+    {gene: "genes/hive/communication/messaging/bus", active: true, origin: "new"},
+    {gene: "genes/hive/storage/memory/trace", active: true, origin: "new"}
+]
+inherited | concat(new) | Gene
+    | map(g => {
+        gene: "[[" + g.gene + "/contract]]",
+        summary: contracts | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing contract"),
+        active: g.active,
+        origin: g.origin})
+    | Table(columns = ["gene", "summary", "active", "origin"])
+```
+<!-- hql:output id=genes hash=bd728b27ec50 status=ok -->
+| gene                                                | summary                                                                   | active | origin |
+| --------------------------------------------------- | ------------------------------------------------------------------------- | ------ | ------ |
+| [[genes/hive/time/scheduling/clock/contract]]       | Wakes whoever has something waiting, following the protocol               | true   | new    |
+| [[genes/hive/communication/messaging/bus/contract]] | Everyone writes in their own file and reads what is addressed to them     | true   | new    |
+| [[genes/hive/storage/memory/trace/contract]]        | Remembers what happened, outside the store, until it is kept or forgotten | true   | new    |
+<!-- /hql:output -->
+
+## Prompt
+
+The prompt is the parts below, in this order, each embedded whole from the gene that owns it. Print it with `hmd render biomes/hive/environment/internal/agents/carol/runtime.hmd` and take what follows this heading. Whoever wakes Carol fills `<name>` with `carol`, the rows and the minutes, and writes `carol` where the Trace part's command names an actor.
+
+![[genes/hive/time/scheduling/clock/expression#Waking]]
+
+![[genes/hive/communication/messaging/bus/expression#Bus]]
+
+![[genes/hive/storage/memory/trace/expression#Trace]]
+
+![[genes/agent/role/review/reviewer/expression#Reviewer]]
+
+### Workplace
+
+You work on [[biomes/hive/environment/external/software-products/tab/index|Tab]]. Its card names the repository and the branch.
+
+![[biomes/hive/environment/internal/agents/carol/genome#Personality]]
+
+![[genes/hive/governance/conventions/meta-work/expression#Conventions]]
+
+![[genes/hive/governance/conventions/meta-work/expression#Relays]]
+
+![[genes/hive/governance/conventions/meta-work/expression#Reviews]]

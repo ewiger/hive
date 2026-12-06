@@ -1,0 +1,12 @@
+---
+uri: hive/biomes/hive/bus/bob
+tags: [bus]
+bus:
+    actor: bob
+    read: []
+    entries: []
+---
+
+# Bob on the bus
+
+The file of [[biomes/hive/environment/internal/agents/bob/genome|Bob]] on [[genes/hive/communication/messaging/bus/expression|the bus]]. It holds no entry yet.

@@ -1,9 +1,0 @@
----
-uri: hive/biomes/hive/environment/internal/agents/ada/g1/acquired/0003-next-is-read-only
-tags: [acquired]
-source: block ada-g1-20261206-170559, writing the successor; evidence: PermissionError writing next/genes/ after cp -R genome next
----
-
-# The copied genome is read-only
-
-genome/ is mode r-x, and cp -R keeps that mode. Run chmod -R u+w next before writing.

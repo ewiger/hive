@@ -14,7 +14,7 @@ How [[genes/hive/storage/memory/trace/contract|the Trace contract]] is realized:
 The trace is the directory `.hive/trace/` at the repository's root. It is created once, when the hive is started on a machine. The events of a day, by the UTC date, are the lines of `.hive/trace/<YYYY-MM-DD>.jsonl`. Each line is one event, a JSON object:
 
 ```json
-{"about":"yy-1","actor":"ada","at":"2026-12-06T17:04:42.114961Z","kind":"act","text":"Ran the product's checks; two fail in the sandbox."}
+{"about":"yy-1","actor":"bob","at":"2026-12-06T17:04:42.114961Z","kind":"act","text":"Ran the product's checks; two fail in the sandbox."}
 ```
 
 - `at` is the instant the event was written, in UTC.
@@ -58,18 +58,18 @@ The hive's trace is `.hive/trace/`, a log of events that is never committed. It 
 - To write: append one event when you wake, when you finish an act, when something fails, when you decide something, and when you stop. Use this command, with your own name, the kind, what it is about and one sentence:
 
   ```sh
-  hql eval --bare --import time --import io.env --arg actor=ada --arg kind=act --arg about=yy-1 --arg text='Ran the product checks; two fail in the sandbox.' '{at: time.now(), actor: env.arg("actor") | unwrap_or("meta"), kind: env.arg("kind") | unwrap_or("act"), about: env.arg("about") | unwrap_or(""), text: env.arg("text") | unwrap_or("")} | target(file(".hive/trace/" + (time.today(time.Zone("UTC")) | str) + ".jsonl").end, JsonLines)'
+  hql eval --bare --import time --import io.env --arg actor=bob --arg kind=act --arg about=yy-1 --arg text='Ran the product checks; two fail in the sandbox.' '{at: time.now(), actor: env.arg("actor") | unwrap_or("meta"), kind: env.arg("kind") | unwrap_or("act"), about: env.arg("about") | unwrap_or(""), text: env.arg("text") | unwrap_or("")} | target(file(".hive/trace/" + (time.today(time.Zone("UTC")) | str) + ".jsonl").end, JsonLines)'
   ```
 
 - Never edit or delete a line, and never commit the trace.
 - If something in the trace must be known after this machine is gone, write it as a card: an entry in your file on the bus, or a card in your `acquired/`. The trace is not that record.
 
-- Kept: Ada's checks fail. She appends a `fail` event naming the task, goes on working, and at the end writes what she learned as a card in her `acquired/`.
-- Broken: Ada writes "see the trace of 6 December" in a bus entry as the evidence that a task is done. The reader may have no such trace.
+- Kept: Bob's checks fail. Bob appends a `fail` event naming the task, goes on working, and at the end writes what was learned as a card in `acquired/`.
+- Broken: Bob writes "see the trace of 6 December" in a bus entry as the evidence that a task is done. The reader may have no such trace.
 
 ## Editing
 
-- Place the Trace part in every prompt that wakes an actor, after the [[genes/hive/communication/messaging/bus/expression#Bus|Bus part]], with `ada` replaced by the actor's name.
+- Place the Trace part in every prompt that wakes an actor, after the [[genes/hive/communication/messaging/bus/expression#Bus|Bus part]], with `bob` replaced by the actor's name.
 - The clock writes a `wake` event for each session it starts and a `sleep` event for each it stops, under the name `clock`.
 - The commands in the part are the two programs above, each given to `hql eval`. Change a program there and in the part together.
 

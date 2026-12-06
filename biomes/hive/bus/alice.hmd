@@ -1,0 +1,12 @@
+---
+uri: hive/biomes/hive/bus/alice
+tags: [bus]
+bus:
+    actor: alice
+    read: []
+    entries: []
+---
+
+# Alice on the bus
+
+The file of [[biomes/hive/environment/internal/agents/alice/genome|Alice]] on [[genes/hive/communication/messaging/bus/expression|the bus]]. It holds no entry yet.

@@ -5,7 +5,7 @@ it is started. This file says how to work in it.
 
 ## Who you are
 
-If a prompt woke you under a name, such as `ada`, you are that actor: follow
+If a prompt woke you under a name, such as `bob`, you are that actor: follow
 that prompt, and use that name on the bus and in the trace. Otherwise you work
 at the meta level for the Sovereign, Yy, and your name in the trace is `meta`.
 
@@ -79,14 +79,14 @@ The hive's trace is `.hive/trace/`, a log of events that is never committed. It 
 - To write: append one event when you wake, when you finish an act, when something fails, when you decide something, and when you stop. Use this command, with your own name, the kind, what it is about and one sentence:
 
   ```sh
-  hql eval --bare --import time --import io.env --arg actor=ada --arg kind=act --arg about=yy-1 --arg text='Ran the product checks; two fail in the sandbox.' '{at: time.now(), actor: env.arg("actor") | unwrap_or("meta"), kind: env.arg("kind") | unwrap_or("act"), about: env.arg("about") | unwrap_or(""), text: env.arg("text") | unwrap_or("")} | target(file(".hive/trace/" + (time.today(time.Zone("UTC")) | str) + ".jsonl").end, JsonLines)'
+  hql eval --bare --import time --import io.env --arg actor=bob --arg kind=act --arg about=yy-1 --arg text='Ran the product checks; two fail in the sandbox.' '{at: time.now(), actor: env.arg("actor") | unwrap_or("meta"), kind: env.arg("kind") | unwrap_or("act"), about: env.arg("about") | unwrap_or(""), text: env.arg("text") | unwrap_or("")} | target(file(".hive/trace/" + (time.today(time.Zone("UTC")) | str) + ".jsonl").end, JsonLines)'
   ```
 
 - Never edit or delete a line, and never commit the trace.
 - If something in the trace must be known after this machine is gone, write it as a card: an entry in your file on the bus, or a card in your `acquired/`. The trace is not that record.
 
-- Kept: Ada's checks fail. She appends a `fail` event naming the task, goes on working, and at the end writes what she learned as a card in her `acquired/`.
-- Broken: Ada writes "see the trace of 6 December" in a bus entry as the evidence that a task is done. The reader may have no such trace.
+- Kept: Bob's checks fail. Bob appends a `fail` event naming the task, goes on working, and at the end writes what was learned as a card in `acquired/`.
+- Broken: Bob writes "see the trace of 6 December" in a bus entry as the evidence that a task is done. The reader may have no such trace.
 
 The kinds are `wake`, `read`, `act`, `fail`, `decide`, `learn` and `sleep`.
 The source of this part is `genes/hive/storage/memory/trace/expression.hmd`.

@@ -37,15 +37,15 @@ hive's own, and depends on no external product such as Tab or TabHub:
 The hive has produced no organism yet. Until it does, everyone who works is
 an agent: a simulation, role-played with a prompt, and part of the biome,
 which is the environment of organisms. An agent lives at
-`biomes/hive/environment/internal/agents/<name>/g<N>/`. `organisms/` stays empty until
+`biomes/hive/environment/internal/agents/<name>/`. `organisms/` stays empty until
 the hive itself produces an organism.
 
 An agent's folder holds:
 
 | Part | What it is |
 |---|---|
-| `prompt.md` | Its runtime: the role-play prompt that says who it is and how it works. This is what evolves. |
-| `genome.hmd` | What it inherits: a short list of genes and where each came from |
+| `runtime.hmd` | Its runtime: the genes that wake it, and the prompt composed from their parts. This is what evolves. |
+| `genome.hmd` | What it is: the genes selected for its role, and its personality |
 | `acquired/` | What it learned, with sources |
 
 It works as a headless Claude session on Yy's subscription, in a git
@@ -57,8 +57,8 @@ prompt.
 A generation is a unit of work worth passing on, not a block of time: for
 example, one task finished with the product's gates passing. Within a
 generation the agent's session can be resumed many times. At the end it
-writes its successor's `prompt.md` and `genome.hmd`, and the commit that adds
-them is tagged `hive/biomes/hive/environment/internal/agents/<name>/g<N>`.
+writes its successor's `runtime.hmd` and `genome.hmd`, and the commit that adds
+them is tagged `hive/<name>/g<N>`.
 
 ## The tick
 

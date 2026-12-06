@@ -18,7 +18,7 @@ done in it.
 ## What a hive is
 
 A hive is **the shared environment in which a population of organisms
-lives** [D19]. It is not itself an organism, and it carries no organism's
+lives**. It is not itself an organism, and it carries no organism's
 genome. The early idea of a hive as a collective with its own genome was
 corrected in the creation notes and must not come back ("Organisms,
 reproduction and Hive").
@@ -29,7 +29,7 @@ conditions for reproduction ("Hive as infrastructure"). An organism may die
 while the hive goes on.
 
 HIVE, read as Hierarchical Intelligence Variation and Evolution, is a
-working backronym only [D28].
+working backronym only.
 
 The hive defines itself and depends on no external product: neither its
 definition nor its bus comes from Tab or TabHub (Yy, 2026-12-06). This
@@ -49,7 +49,7 @@ The creation notes name three levels of an organism's world: informational
 (genome, contracts), living (expression, activity, experience) and
 environmental (tasks, models, tools, people, other organisms). The first two
 are inside an organism; the third is its biome. The meta level is where the
-human stands, outside the loop [D21].
+human stands, outside the loop.
 
 ## The biome
 
@@ -75,25 +75,24 @@ its issues and its state belong to the product (see
 ## Organisms
 
 An organism is an autonomous evolutionary identity that contains its own
-loop [D16, D18].
+loop.
 
 - **Two compartments, one organism.** The nucleus holds the hereditary
   material; the runtime is how the organism acts. The runtime has its own
-  genetic description and is inherited [D15]. Each generation's nucleus
-  specifies the next runtime, and the runtime helps build the next nucleus
-  [D17].
+  genetic description and is inherited. Each generation's nucleus
+  specifies the next runtime, and the runtime helps build the next nucleus.
 - **Generations.** A generation is a historical incarnation. Sealing makes it
-  read-only; later generations refer to it rather than copy it [D04, D05].
+  read-only; later generations refer to it rather than copy it.
 - **Succession and reproduction.** Succession continues the same organism;
-  reproduction creates another, independent one [D18].
+  reproduction creates another, independent one.
 - **Write authority is local.** Only an organism writes its own hereditary
   material. Others may send it proposals and knowledge; it decides what to
-  take in, unless the Sovereign authorizes an intervention [D20].
+  take in, unless the Sovereign authorizes an intervention.
 
 ## Genes
 
 A gene is an **addressable, heritable interface contract**: what it
-requires, provides or guarantees [D03]. Keep apart its identity (address),
+requires, provides or guarantees. Keep apart its identity (address),
 its representation (text or formal), its activation (selected or not), its
 realization (how it is expressed), and its validation (evidence it holds).
 
@@ -106,7 +105,7 @@ Two kinds of genome must never be mixed:
 | Example gene | "Check what already exists before building" | "Every pull request runs the gates" |
 
 Reflection changes what an organism knows; mutation changes what it may
-inherit [D09]. Not every lesson becomes a gene, and a completed task is
+inherit. Not every lesson becomes a gene, and a completed task is
 acquired knowledge, not a gene ("What belongs where").
 
 ## Where knowledge belongs
@@ -144,29 +143,28 @@ There are two runtimes, and they belong to different levels.
   agent, which is not an organism, the runtime is its prompt.
 
 The candidate primitives from the creation notes, resolve, invoke, persist,
-observe, schedule and seal, are a proposal, not a fixed instruction set
-[D14]. A prompt is an invocation, distinct from stored knowledge [D13].
+observe, schedule and seal, are a proposal, not a fixed instruction set.
+A prompt is an invocation, distinct from stored knowledge.
 
 ## The meta level
 
 - **The Sovereign**, also called Goat (the creation notes' root or God), decides what lies beyond an
-  organism's authority [D22]. In most cases it is a person, Yy. It decides only
+  organism's authority. In most cases it is a person, Yy. It decides only
   what someone would decide differently: real disagreements and the
   irreversible acts (genesis of a lineage, termination, accepting a seed).
 - **Genesis** is the seed: one small HMD card, with no predefined agents,
-  roles or hierarchy in it [D12, D25].
+  roles or hierarchy in it.
 - **Leaps** are designed transformations, available from day one, proposed by
-  an organism or initiated by the Sovereign, authorized at the meta level
-  [D23, D24].
+  an organism or initiated by the Sovereign, authorized at the meta level.
 - **Research and reports**: the review team and its findings are outside
-  Genesis [D26].
+  Genesis.
 
 ## Addresses
 
-Cards are the atomic units of knowledge [D02]. A card's `uri` is `hive/`
+Cards are the atomic units of knowledge. A card's `uri` is `hive/`
 plus its path without the extension. A structural change gives new material
 a new address with a link to its origin, and sealed material is never
-rewritten [D06].
+rewritten.
 
 ## Open
 

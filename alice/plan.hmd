@@ -1,4 +1,5 @@
 ---
+uri: hive/alice/plan
 tags: [plan, management]
 owner: alice
 scope: outside the organism
@@ -9,7 +10,7 @@ status: draft
 
 Owner: Alice, team manager. Readers: the team, and God.
 
-Source of truth for the concepts used here: [Genesis](../genesis/genesis.hmd).
+Source of truth for the concepts used here: [Genesis](../genesis/g0/genesis.hmd), `hive/genesis/g0/genesis`.
 
 ## Goal
 
@@ -86,7 +87,7 @@ namespace can address every other one.
 
 ```text
 hive/                            repo root, one HMD vault
-  genesis/genesis.hmd            the seed; sealed once generation 0 has run
+  genesis/g0/                    the seed: genesis.hmd and proposal.hmd
   organisms/<org>/g<N>/          one namespace per generation
       genome.hmd                 gene references and their activation states
       genes/                     genes new in this generation (copy-on-write)
@@ -101,7 +102,9 @@ hive/                            repo root, one HMD vault
   alice/                         this plan and run reports
 ```
 
-**Sealing** a generation means tagging `hive/<org>/g<N>` and writing a
+Every card has a `uri`: `hive/` plus its path without the extension, as
+the genesis card's "Addresses" section defines. **Sealing** a generation
+means tagging `hive/organisms/<org>/g<N>` and writing a
 `SHA256SUMS` file into its namespace. A check then rejects any later change
 under a sealed path. Organisms live as directories on the `hive` branch, not
 as branches, so that wikilinks between them resolve.

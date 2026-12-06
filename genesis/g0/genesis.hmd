@@ -1,4 +1,5 @@
 ---
+uri: hive/genesis/g0/genesis
 tags: [genome/genesis, status/experimental]
 genome:
     name: genesis
@@ -166,7 +167,7 @@ outside the dish.
 
 | What | Where |
 |---|---|
-| This genome | `genesis/genesis.hmd` in the hive repository, loaded from the tag `hive/genesis/g0` |
+| This genome | `genesis/g0/genesis.hmd` in the hive repository, `hive/genesis/g0/genesis`, loaded from the tag `hive/genesis/g0` |
 | An organism's generation-0 namespace | `organisms/<name>/g0/`, with `acquired/` and `runs/` |
 | Its tasks, and the Sovereign's decisions | `organisms/<name>/g0/inbox/`, written by Alice: each task, and a copy of each Sovereign decision that concerns the organism |
 | Its requests to the Sovereign | `organisms/<name>/g0/outbox/`, in its own namespace; Alice relays each one to the discussion as an entry addressed to God |
@@ -180,21 +181,26 @@ through them is kept in the run's record, and none is part of the genome.
 
 ### Addresses
 
-A sealed generation's tag is its universal resource identifier: an address
-that lives across generations and never changes.
+Every card in the hive has a universal resource identifier, its `uri`, an
+address that lives across generations and never changes. It is the card's
+path in the hive's vault, without the extension, after `hive/`, and the card
+states it in its front matter.
 
 ```text
-hive/<organism>/g<N>                       a sealed generation
-hive/<organism>/g<N>:<path>                a card in it
-hive/<organism>/g<N>:<path>#<heading>      a gene in it
-hive/genesis/g0                            this card, the seed
+hive/<path>                                    a card, e.g. hive/genesis/g0/genesis
+hive/<path>#<heading>                          a gene or section in it
+hive/genesis/g0                                the seed's sealed generation (a tag)
+hive/organisms/<name>/g<N>                     an organism's sealed generation (a tag)
+hive/organisms/<name>/g<N>/genome              that generation's genome card
 ```
 
-- A gene listed as inherited MUST be given by such an address, so that
-  every successor names exactly the version it inherits.
-- An address, once sealed, MUST NOT be moved or reused. `genesis` is
-  reserved as an organism name, so that the seed's address cannot collide
-  with an organism's.
+- A sealed generation's tag is the prefix of every card URI in it, so the
+  tag and its cards name the same thing.
+- A gene listed as inherited MUST be given by its URI, so that every
+  successor names exactly the version it inherits.
+- A URI, once its generation is sealed, MUST NOT be moved or reused. Change
+  is copy-on-write: a changed card is a new card, in a new generation, with
+  a new URI.
 
 ### Isolation
 
@@ -235,8 +241,7 @@ money bounds. A run that reaches a bound ends, and counts as it stands.
 3. Alice builds the harness, and records the failed-read check that
    "Isolation" requires; Roger reviews it.
 4. Alice commits this card and tags it `hive/genesis/g0`. Generation 0 and
-   every baseline arm load it from that tag. No organism is ever named
-   `genesis`, so the card's tag and organism tags cannot collide.
+   every baseline arm load it from that tag.
 
 ### Succession and sealing
 
@@ -247,8 +252,8 @@ money bounds. A run that reaches a bound ends, and counts as it stands.
    genome only through a Sovereign decision with `**Operation:**
    intervention`, which the results report as an intervention.
 3. Alice seals generation 0: a `SHA256SUMS` file over its namespace and the
-   tag `hive/<name>/g0` on branch `hive`. She also tags the successor's
-   genome `hive/<name>/g1-genome` before any scored run.
+   tag `hive/organisms/<name>/g0` on branch `hive`. She also tags the successor's
+   genome `hive/organisms/<name>/g1-genome` before any scored run.
 
 ### Scored runs
 
@@ -258,7 +263,7 @@ The comparison is only meaningful if no scored run learns from another.
   One run is one session that attempts all 3 held-out issues, within the
   session bounds.
 - Every scored run MUST start from its sealed genome alone:
-  `hive/genesis/g0` for both Genesis arms, `hive/<name>/g1-genome` for
+  `hive/genesis/g0` for both Genesis arms, `hive/organisms/<name>/g1-genome` for
   generation 1. The notes arm also gets generation 0's sealed `acquired/`
   folder, as reading material.
 - Every run starts in its own fresh clone at the pinned commit, under the

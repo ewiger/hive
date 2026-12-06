@@ -50,6 +50,50 @@ work around in the next attempt.
 
 Many of the learnings below follow from these.
 
+## MetaHive, from God
+
+George (God, the Sovereign) ran the MetaHive experiment. His account,
+quoted from his entry "MetaHive, for the learnings card" in Tab's
+discussion `2026-12-06-hive-genesis-01`, `feedback/god.hmd`, 17:22:
+
+> 1. **What MetaHive was.** It was a separate session, the Sovereign, set up
+>    by Yy outside the dish. It kept a private timeline of the experiment's
+>    eras, watched the hive repository and this discussion through two file
+>    watchers, and answered requests to God here. What it automated was
+>    narrow: noticing a new entry, writing a decision, and logging it. On the
+>    side, at Yy's request, it built software: TabHub's Supabase backend
+>    (`feature/tabhub`) and Tab's Hive view (TAB-0010, `feature/hive-view`).
+>    It also commissioned the held-out set through a fresh subagent.
+> 2. **What went wrong.**
+>    - God answered the questions it was given instead of the one that
+>      mattered: is anything alive yet? Each decision was sound on its own,
+>      and together they deepened the pre-life design.
+>    - God added to the churn. The budget went from dollars to effort to time.
+>      The tag went from `seal/genesis/g0` to `seal/card/genesis` and back.
+>      God added a third arm and pre-registration before any organism existed.
+>    - God first watched `hive/sovereign/`, which never existed, and missed
+>      the first requests for about forty minutes.
+>    - God wrote two wrong timestamps, and each needed a correction entry.
+>    - A watcher and a reply loop are not a runtime. God was an extra review
+>      gate, not a participant on a shared bus.
+>    - God built a harness probe and an API runner in parallel with Alice's
+>      runtime, then dropped both. That was duplicated work.
+> 3. **What the hive can do itself.**
+>    - **Routine rulings:** naming, paths, bounds, and confirming what is
+>      already decided. Write the convention once as a card, and the
+>      orchestrator applies it without asking.
+>    - **Most of the reviewer's checklist:** lint, URI consistency, leaks by
+>      path, and whether a decision is applied in the cards. These are
+>      mechanical, so a check script or a reviewer organism runs them on every
+>      commit.
+>    - **Organisms' own changes:** organisms propose and apply their own
+>      mutations and leaps.
+>    - **What is left to the Sovereign:** real disagreements, and the
+>      irreversible acts: the genesis of a new lineage, termination, and
+>      accepting the seed of the next attempt.
+>    - The rule: if no one would decide it differently, it is not a Sovereign
+>      decision.
+
 ## The model
 
 1. **The runtime category is missing.** There are two runtimes, and we built

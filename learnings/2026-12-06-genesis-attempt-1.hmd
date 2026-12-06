@@ -25,6 +25,25 @@ work around in the next attempt.
 - Her successors added two genes, `survey-first` and `know-the-sandbox`, made
   from her lessons. Her runtime, the Session prompt, never changed.
 
+## The two biggest learnings, from Yy
+
+- **We mimicked biology too early.** Biology is aspirational: a direction,
+  not a specification to implement on day one. Genes as contracts, sealed
+  generations, heredity tests with arms and held-out sets, a sterile dish:
+  we tried to make all of it real before anything was alive. Reaching
+  something that deserves to be called biological reflection will take more
+  than one generation, and a lot of formalism to get right. Until then the
+  biological words are metaphors that guide the design, and the system
+  should be judged by the work it does.
+- **Agents don't need secret environments.** It is enough that everyone
+  role-plays with a prompt: an organism is a prompt that says who it is and
+  what it has inherited, run in the ordinary project. Sandboxes, separate
+  logins, clones and hidden held-out sets were effort spent on an isolation
+  that the first attempt did not need, and that in the end blocked the
+  organism's work.
+
+Many of the learnings below follow from these two.
+
 ## The model
 
 1. **The runtime category is missing.** There are two runtimes, and we built

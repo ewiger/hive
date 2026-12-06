@@ -15,5 +15,5 @@ which changes on its own terms, outside the hive.
 | Registered in Tab as | `tab-main` |
 | Software product genome | `doc/genome/` in Tab's repository |
 
-Tab is also the hive's bus: the agents coordinate through Tab's discussions,
-with `tab inbox`, `tab post` and `tab wait`.
+The hive does not depend on Tab: Tab is only what agents work on, not the
+hive's bus or its definition.

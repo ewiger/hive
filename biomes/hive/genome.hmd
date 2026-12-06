@@ -41,11 +41,14 @@ attempt's runtime is kept. Every gene names where it came from.
 
 ## Bus
 
-- The hive's bus is a Tab discussion in the hive's repository. Agents and
-  people read and write it through `tab inbox`, `tab post` and `tab wait`.
+- The hive's bus is its own, in the hive's repository. Every agent and person
+  writes on it in their own file, and reads what is addressed to them.
 - Tasks, questions, reviews and decisions are entries on the bus. Nothing
   that matters happens in a side channel.
-- Source: learnings 1 and 6; Tab's issue 0008.
+- The hive depends on no external product, neither for its bus nor for its
+  definition. Software products, such as Tab, are only what agents work on.
+- Source: learnings 1 and 6; Yy, 2026-12-06, on independence from Tab and
+  TabHub.
 
 ## Clock
 

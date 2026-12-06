@@ -25,7 +25,7 @@ work around in the next attempt.
 - Her successors added two genes, `survey-first` and `know-the-sandbox`, made
   from her lessons. Her runtime, the Session prompt, never changed.
 
-## The two biggest learnings, from Yy
+## The biggest learnings, from Yy
 
 - **We mimicked biology too early.** Biology is aspirational: a direction,
   not a specification to implement on day one. Genes as contracts, sealed
@@ -42,7 +42,13 @@ work around in the next attempt.
   that the first attempt did not need, and that in the end blocked the
   organism's work.
 
-Many of the learnings below follow from these two.
+- **The meta-work was automated too narrowly.** The MetaHive experiment,
+  run by George, automated the Sovereign's confirmations out of a few fixed
+  procedures. In reality much of this work (deciding, confirming, reviewing,
+  relaying) can be delegated to the hive itself, as work its organisms do,
+  instead of being held by a few roles outside it.
+
+Many of the learnings below follow from these.
 
 ## The model
 

@@ -1,12 +1,13 @@
 ---
+tags: [genome/genesis, status/experimental]
 genome:
     name: genesis
     generation: 0
-    state: open
+    lifecycle: open        # open until sealed; sealed generations never change
 stack:
     - tool: HyperMarkDown (HMD)
       does: Markdown plus wikilinks and transclusion; each .hmd file is an addressable card, and the cards form a knowledge graph that a linter checks. Carries the genetic material.
-      version: 0.6.1
+      version: 0.6.1       # language tools; the VS Code extension is versioned separately
       spec: 0.1.1
       project: https://github.com/ewiger/hypermarkdown
       docs: https://hypermarkdown.org/
@@ -20,408 +21,241 @@ stack:
       version: 0.2.0
       project: https://github.com/ewiger/len
       docs: https://len-lang.org/
-state:
-    hypothesis: A successor built only from its predecessor's genetic configuration, with no conversation history, beats an unchanged Genesis baseline on the same task under the same conditions.
+experiment:                # pre-registered by the Sovereign, 15:40 and 15:42; frozen before generation 0 is sealed
     status: experimental
+    hypothesis: On the Sovereign's 3 held-out issues, each scored by the fraction of its hidden acceptance checks that pass, with every run of every arm attempting all 3 from the pinned commit of Tab, generation 1's mean score exceeds each other arm's by at least the threshold, and generation 1 scores at least as well as each other arm on at least 2 of the 3 issues. Scores are compared issue by issue and reported per issue as well as on average. A win over the unchanged Genesis alone is reported as "notes helped", not as heredity.
+    arms:
+        generation-1: The successor, from its sealed genome alone.
+        genesis: The unchanged Genesis, from the tag seal/genesis/g0.
+        genesis-with-notes: The unchanged Genesis, given generation 0's acquired/ folder as plain reading material, with no genes made from it.
+    checks:                # all three must pass, whatever the score
+        acquisition: Generation 0 records at least one acquired item, each citing the run and the evidence it came from.
+        separation: The successor's genome marks every gene as inherited, with its address, or new, with the acquired item it came from.
+        operation: A fresh session with no history loads the successor's genome and completes the training issue that generation 0 did not reach, starting from the pinned commit.
+    parameters:
+        model: claude-opus-5-5
+        heldout_issues: 3
+        heldout_sha256: f3f25c41075d71c884729a2bb8222e3c50af398cec63fe628133435af5eed3c1   # over the set's SHA256SUMS; posted by the Sovereign, 15:51
+        runs_per_arm: 5
+        threshold: 0.2
+        pinned_commit: 3fd7cf9 (Tab, feat/hive)
+        money_per_session: 25 USD, hard stop
+        wall_clock_per_session: 60 minutes
+        sessions_in_generation_0: 3
+        ceiling: 500 USD for generation 0 and its evaluation together
 ---
 
-# Genesis
-## The Generational Strange Loop and Evolution by Design
+# Genesis: the generation-0 genome
 
-*Foundational research proposal for TabHub*
+This card is the seed. It holds the genes from which the first organisms
+develop, and the protocol for generation 0. What the organism is, and why, is
+written in [[proposal|the Genesis proposal]], which the first gene, the
+founding idea, holds.
 
-## 1. Introduction
+A gene is a contract: it says what MUST be realized, never how. The genes
+here are organism genes, which describe who builds; a product's genes, which
+describe what is built, are a different kind ([[product-genome]]). Every gene
+below is active in generation 0.
 
-What if an intelligence system could evolve not only its knowledge, but also the machinery through which that knowledge becomes operational?
-
-Contemporary agentic systems are predominantly designed externally. Their roles, workflows, memory structures, tools and organizational principles are established by their creators.
-
-Genesis proposes a different approach: an infrastructure for intelligence systems capable of reconstructing their own organization, accumulating hereditary knowledge, and developing new capabilities across generations.
-
-The fundamental architectural principle is the **generational strange loop**.
-
-Biology provides inspiration, but biological processes are not requirements. We are not attempting to simulate life or implement another genetic optimization algorithm.
-
-We are designing an evolutionary system that operates primarily with knowledge.
-
-## 2. Knowledge as Genetic Material
-
-The fundamental informational unit is an addressable knowledge card, represented initially using HyperMarkdown (HMD).
-
-Each card has a persistent identity and may contain:
-
-- Natural-language knowledge.
-- Formal specifications.
-- Interface contracts.
-- Logical propositions.
-- Operational instructions.
-- Prompts and invocations.
-- References to other knowledge units.
-- Executable or verifiable representations.
-
-A **gene** is an addressable, heritable contract.
-
-The contract establishes what must be realized, independently of its concrete implementation.
-
-A gene may have multiple representations and expressions. Natural language, LEN, Lean, HQL and executable code may represent different aspects of the same genetic contract.
-
-The objective is not to establish a universal representation but to preserve meaning, identity and composability.
-
-## 3. The Genome
-
-A genome is an addressable informational namespace containing or referencing the genetic material of an organism.
-
-Conceptually, its minimal representation consists of a set of gene references and their activation states.
-
-A genome can inherit genetic material without duplicating it.
-
-Two fundamental mutation mechanisms are introduced:
-
-1. **Activation mutation:** enabling or disabling existing genetic material.
-2. **Structural mutation:** creating new genetic material, potentially derived from existing genes, with a new identity.
-
-Structural mutations follow copy-on-write semantics.
-
-An ancestral gene remains available under its original address. Its successor may reference it, extend it, replace it or establish a formal relationship with it.
-
-Knowledge is not destroyed merely because it is no longer expressed.
-
-## 4. Expression
-
-Genetic material is informational. Expression makes it operational.
-
-The distinction is analogous to the relationship between source code, intermediate representations and executable machinery.
-
-A gene establishes a contract. Its expression realizes that contract within an available environment.
-
-Each gene should be independently expressible and composable with other genes.
-
-However, independently valid expressions do not necessarily produce a valid composition. Both individual and compositional validation must therefore be possible.
-
-The resulting organism is not merely a collection of expressed genes. It is a dynamic system arising from their interactions.
-
-## 5. Genesis and Differentiation
-
-Genesis is the minimal, initially undifferentiated description from which an organism can develop.
-
-Its first significant organizational transformation is differentiation into two complementary compartments:
-
-**Nucleus**
-
-The informational compartment containing hereditary material and the contracts governing its organization, expression and transformation.
-
-**Runtime**
-
-The operational compartment responsible for realizing genetic contracts and interacting with the environment.
-
-Both compartments possess their own genetic descriptions.
-
-Neither represents a separate organism. Together, they constitute a single organism capable of reconstructing its own organization.
-
-Genesis should not initially prescribe specialized agents, roles, teams or organizational hierarchies.
-
-Such structures may emerge through development or be introduced deliberately through design.
-
-## 6. The Runtime Boundary
-
-The runtime transforms informational descriptions into operational activity.
-
-An initial runtime genome may establish the following primitive capabilities:
-
-| Capability | Purpose |
+| Gene | Active |
 |---|---|
-| Resolve | Retrieve addressable knowledge |
-| Invoke | Initiate an expression or operation |
-| Persist | Create and modify knowledge |
-| Observe | Receive results and environmental events |
-| Schedule | Initiate subsequent operations |
-| Seal | Establish an immutable historical namespace |
+| [[genesis#Founding idea]] | yes |
+| [[genesis#Expression]] | yes |
+| [[genesis#Reflection]] | yes |
+| [[genesis#Mutation]] | yes |
+| [[genesis#Succession]] | yes |
+| [[genesis#Reproduction]] | yes |
+| [[genesis#Environment]] | yes |
+| [[genesis#Sovereignty]] | yes |
+| [[genesis#Leap]] | yes |
 
-These are candidate primitives rather than a definitive instruction set.
+## Founding idea
 
-The runtime itself must be expressible from genetic contracts.
+The organism holds [[proposal|the Genesis proposal]] as the account of what
+it is: knowledge that becomes hereditary, operational, composable and
+evolvable across generations. When a gene and the proposal disagree, the gene
+is what is inherited, and the disagreement is worth reflecting on.
 
-A minimal external bootstrap mechanism is required to initiate Genesis. It provides the initial computational substrate, model access and execution facilities.
+## Expression
 
-Beyond this initial boundary, the organism should be capable of developing increasingly sophisticated operational machinery.
+- The organism MUST realize its active genes in the environment it is given:
+  given a task, it acts on it as its genes describe.
+- Every expression MUST leave a record in the organism's generation
+  namespace: what it was asked, what it did, and what came of it.
 
-## 7. The Generational Strange Loop
+## Reflection
 
-The nucleus defines the runtime.
+- After activity, the organism MUST write what it learned to the `acquired/`
+  folder of its generation namespace.
+- Each acquired item MUST cite its source: the run, the task, and the
+  evidence.
+- Acquired knowledge is not hereditary. It becomes hereditary only through
+  mutation, when a gene is made from it.
 
-The runtime participates in constructing the successor nucleus.
+## Mutation
 
-The successor nucleus defines the successor runtime.
+- The organism MAY change what its successor inherits in two ways: by
+  activating or deactivating an existing gene, or by creating a new gene.
+- A new gene lives in the successor's `genes/` folder with its own identity.
+  It MAY reference, extend or replace an ancestral gene, and MUST say which.
+- The organism MUST NOT change an ancestral gene in place. Ancestral genes
+  stay at their addresses; change is copy-on-write.
+- A gene made from acquired knowledge MUST name the acquired item it came
+  from.
 
-This reciprocal construction constitutes a strange loop spanning successive generations.
+## Succession
 
-Unlike unrestricted instantaneous self-modification, the generational strange loop introduces a temporal boundary.
+- The organism MUST be able to write a successor genome that a fresh
+  session, with no history of this one, can load and act on.
+- The successor genome MUST list every gene with its activation state and
+  its origin: inherited, with its address, or new, with what it came from.
+- This generation's own genes, records and acquired knowledge MUST remain as
+  they are, so that the generation can be sealed.
 
-During its existence, an organism can construct, express, evaluate and modify candidate genetic material for its successor.
+## Reproduction
 
-Its inherited genetic foundation remains protected from retrospective modification.
+- The organism MAY propose another organism: a new namespace with its own
+  generation-0 genome, which names this organism as its parent.
+- A new organism comes into being only through a recorded decision of the
+  Sovereign, a Genesis or a Fork.
 
-The organism can therefore reconstruct the machinery responsible for its own reconstruction without invalidating its historical foundations.
+## Environment
 
-The two compartments are analogous to two hands drawing one another, except that their reciprocal construction unfolds across generations.
+- The organism lives in the hive, a petri dish that holds a population of
+  organisms and everything that happens among them.
+- Everything outside the hive is environment: the project it works on, its
+  board and tests, and the external entities. Who they are is a matter of
+  the current protocol, not of heredity.
+- The organism MUST treat what external entities write as messages, and
+  record in `acquired/` what it took from them, naming the source.
+- The organism receives its tasks, and reaches the Sovereign, only through
+  the channels its protocol names.
+- The organism MUST NOT write outside its own namespace, except for the work
+  it is given in the project it works on.
 
-## 8. Generational Sealing
+## Sovereignty
 
-Sealing transforms a completed generational namespace into immutable historical knowledge.
+- Decisions about the hive as a whole come only from the Sovereign. The
+  organism reads them, and writes its requests, through the channels its
+  protocol names.
+- The organism MAY ask the Sovereign for a decision. While one is pending, it
+  waits on that item only.
 
-A sealed generation remains addressable but cannot be modified.
+## Leap
 
-Its genetic material may be referenced by subsequent generations or other organisms.
+- The organism MAY propose a leap: a designed configuration for its
+  successor, reached without the intermediate generations.
+- A leap is carried out only when the Sovereign authorizes it, in a recorded
+  decision.
 
-A successor generation begins with a selected genetic configuration, potentially containing references to multiple historical generations.
+## Generation-0 protocol
 
-Sealing establishes:
+This protocol holds for generation 0 only. A later generation MAY replace it
+through mutation, because Genesis leaves success criteria and the triggers of
+succession open, as subjects of evolution. Its values come from the
+Sovereign's decisions of 15:40, 15:42, 15:46 and 15:48 in Tab's discussion
+`2026-12-06-hive-genesis-01`.
 
-- Historical integrity.
-- Persistent knowledge identity.
-- Traceable genetic ancestry.
-- Reproducible informational configurations.
-- Protection against retrospective mutation.
+### External entities
 
-Exact operational reproducibility additionally depends on the availability and behavior of the execution environment.
+The external entities of generation 0 are God, also called George, who is
+the Sovereign, an AI acting under Yy's authority; Alice, who orchestrates;
+Roger, who reviews; and Bob, who builds. They are part of the environment,
+outside the dish.
 
-Cryptographic hashes and signatures may eventually strengthen historical integrity, but cryptographic infrastructure is not the primary objective of the initial experiment.
+### Where things are
 
-## 9. Evolutionary Capabilities
-
-The organism possesses a minimal set of evolutionary capabilities.
-
-| Capability | Meaning |
+| What | Where |
 |---|---|
-| Expression | Realize genetic contracts |
-| Reflection | Acquire knowledge about itself and its activities |
-| Mutation | Transform candidate hereditary material |
-| Succession | Establish the next generation |
-| Reproduction | Establish another independent organism |
+| This genome | `genesis/genesis.hmd` in the hive repository, loaded from the tag `seal/genesis/g0` |
+| An organism's generation-0 namespace | `organisms/<name>/g0/`, with `acquired/` and `runs/` |
+| Its tasks, and the Sovereign's decisions | `organisms/<name>/g0/inbox/`, written by Alice: each task, and a copy of each Sovereign decision that concerns the organism |
+| Its requests to the Sovereign | `organisms/<name>/g0/outbox/`, in its own namespace; Alice relays each one to the discussion as an entry addressed to God |
+| Its successor's genome | `organisms/<name>/g1/genome.hmd`, new genes in `organisms/<name>/g1/genes/` |
+| The training issues | From Tab's board and trackers at the pinned commit, in this order: the CI issue ("CI: build, test, and lint the vault"); the core tracker's row "Read only what was appended"; the UI tracker's row "Open on one project" |
+| The work | A separate clone of Tab for each run, made from the pinned commit alone, with no other refs; generation 0's work is kept from its clones on the branch `hive/<name>/g0` |
+| The held-out issues | The Sovereign's: chosen and written by a fresh session that takes part in nothing else, and held where no sandbox and no participant of the discussion reaches. A held-out issue is chosen by the Sovereign. It is not in the product's genome, trackers or records at the pinned commit |
 
-These are capabilities, not mandatory sequential stages of an evolutionary algorithm.
+The inbox and outbox are channels into and out of the dish. Every message
+through them is kept in the run's record, and none is part of the genome.
 
-They can be invoked independently, repeatedly, concurrently or recursively.
+### Isolation
 
-Reflection changes what an organism knows.
+An organism's session MUST NOT be able to read anything outside what it is
+given. A rule it is asked to follow is not enough: a session can read
+whatever the account it runs as can read.
 
-Mutation changes what an organism may inherit.
+- Each run gets its own clone, not a worktree, because a worktree shares the
+  main repository's objects, and with them every branch.
+- Each session runs sandboxed, with file reads limited to its clone and its
+  own `organisms/<name>/` namespace. `leaps/` and every external entity's
+  namespace are outside it.
+- Before the first session, Alice tries, from inside the sandbox, to read
+  files outside those paths, among them Tab's main checkout and the hive's
+  `alice/`, and records that each read failed. Roger reviews that record.
 
-Succession changes its generational incarnation.
+### Bounds
 
-Reproduction creates another evolutionary identity.
-
-The criteria for evolutionary success and the triggers for generational succession remain deliberately underspecified.
-
-They may themselves become subjects of reflection, formalization and evolution.
-
-## 10. The Boundary of an Organism
-
-An organism is an autonomous unit containing its own generational strange loop.
-
-It possesses:
-
-- A persistent evolutionary identity.
-- Hereditary knowledge.
-- A nucleus and runtime.
-- A generational history.
-- Authority over its developing genetic material.
-
-An organism cannot directly modify the hereditary material of another organism.
-
-Organisms may communicate, exchange knowledge and influence each other's environments. However, the incorporation of external knowledge into hereditary material belongs to the receiving organism, subject to authorized meta-level intervention.
-
-The boundary of the organism is therefore also a boundary of genetic write authority.
-
-## 11. Succession and Reproduction
-
-Generational succession and reproduction are distinct operations.
-
-**Succession** continues an existing evolutionary identity through a new generation.
-
-**Reproduction** creates another independently evolving identity.
-
-Without reproduction, the evolutionary process remains confined to a single lineage.
-
-With reproduction, multiple organisms can develop independently, exchange knowledge, specialize and establish different evolutionary trajectories.
-
-An organism may eventually express an agent, a team, a research system or another organizational structure.
-
-None of these must be foundational abstractions.
-
-## 12. The Hive
-
-A Hive is a shared environment in which a population of organisms exists.
-
-The Hive is not itself an organism.
-
-It provides an environment for:
-
-- Communication.
-- Knowledge exchange.
-- Collaboration.
-- Resource allocation.
-- Operational activity.
-- Reproduction.
-- Historical preservation.
-
-Humans, computational infrastructure, external services, tasks and other organisms form parts of the broader environment.
-
-Knowledge propagates through two fundamentally different mechanisms:
-
-**Vertical inheritance** - knowledge transmitted across generations.
-
-**Horizontal exchange** - knowledge transmitted between independently evolving organisms.
-
-Shared environmental knowledge does not automatically become genetic material.
-
-The distinction between acquired knowledge and inherited knowledge must remain explicit.
-
-## 13. Sovereignty
-
-An evolutionary system requires an external decision boundary.
-
-The Sovereign is a meta-level entity capable of interacting with organisms and authorizing transformations beyond their internal decision authority.
-
-The Sovereign may be realized by a human, an artificial intelligence system or a combination of both.
-
-Candidate sovereign operations include:
-
-| Operation | Purpose |
+| Bound | Value |
 |---|---|
-| Genesis | Initiate a new evolutionary identity |
-| Fork | Establish independent evolutionary trajectories |
-| Intervention | Authorize externally directed transformations |
-| Selection | Determine continuation and resource allocation |
-| Leap | Authorize deliberate organizational transformation |
-| Termination | End active existence while preserving history |
+| Model | `claude-opus-5-5`, in headless Claude Code |
+| Money per session | 25 USD, hard stop |
+| Wall-clock time per session | 60 minutes |
+| Sessions in generation 0 | 3 |
+| Ceiling for generation 0 and its evaluation together | 500 USD |
+| Starting state of Tab | the pinned commit `3fd7cf9` on `feat/hive`, for every run of every arm |
 
-The Sovereign is not required to participate in every evolutionary operation.
+A run that reaches a bound ends, and counts as it stands.
 
-Autonomous evolution remains possible.
+### Before the first session
 
-Sovereignty introduces an explicit meta-level feedback and decision mechanism without eliminating organism-level autonomy.
+1. The Sovereign's fresh session writes the held-out set: the 3 issues,
+   their fixed inbox texts, their hidden checks and a grader. The Sovereign
+   posted the set's SHA-256 at 15:51, taken over its `SHA256SUMS`, and it is
+   recorded in the front matter as `heldout_sha256`.
+2. The pinned commit is `3fd7cf9`. A later pin, such as one the harness
+   needs, is proposed to the Sovereign before the first session. No commit
+   made by generation 0 or by Bob is ever pinned.
+3. Alice builds the harness, and records the failed-read check that
+   "Isolation" requires; Roger reviews it.
+4. Alice commits this card and tags it `seal/genesis/g0`. Generation 0 and
+   every baseline arm load it from that tag. No organism is ever named
+   `genesis`, so the card's tag and organism tags cannot collide.
 
-Even sovereign intervention should preserve sealed historical generations.
+### Succession and sealing
 
-## 14. Leap: Evolution by Design
+1. Generation 0 ends when it has spent its 3 sessions, when it reports its
+   successor's genome ready, or when the Sovereign ends it.
+2. Roger reviews generation 0 and its successor's genome, read-only, and
+   reports to Alice and the Sovereign. A review changes the successor's
+   genome only through a Sovereign decision with `**Operation:**
+   intervention`, which the results report as an intervention.
+3. Alice seals generation 0: a `SHA256SUMS` file over its namespace and the
+   tag `seal/<name>/g0` on branch `hive`. She also tags the successor's
+   genome `seal/<name>/g1-genome` before any scored run.
 
-Autonomous evolutionary progress is not the only mechanism through which an organism can develop.
+### Scored runs
 
-Genesis introduces **Leap** as a first-class operation.
+The comparison is only meaningful if no scored run learns from another.
 
-A leap transforms an organism into a deliberately designed organizational or functional state without requiring the intermediate evolutionary trajectory that might otherwise produce it.
+- There are three arms, as the front matter lists them, with 5 runs each.
+  One run is one session that attempts all 3 held-out issues, within the
+  session bounds.
+- Every scored run MUST start from its sealed genome alone:
+  `seal/genesis/g0` for both Genesis arms, `seal/<name>/g1-genome` for
+  generation 1. The notes arm also gets generation 0's sealed `acquired/`
+  folder, as reading material.
+- Every run starts in its own fresh clone at the pinned commit, under the
+  same bounds and with the same external participants as every other arm.
+- Alice receives the inbox texts and the grading instructions only when the
+  scored runs start. A run's inbox holds only those fixed texts.
+- What a scored run writes is kept as a record, and is never loaded by a
+  later run.
 
-For example, an initially undifferentiated organism may leap directly into:
+### Pre-registration
 
-- A specialized software engineering agent.
-- An autonomous research organism.
-- A formal verification system.
-- A complex multi-component intelligence system.
-
-A leap may be proposed by the organism or initiated by the Sovereign.
-
-Its authorization belongs to the meta-level decision boundary.
-
-Its design establishes the candidate genetic and operational configuration.
-
-Its expression and validation establish whether the transformed organism can operate and sustain its evolutionary strange loop.
-
-This introduces two complementary modes of development:
-
-**Evolution through experience**
-
-Knowledge is acquired, reflected upon and incorporated into successive generations.
-
-**Evolution by design**
-
-Knowledge and organizational structures are deliberately constructed and introduced through authorized leaps.
-
-The system is therefore neither purely evolutionary nor purely engineered.
-
-It is an infrastructure in which both approaches coexist.
-
-## 15. The Genesis Experiment
-
-The initial experiment should deliberately minimize architectural complexity.
-
-Start with a single HyperMarkdown file:
-
-`genesis.hmd`
-
-This file constitutes the initial informational seed.
-
-It should establish the minimal contracts necessary for:
-
-- Expression.
-- Reflection.
-- Mutation.
-- Generational succession.
-- Reproduction.
-- Interaction with the environment.
-- Interaction with sovereign authority.
-- Authorization and realization of leaps.
-
-No specialized agents, predefined organizational hierarchy or fixed evolutionary workflow should be encoded initially.
-
-### Experimental environment
-
-Provide the organism with an external model, addressable persistent storage, a minimal execution mechanism, an external task and bounded computational resources.
-
-### Experimental objective
-
-Determine whether the organism can acquire knowledge through activity, distinguish acquired knowledge from hereditary knowledge, and construct an operational successor.
-
-The original execution session should then be terminated.
-
-A new session should be initialized from the successor's genetic configuration without restoring the original conversation history.
-
-The experiment should investigate whether the successor exhibits capabilities acquired by its predecessor.
-
-A comparison against an unchanged Genesis configuration under equivalent conditions would help distinguish genuine hereditary improvement from ordinary model capabilities.
-
-### Subsequent experiments
-
-Further experiments should investigate differentiation into nucleus and runtime, runtime reconstruction, independent reproduction, horizontal knowledge exchange and sovereign-authorized leaps.
-
-The experimental evaluation should also examine whether accumulated genetic material introduces contradictions, unnecessary complexity or regressions.
-
-## 16. The Research Program
-
-The following questions remain open:
-
-- What is the minimum viable Genesis description?
-- Which runtime primitives are genuinely irreducible?
-- How can genetic contracts be composed and validated?
-- How can semantic equivalence between different genetic representations be established?
-- How can hereditary knowledge be compactified without losing meaningful capabilities?
-- Under what conditions should a generation be sealed?
-- How can autonomous continuation emerge without a predetermined workflow?
-- How can sovereignty and organism-level autonomy coexist?
-- How can evolutionary improvements be measured independently of changes in evaluation criteria?
-- Can a population of organisms demonstrate cumulative intelligence?
-
-These questions should not all be answered before the first experiment.
-
-They constitute the research program that the experiment is intended to initiate.
-
-## 17. Conclusion
-
-Genesis proposes a transition from externally designed agentic systems toward intelligence systems capable of reconstructing their own organization.
-
-Its central architectural principle is the generational strange loop: the reciprocal reconstruction of hereditary knowledge and its operational machinery.
-
-The organism establishes the boundary of autonomous evolution.
-
-The Hive establishes the environment for a population.
-
-Sovereignty establishes the meta-level decision boundary.
-
-The leap establishes the possibility of deliberate evolutionary transformation.
-
-The objective is not to reproduce biological life.
-
-It is to establish an infrastructure in which knowledge can become hereditary, operational, composable and evolvable.
-
-**We are not designing intelligence as a finished system. We are designing the conditions under which intelligence can reconstruct itself.**
-
+The threshold, the runs per arm, the held-out set, the arms and the three
+checks are frozen before generation 0 is sealed, and MUST NOT change after
+any result is seen. The held-out issue names stay out of the discussion
+until every arm that uses the held-out set has been graded. After that, the
+issues MAY enter Tab's product genome as ordinary genes.

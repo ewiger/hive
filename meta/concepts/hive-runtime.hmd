@@ -5,7 +5,7 @@ tags: [concept]
 
 # Hive runtime
 
-The hive runtime is the biome-owned infrastructure for communication, waking actors, storing cards and protecting sealed history.
+The hive runtime is the biome-owned infrastructure for communication, waking actors, storing cards, remembering what happened and protecting sealed history.
 
 ## Components
 
@@ -14,9 +14,14 @@ The hive runtime is the biome-owned infrastructure for communication, waking act
 | Bus | Everyone writes in their own file and reads what is addressed to them |
 | Clock | Wake whoever has something waiting, following the [[meta/concepts/protocol|protocol]] |
 | Store | Retain cards and their history |
+| Trace | Remember what happened, outside the store, until it is kept or forgotten |
 | Protection | Prevent rewriting of sealed history |
 
 Persisted messages and prompts follow the [[meta/concepts/card|card convention]]. The [[meta/concepts/time-budget|time budget]] bounds sessions and continuation.
+
+## Memory
+
+The hive remembers at three lengths. A session's context is the short memory and ends with the session. The store is the long memory: committed cards and their history. The trace is the middle one: an uncommitted log of events on one machine, which outlasts a session and is not part of the hive's history. What must last moves from the trace into the store as a card.
 
 ## Boundary
 

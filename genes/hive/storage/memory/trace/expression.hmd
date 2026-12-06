@@ -1,0 +1,82 @@
+---
+uri: hive/genes/hive/storage/memory/trace/expression
+tags: [gene, expression, status/draft]
+gene:
+    name: trace
+---
+
+# Trace: expression
+
+How [[genes/hive/storage/memory/trace/contract|the Trace contract]] is realized: as one file for each day, outside the vault and ignored by git, written and read with HQL, and a prompt part that tells an actor how to do both.
+
+## Files
+
+The trace is the directory `.hive/trace/` at the repository's root. It is created once, when the hive is started on a machine. The events of a day, by the UTC date, are the lines of `.hive/trace/<YYYY-MM-DD>.jsonl`. Each line is one event, a JSON object:
+
+```json
+{"about":"yy-1","actor":"ada","at":"2026-12-06T17:04:42.114961Z","kind":"act","text":"Ran the product's checks; two fail in the sandbox."}
+```
+
+- `at` is the instant the event was written, in UTC.
+- `actor` is the name of whoever wrote it. A session that no one woke under a name writes as `meta`.
+- `kind` is `wake`, `read`, `act`, `fail`, `decide`, `learn` or `sleep`.
+- `about` is what the event concerns: the `id` of a bus entry, the path of a card, or a commit. It may be empty.
+- `text` is one sentence saying what happened.
+
+`.hive/` is listed in `.gitignore`, and its name begins with a dot, so the vault does not load it: the trace is neither committed nor a card.
+
+## Programs
+
+Both programs are HQL, run with `hql eval` from the repository's root. They are not `hql#eval` cells: rendering this card must neither write an event nor copy the trace into a card.
+
+To append one event. `file(p).end` is the end of the file, so the write adds a line and replaces nothing:
+
+```hql
+{at: time.now(), actor: env.arg("actor") | unwrap_or("meta"), kind: env.arg("kind") | unwrap_or("act"), about: env.arg("about") | unwrap_or(""), text: env.arg("text") | unwrap_or("")} | target(file(".hive/trace/" + (time.today(time.Zone("UTC")) | str) + ".jsonl").end, JsonLines)
+```
+
+To read the last forty events, across the days:
+
+```hql
+type Event = { at: String, actor: String, kind: String, about: String, text: String }
+fs.folder(".hive/trace") | fs.glob(fs.Glob("*.jsonl")) | flat_map(e => file(e.path) | source(JsonLines) | Event) | sort(e => e.at) | reverse | take(40) | reverse | Table(columns = ["at", "actor", "kind", "about", "text"])
+```
+
+## Prompt parts
+
+### Trace
+
+The hive's trace is `.hive/trace/`, a log of events that is never committed. It is what the sessions before you left behind on this machine. Read it and write it with HQL, from the repository's root.
+
+- To read: when you start, read the last events:
+
+  ```sh
+  hql eval --bare --import io.fs --to markdown 'type Event = { at: String, actor: String, kind: String, about: String, text: String }
+  fs.folder(".hive/trace") | fs.glob(fs.Glob("*.jsonl")) | flat_map(e => file(e.path) | source(JsonLines) | Event) | sort(e => e.at) | reverse | take(40) | reverse | Table(columns = ["at", "actor", "kind", "about", "text"])'
+  ```
+
+- To write: append one event when you wake, when you finish an act, when something fails, when you decide something, and when you stop. Use this command, with your own name, the kind, what it is about and one sentence:
+
+  ```sh
+  hql eval --bare --import time --import io.env --arg actor=ada --arg kind=act --arg about=yy-1 --arg text='Ran the product checks; two fail in the sandbox.' '{at: time.now(), actor: env.arg("actor") | unwrap_or("meta"), kind: env.arg("kind") | unwrap_or("act"), about: env.arg("about") | unwrap_or(""), text: env.arg("text") | unwrap_or("")} | target(file(".hive/trace/" + (time.today(time.Zone("UTC")) | str) + ".jsonl").end, JsonLines)'
+  ```
+
+- Never edit or delete a line, and never commit the trace.
+- If something in the trace must be known after this machine is gone, write it as a card: an entry in your file on the bus, or a card in your `acquired/`. The trace is not that record.
+
+- Kept: Ada's checks fail. She appends a `fail` event naming the task, goes on working, and at the end writes what she learned as a card in her `acquired/`.
+- Broken: Ada writes "see the trace of 6 December" in a bus entry as the evidence that a task is done. The reader may have no such trace.
+
+## Editing
+
+- Place the Trace part in every prompt that wakes an actor, after the [[genes/hive/communication/messaging/bus/expression#Bus|Bus part]], with `ada` replaced by the actor's name.
+- The clock writes a `wake` event for each session it starts and a `sleep` event for each it stops, under the name `clock`.
+- The commands in the part are the two programs above, each given to `hql eval`. Change a program there and in the part together.
+
+## Forgetting
+
+How many days are kept comes from the hive's [[meta/concepts/protocol|protocol]]. While no protocol card exists, no actor deletes a day's file; the person may.
+
+## Validation
+
+Both commands were run on 2026-12-06 with HQL 0.8.0, by a session writing as `meta`. The write added one line to the day's file and left the line before it; a text holding both kinds of quotation mark was written as valid JSON. The read gave the events of two days in order. `git status` did not show the files. The write fails if `.hive/trace/` does not exist. No actor has used the part in a waking yet.

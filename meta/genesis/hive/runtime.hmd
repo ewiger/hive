@@ -37,6 +37,7 @@ new : List<Data> = [
     {gene: "genes/hive/communication/messaging/bus", active: true, origin: "new"},
     {gene: "genes/hive/time/scheduling/clock", active: true, origin: "new"},
     {gene: "genes/hive/storage/history/store", active: true, origin: "new"},
+    {gene: "genes/hive/storage/memory/trace", active: true, origin: "new"},
     {gene: "genes/hive/integrity/history/protection", active: true, origin: "new"}
 ]
 inherited | concat(new) | Gene
@@ -47,11 +48,12 @@ inherited | concat(new) | Gene
         origin: g.origin})
     | Table(columns = ["gene", "summary", "active", "origin"])
 ```
-<!-- hql:output id=genes hash=565047d06ce4 status=ok -->
-| gene                                                 | summary                                                               | active | origin |
-| ---------------------------------------------------- | --------------------------------------------------------------------- | ------ | ------ |
-| [[genes/hive/communication/messaging/bus/contract]]  | Everyone writes in their own file and reads what is addressed to them | true   | new    |
-| [[genes/hive/time/scheduling/clock/contract]]        | Wakes whoever has something waiting, following the protocol           | true   | new    |
-| [[genes/hive/storage/history/store/contract]]        | Keeps the cards and their history                                     | true   | new    |
-| [[genes/hive/integrity/history/protection/contract]] | Keeps sealed history from being rewritten                             | true   | new    |
+<!-- hql:output id=genes hash=e914bd279d9b status=ok -->
+| gene                                                 | summary                                                                   | active | origin |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- | ------ | ------ |
+| [[genes/hive/communication/messaging/bus/contract]]  | Everyone writes in their own file and reads what is addressed to them     | true   | new    |
+| [[genes/hive/time/scheduling/clock/contract]]        | Wakes whoever has something waiting, following the protocol               | true   | new    |
+| [[genes/hive/storage/history/store/contract]]        | Keeps the cards and their history                                         | true   | new    |
+| [[genes/hive/storage/memory/trace/contract]]         | Remembers what happened, outside the store, until it is kept or forgotten | true   | new    |
+| [[genes/hive/integrity/history/protection/contract]] | Keeps sealed history from being rewritten                                 | true   | new    |
 <!-- /hql:output -->

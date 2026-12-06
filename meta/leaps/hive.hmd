@@ -26,6 +26,7 @@ The hive is not an organism, but like the protoagent it is seeded as a
 | Bus | Everyone writes in their own file and reads what is addressed to them |
 | Clock | Wakes whoever has something waiting, following the [[meta/concepts/protocol|protocol]] |
 | Store | Keeps the cards and their history |
+| Trace | Remembers what happened, outside the store, until it is kept or forgotten |
 | Protection | Keeps sealed history from being rewritten |
 
 It depends on no external product for any of them.

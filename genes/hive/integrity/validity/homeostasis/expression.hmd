@@ -13,9 +13,10 @@ How [[genes/hive/integrity/validity/homeostasis/contract|the Homeostasis contrac
 // Files the vault holds that are not cards. Expressed when empty.
 // Cards whose front matter does not parse are skipped by the loader with a
 // warning; `hmd lint` covers them once it runs again.
-cards | filter(c => c.format != "Hmd") | map(c => c.path)
+// README.md is the door, the one file the contract admits that is not a card.
+cards | filter(c => c.format != "Hmd") | filter(c => c.path != "README.md") | map(c => c.path)
 ```
-<!-- hql:output id=not_cards hash=43b2b36c15cf status=ok -->
+<!-- hql:output id=not_cards hash=a6f2836b37e8 status=ok -->
 - biomes/hive/environment/internal/agents/ada/g1/runtime/session.md
 - biomes/hive/environment/internal/agents/ada/g2/runtime/session.md
 <!-- /hql:output -->

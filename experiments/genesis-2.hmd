@@ -1,0 +1,85 @@
+---
+uri: hive/experiments/genesis-2
+tags: [experiment, design, status/draft]
+---
+
+# Genesis 2: design draft
+
+The second attempt, designed from [[learnings/2026-12-06-genesis-attempt-1|the
+learnings of the first]]. One page on purpose.
+
+## Principles
+
+- **Life first.** Something runs and does useful work before anything is
+  measured, sealed or isolated.
+- **Biology is aspirational.** The biological words guide the design; they
+  are not a specification to implement now.
+- **Role-play is enough.** An organism is an agent with a prompt that says
+  who it is and what it has inherited, working in the ordinary project.
+- **The Sovereign is Yy,** a person, for real disagreements and
+  irreversible acts only.
+- **The meta-work is the hive's.** Conventions, checks and reviews are done
+  inside the hive, not by gates outside it.
+
+## The hive's runtime: a bus
+
+The hive is a coordination bus where everyone communicates. Tab already is
+one, so the hive uses Tab:
+
+- The hive repository is a Tab project, and its standing discussion `hive`
+  is the bus. Organisms, Alice, any reviewer, and Yy all read and write
+  there, each in their own file; Yy decides on the human line.
+- Tasks, questions, reviews and decisions are entries on the bus. Nothing
+  that matters happens in a side channel.
+
+## An organism
+
+An organism lives under its category, `agents/<name>/g<N>/`:
+
+| Part | What it is |
+|---|---|
+| `prompt.md` | Its runtime: the role-play prompt that says who it is and how it works. This is what evolves. |
+| `genome.hmd` | What it inherits: a short list of genes and where each came from |
+| `acquired/` | What it learned, with sources |
+
+It works as a headless Claude session on Yy's subscription, in a git
+worktree of the product on its own branch, and joins the bus with its
+prompt.
+
+## A generation
+
+A generation is a unit of work worth passing on, not a block of time: for
+example, one task finished with the product's gates passing. Within a
+generation the organism's session can be resumed many times. At the end it
+writes its successor's `prompt.md` and `genome.hmd`, and the commit that adds
+them is tagged `hive/agents/<name>/g<N>`.
+
+## The tick
+
+One small script, `hive tick`: for each organism with something addressed to
+it on the bus, or an open task, start or resume its session in its worktree
+for a few minutes. No sandbox, no clones, no caches. Ticks run one after
+another, as often as Yy's subscription allows.
+
+## The meta-work
+
+- **Conventions** (names, paths, URIs) are written once as cards, and
+  applied without asking.
+- **Mechanical checks** (lint, URIs, gates) run as a script on every commit,
+  or as a reviewer organism.
+- **Yy** decides only what someone would decide differently: real
+  disagreements, the start of a lineage, termination.
+
+## The first milestone
+
+One builder organism finishes Tab's CI issue with the gates passing, then
+takes the next issue from Tab's board. The milestone is reached when the
+work is merged, and when the organism's successor keeps at least one change
+it made to its own `prompt.md`. No arms and no held-out set until then.
+
+## Open questions for Yy
+
+1. Is the hive's bus a Tab discussion in the hive repository?
+2. Is a generation one finished task?
+3. Is the first cast one builder organism, with or without a reviewer
+   organism?

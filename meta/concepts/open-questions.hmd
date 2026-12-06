@@ -1,0 +1,59 @@
+---
+uri: hive/meta/concepts/open-questions
+tags: [concept]
+---
+
+# Open questions
+
+Open questions are the unresolved design choices whose answers are not yet part of the hive's definitions.
+
+## The hive and its levels
+
+- [[meta/concepts/biome#Open|Biome]]: How organisms participate in more than one biome remains open.
+- [[meta/concepts/environment#Open|Environment]]: Additional categories and the discovery of environment records remain open.
+- [[meta/concepts/sovereign#Open|Sovereign]]: The scope and delegation of sovereignty across biomes and organisms remain open.
+
+## What lives in it
+
+- [[meta/concepts/organism#Open|Organism]]: The evidence sufficient to establish an organism's genome, autonomous loop and boundary remains open.
+- [[meta/concepts/agent#Open|Agent]]: The transition is subject to the open [[meta/concepts/organism#Open|organism criteria]].
+- [[meta/concepts/population#Open|Population]]: Population governance and the representation of lineage relationships remain open.
+- [[meta/concepts/software-product#Open|Software product]]: How actors discover the relevant product records without copying them remains open.
+- [[meta/concepts/software-product-genome#Open|Software product genome]]: Feature decomposition, the cards within each feature's gene directory and inheritance mechanics remain open.
+
+## Heredity
+
+- [[meta/concepts/address#Open|Address]]: Address derivation, revision selection, relocation, archival resolution and integrity mechanisms remain open.
+- [[meta/concepts/genome#Open|Genome]]: The genome's gene-reference format, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
+- [[meta/concepts/gene#Open|Gene]]: The category vocabulary, function boundaries, gene naming, cards within each gene directory, composition rules and validation of equivalent or refined contracts remain open. The directory layout does not define the genetic process.
+- [[meta/concepts/expression#Open|Expression]]: How a genome card's abstract features are selected and composed remains open, as do the order of prompt parts from several genes and what happens when two parts conflict.
+- [[meta/concepts/mutation#Open|Mutation]]: The distinction between an ordinary edit and a new semantic identity, and the mechanics of activation and structural change, remain open.
+- [[meta/concepts/reflection#Open|Reflection]]: What evidence is sufficient to promote a reflected claim into candidate hereditary material remains open.
+- [[meta/concepts/acquired-knowledge#Open|Acquired knowledge]]: Which run records are retained at sealing, and what may be pruned without losing necessary evidence, remain open.
+- [[meta/concepts/generation#Open|Generation]]: The precise unit of work, its completion criteria and its relationship to sessions and sealing remain open.
+- [[meta/concepts/sealing#Open|Sealing]]: The archival scope beyond the genome, sealing conditions, concurrent writes and recovery from a failed transition remain open.
+- [[meta/concepts/candidate-successor#Open|Candidate successor]]: Physical separation from inherited state, candidate execution, rejection handling and protection of current work remain open.
+- [[meta/concepts/succession#Open|Succession]]: Acceptance criteria, transition triggers, handover and recovery after unsuccessful succession remain open.
+- [[meta/concepts/reproduction#Open|Reproduction]]: The minimum evidence of independent identity, the representation of parentage and the reproduction mechanism remain open.
+- [[meta/concepts/horizontal-exchange#Open|Horizontal exchange]]: Discovery, compatibility checks and the representation of multiple origins remain open.
+- [[meta/concepts/write-authority#Open|Write authority]]: Enforcement, delegation and the recording of authorized interventions remain open.
+- [[meta/concepts/evolutionary-compactification#Open|Evolutionary compactification]]: Measures of reconstructive sufficiency, capability preservation and useful reduction remain open.
+
+## Operation
+
+- [[meta/concepts/nucleus#Open|Nucleus]]: How the nucleus first differentiates, how its organization is described and how that description is reconstructed remain open.
+- [[meta/concepts/runtime#Open|Runtime]]: The operational interface, the bootstrap substrate and the reconstruction of runtime behavior from genes remain open.
+- [[meta/concepts/hive-runtime#Open|Hive runtime]]: The concrete bus, clock and its protocol, storage, delivery semantics and enforcement mechanisms remain open.
+- [[meta/concepts/protocol#Open|Protocol]]: Whether an organism may propose changes to the protocol it lives under, how several protocols coexist in one biome, and how the clock enforces them remain open.
+- [[meta/concepts/generational-strange-loop#Open|Generational strange loop]]: The first differentiation, staging of mutual construction, synchronization and permanently external bootstrap responsibilities remain open.
+- [[meta/concepts/invocation#Open|Invocation]]: The value-binding format, contract checks and execution interface remain open.
+- [[meta/concepts/prompt#Open|Prompt]]: The contract fields, parameter notation and validation of supplied values remain open.
+- [[meta/concepts/autonomous-loop#Open|Autonomous loop]]: Continuation triggers, scheduling, stopping conditions and the minimum evidence of autonomous operation remain open.
+- [[meta/concepts/genesis#Open|Genesis]]: The sufficient initial contracts and the actual continuation mechanism remain open.
+- [[meta/concepts/leap#Open|Leap]]: The validation standard, preservation of an autonomous loop and the relationship to generation boundaries and independent identity remain open.
+- [[meta/concepts/evaluation#Open|Evaluation]]: Success criteria, fair comparisons, resistance to evaluation drift and evidence sufficient to claim hereditary improvement remain open.
+
+## Principles
+
+- [[meta/concepts/analogies#Open|Analogies]]: Which analogies remain useful as the gene model and actual operation develop remains open.
+- [[meta/concepts/time-budget#Open|Time budget]]: Who assigns session allowances and how the runtime enforces them remain open.

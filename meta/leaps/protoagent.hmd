@@ -1,0 +1,46 @@
+---
+uri: hive/meta/leaps/protoagent
+tags: [leap, goal, status/draft]
+leap:
+    name: protoagent
+    goal: the first organism, at the level of a cell
+    reaches: organisms/
+    authorized: no         # a goal; carried out only by a recorded decision of the Sovereign
+---
+
+# Leap goal: the protoagent
+
+The protoagent is the smallest thing in the hive that counts as alive: one
+organism at the level of a cell. It is one of the hive's two leap goals; the
+other is [[meta/leaps/hive|the hive]], its environment.
+
+## Two compartments, and nothing more
+
+The protoagent has exactly two parts, and they are one identity.
+
+| Compartment | What it is |
+|---|---|
+| [[meta/concepts/nucleus|Nucleus]] | The [[meta/concepts/genome|genome]]: what the organism inherits, as cards that reference [[meta/concepts/gene|genes]] |
+| [[meta/concepts/runtime|Runtime]] | The self: what acts. It expresses the nucleus in work, reflects on the work, and writes the candidate nucleus of its successor |
+
+Here the biological analogy ends. There are no organelles, no membrane and
+no metabolism to model: only a description that is inherited, and a self
+that acts on it and rewrites it for the next generation. That reciprocity is
+the [[meta/concepts/generational-strange-loop|generational strange loop]].
+
+## Reached when
+
+- A runtime, started from the nucleus alone, does useful work in the hive.
+- The runtime writes a successor nucleus, and names where each change came
+  from.
+- A fresh runtime, started from that successor nucleus alone, works.
+- The runtime itself is described in the nucleus, so that the way the
+  organism works can change across generations, not only what it knows.
+
+## Seed
+
+The protoagent starts from its Genesis:
+[[meta/genesis/protoagent/genome|a genome]] and
+[[meta/genesis/protoagent/runtime|the runtime it describes]]. Until the leap
+is reached, agents do the work, role-played with a prompt
+([[meta/concepts/work-first|work first]]).

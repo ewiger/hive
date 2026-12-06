@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/generational-strange-loop
+tags: [concept]
+---
+
+# Generational strange loop
+
+The generational strange loop is the intended reciprocal construction of an organism's hereditary description and operational machinery across generations.
+
+## Dependency
+
+A nucleus describes the current runtime. That runtime can reflect on work, construct and test a candidate successor nucleus and machinery, and help establish a later runtime from that description.
+
+The relation spans generations; it is not an instantaneous circular rewrite. Nucleus and runtime remain compartments of one organism.
+
+## Status
+
+This is an architectural hypothesis about reconstruction, not evidence of increasing intelligence or an implemented genetic process. The [[meta/concepts/work-first|work-first rule]] keeps it from becoming a prerequisite to useful activity.
+
+## Open
+
+The first differentiation, staging of mutual construction, synchronization and permanently external bootstrap responsibilities remain open.

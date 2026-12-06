@@ -1,0 +1,26 @@
+---
+uri: hive/meta/concepts/knowledge-boundary
+tags: [concept]
+---
+
+# Knowledge boundary
+
+The knowledge boundary assigns each fact to the product, environment or actor to which it belongs.
+
+## Ownership
+
+| Knowledge | Home |
+| --- | --- |
+| A product's features, issues, continuous integration, tests and state | The product's own records |
+| Tools, paths and limits | The biome's environment |
+| How an actor works across products and environments | The actor's genome |
+| What an actor experienced in a run | Its `acquired/`, linking to product records without copying them |
+| Decisions and research about the hive | The meta level |
+
+An organism's genome describes who builds and how it works. A software product's genome describes what is built. These kinds of genome never mix.
+
+## Gene test
+
+Would the same claim still hold if the actor worked on a different product in a different environment? If not, it is not that actor's gene.
+
+Generalizing an experience requires a new reusable claim, not relabeling a product fact or a tool limitation.

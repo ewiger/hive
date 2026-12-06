@@ -1,0 +1,18 @@
+---
+uri: hive/meta/concepts/hive
+tags: [concept]
+---
+
+# The hive
+
+The hive is a biome: the shared environment in which a population lives and does useful work.
+
+## Purpose
+
+The hive asks whether experience can become heritable knowledge, allowing a new realization to recover or improve a capability without replaying its predecessors' history. This is a research question, not an achieved result.
+
+## Boundary
+
+The hive is not an [[meta/concepts/organism|organism]]. It defines itself and depends on no external software product for its definition or runtime. It provides communication, persistence and conditions for work through its own infrastructure.
+
+Its organization follows the [[meta/concepts/levels|four repository levels]].

@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/software-product-genome
+tags: [concept]
+---
+
+# Software product genome
+
+A software product genome is a description of what is built, organized conceptually as the product's features.
+
+## Features and expression
+
+A product gene describes a distinct feature and the behavior it requires. A feature is active when it is in scope; it is expressed when implemented and validated against the product's own requirements and tests.
+
+The [[meta/concepts/genome|genome card]] brings features together through references to gene cards. The [[meta/concepts/gene#Layout|gene layout]] organizes those descriptions without defining a genetic process.
+
+## Ownership and inheritance
+
+The genome lives in the product's own records. A derived product can reference inherited feature descriptions, choose which remain active and describe changed features under its own authority.
+
+Product features never become the builder's genes merely because it implemented them; the [[meta/concepts/knowledge-boundary|knowledge boundary]] separates what is built from how the builder works.
+
+## Open
+
+Feature decomposition, the cards within each feature's gene directory and inheritance mechanics remain open.

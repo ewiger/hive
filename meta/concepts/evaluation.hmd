@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/evaluation
+tags: [concept]
+---
+
+# Evaluation
+
+Evaluation is the assessment of actual work or realized capability against stated criteria.
+
+## Evidence
+
+The product's own requirements and tests determine whether its features work. Actor capability requires evidence about how the actor works, including whether it transfers across products and environments.
+
+After useful work exists, a fresh realization from inherited material can help test whether capability survives without replaying ancestral conversation. Comparison with an unchanged seed or ordinary knowledge reuse can distinguish inherited benefit from existing model capability; neither is a mandatory workflow.
+
+## Criteria
+
+Capability fidelity, generalization, inherited description size including dependencies, and reconstruction time are possible observations. [[meta/concepts/time-budget|Time remains the only budget]].
+
+External criteria can reveal weakened tests or redefined success. Changing a criterion is not evidence of improvement.
+
+## Open
+
+Success criteria, fair comparisons, resistance to evaluation drift and evidence sufficient to claim hereditary improvement remain open.

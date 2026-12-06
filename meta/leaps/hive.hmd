@@ -1,0 +1,45 @@
+---
+uri: hive/meta/leaps/hive
+tags: [leap, goal, status/draft]
+leap:
+    name: hive
+    goal: the biome with its own runtime, where organisms can live
+    reaches: biomes/hive/
+    authorized: no         # a goal; carried out only by a recorded decision of the Sovereign
+---
+
+# Leap goal: the hive
+
+The hive is a [[meta/concepts/biome|biome]]: the environment in which
+organisms live and work. It is one of the hive's two leap goals; the other is
+[[meta/leaps/protoagent|the protoagent]], the first organism to live in it.
+
+## What the hive must have
+
+The hive is not an organism, but like the protoagent it is seeded as a
+[[meta/genesis/hive/genome|genome]] and a
+[[meta/genesis/hive/runtime|runtime]]. Its runtime is the
+[[meta/concepts/hive-runtime|hive runtime]], which every actor in it shares.
+
+| Part | What it does |
+|---|---|
+| Bus | Everyone writes in their own file and reads what is addressed to them |
+| Clock | Wakes whoever has something waiting, following the [[meta/concepts/protocol|protocol]] |
+| Store | Keeps the cards and their history |
+| Protection | Keeps sealed history from being rewritten |
+
+It depends on no external product for any of them.
+
+## Reached when
+
+- Tasks, questions, reviews and decisions travel over the bus, and nothing
+  that matters happens in a side channel.
+- The clock wakes an actor with something waiting, without a person starting
+  it.
+- Every card in the hive passes `hmd lint`, and nothing sealed is rewritten.
+
+## Relation to the protoagent
+
+The two goals need each other: the hive is the environment the protoagent
+lives in, and the protoagent is what makes the hive more than a place where
+agents work.

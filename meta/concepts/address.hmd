@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/address
+tags: [concept]
+---
+
+# Address
+
+An address is the identity used to refer to a card independently of the knowledge it describes.
+
+## Current convention
+
+A concept card records `hive/meta/concepts/<slug>` in its front matter. Wikilinks use the card path, as in [[meta/concepts/gene#Validation|gene validation]], with an optional heading and display text.
+
+Gene cards use the [[meta/concepts/gene#Layout|gene layout]] under the repository's `genes/` directory. For cards in the hive, `uri` is `hive/` plus the full repository-relative card path without its extension, so gene-card addresses begin with `hive/genes/`.
+
+## Persistence
+
+Logical identity, physical location and a particular revision are distinct. Durable hereditary references must retain the referenced material and its dependencies; unchanged bytes alone do not guarantee continued availability.
+
+Structurally changed hereditary material requires a new address and an explicit relation to its origin.
+
+## Open
+
+Address derivation, revision selection, relocation, archival resolution and integrity mechanisms remain open.

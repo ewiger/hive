@@ -1,0 +1,18 @@
+---
+uri: hive/meta/concepts/roles-not-instances
+tags: [concept]
+---
+
+# Roles not instances
+
+Roles not instances is the rule that concept definitions name categories and responsibilities rather than particular actors or products.
+
+## Language
+
+Write “the Sovereign,” “an agent” and “a software product.” Definitions carry no personal attribution, event dates or narrative about when a decision was made. History belongs in version control.
+
+## References
+
+Use [[meta/concepts/card|cards]], headings and wikilinks to name concepts. Do not invent numbered coordinates or reproduce the numbering of another document.
+
+Concrete actors and product records belong in their own locations under the [[meta/concepts/knowledge-boundary|knowledge boundary]].

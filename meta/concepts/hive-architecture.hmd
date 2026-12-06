@@ -1,0 +1,85 @@
+---
+uri: hive/meta/concepts/hive-architecture
+tags: [concept]
+---
+
+# The hive's architecture
+
+The hive's architecture is the arrangement of a biome, the organisms it produces and the meta-work that maintains it.
+
+## Purpose
+
+Can experience become heritable knowledge, so that a new realization recovers or improves a capability without replaying its predecessors' history? The hive exists to investigate this through useful work.
+
+## Repository
+
+There are exactly four levels: `biomes/<name>/` holds each biome, `organisms/` holds what the hive produces and is empty for now, `genes/` holds the genes that genome cards reference, and `meta/` holds everything about the hive. The hive is a biome, not an organism, and depends on no external product for its definition or runtime.
+
+## Genetic model
+
+A genome is a HyperMarkdown card that brings distinct abstract genes together by reference. Genes use `genes/<domain>/<category>/<function>/geneXYZ/` from the repository root, with descriptions stored as `.hmd` cards. The [[meta/concepts/gene#Layout|layout]] organizes the material; composition and runtime expression remain an open genetic process.
+
+## Concepts
+
+### The hive and its levels
+
+- [[meta/concepts/hive|The hive]]
+- [[meta/concepts/levels|Levels]]
+- [[meta/concepts/biome|Biome]]
+- [[meta/concepts/environment|Environment]]
+- [[meta/concepts/meta-level|Meta level]]
+- [[meta/concepts/sovereign|Sovereign]]
+- [[meta/concepts/meta-work|Meta-work]]
+
+### What lives in it
+
+- [[meta/concepts/organism|Organism]]
+- [[meta/concepts/agent|Agent]]
+- [[meta/concepts/population|Population]]
+- [[meta/concepts/software-product|Software product]]
+- [[meta/concepts/software-product-genome|Software product genome]]
+
+### Heredity
+
+- [[meta/concepts/card|Card]]
+- [[meta/concepts/address|Address]]
+- [[meta/concepts/genome|Genome]]
+- [[meta/concepts/gene|Gene]]
+- [[meta/concepts/expression|Expression]]
+- [[meta/concepts/mutation|Mutation]]
+- [[meta/concepts/reflection|Reflection]]
+- [[meta/concepts/acquired-knowledge|Acquired knowledge]]
+- [[meta/concepts/generation|Generation]]
+- [[meta/concepts/sealing|Sealing]]
+- [[meta/concepts/candidate-successor|Candidate successor]]
+- [[meta/concepts/succession|Succession]]
+- [[meta/concepts/reproduction|Reproduction]]
+- [[meta/concepts/horizontal-exchange|Horizontal exchange]]
+- [[meta/concepts/write-authority|Write authority]]
+- [[meta/concepts/evolutionary-compactification|Evolutionary compactification]]
+
+### Operation
+
+- [[meta/concepts/nucleus|Nucleus]]
+- [[meta/concepts/runtime|Runtime]]
+- [[meta/concepts/hive-runtime|Hive runtime]]
+- [[meta/concepts/protocol|Protocol]]
+- [[meta/concepts/generational-strange-loop|Generational strange loop]]
+- [[meta/concepts/invocation|Invocation]]
+- [[meta/concepts/prompt|Prompt]]
+- [[meta/concepts/autonomous-loop|Autonomous loop]]
+- [[meta/concepts/genesis|Genesis]]
+- [[meta/concepts/leap|Leap]]
+- [[meta/concepts/evaluation|Evaluation]]
+
+### Principles
+
+- [[meta/concepts/knowledge-boundary|Knowledge boundary]]
+- [[meta/concepts/roles-not-instances|Roles not instances]]
+- [[meta/concepts/analogies|Analogies]]
+- [[meta/concepts/work-first|Work first]]
+- [[meta/concepts/time-budget|Time budget]]
+
+## Open
+
+[[meta/concepts/open-questions|Open questions]] gathers the unresolved choices from the concept cards.

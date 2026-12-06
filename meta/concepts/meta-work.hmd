@@ -1,0 +1,16 @@
+---
+uri: hive/meta/concepts/meta-work
+tags: [concept]
+---
+
+# Meta-work
+
+Meta-work is the work the hive performs to maintain its own definitions, conventions, checks and decisions.
+
+## Practice
+
+Conventions are written once and applied. Mechanical checks run on every change. A relay carries only what was said. A review has a fixed scope and an end.
+
+## Decision boundary
+
+The hive completes this work itself and refers genuine disagreements and irreversible acts to the [[meta/concepts/sovereign|Sovereign]]. Relaying does not add interpretation or turn a message into authority.

@@ -1,0 +1,72 @@
+---
+uri: hive/meta/genesis/protoagent/runtime
+tags: [genome/runtime, status/draft]
+genome:
+    name: protoagent-runtime
+    kind: runtime
+    generation: 0
+    lifecycle: open
+    nucleus: hive/meta/genesis/protoagent/genome
+    leap: hive/meta/leaps/protoagent
+---
+
+# Genesis of the protoagent: the runtime
+
+The [[meta/concepts/runtime|runtime]] of the
+[[meta/leaps/protoagent|protoagent]]: its self, the part that acts. It is
+described here so that it is inherited, and can change, with
+[[meta/genesis/protoagent/genome|the nucleus]].
+
+The runtime acts by invoking an external agent system, today headless Claude
+Code, with [[meta/concepts/prompt|prompt cards]]. Each gene below is a
+contract; the prompts that realize it are written as cards beside this one,
+and none exists yet.
+
+```hql#eval id=genes
+// The gene table, computed: inherited genes, then new ones, in order.
+// A successor sets `inherited` to its parent's genes and appends its own.
+type Gene = { name: String, active: Bool, origin: String, source: String }
+inherited : List<Data> = []
+new : List<Data> = [
+    {name: "Wake", active: true, origin: "new", source: "hive/meta/leaps/protoagent"},
+    {name: "Work", active: true, origin: "new", source: "hive/meta/leaps/protoagent"},
+    {name: "Reflect", active: true, origin: "new", source: "hive/meta/leaps/protoagent"},
+    {name: "Succeed", active: true, origin: "new", source: "hive/meta/leaps/protoagent"}
+]
+inherited | concat(new) | Gene
+    | map(g => {gene: "[[meta/genesis/protoagent/runtime#" + g.name + "]]", active: g.active, origin: g.origin, source: g.source})
+    | Table(columns = ["gene", "active", "origin", "source"])
+```
+<!-- hql:output id=genes hash=caf1758603d7 status=ok -->
+| gene                                        | active | origin | source                     |
+| ------------------------------------------- | ------ | ------ | -------------------------- |
+| [[meta/genesis/protoagent/runtime#Wake]]    | true   | new    | hive/meta/leaps/protoagent |
+| [[meta/genesis/protoagent/runtime#Work]]    | true   | new    | hive/meta/leaps/protoagent |
+| [[meta/genesis/protoagent/runtime#Reflect]] | true   | new    | hive/meta/leaps/protoagent |
+| [[meta/genesis/protoagent/runtime#Succeed]] | true   | new    | hive/meta/leaps/protoagent |
+<!-- /hql:output -->
+
+## Wake
+
+- When the hive's clock wakes it, the runtime MUST load its nucleus and this
+  runtime genome from their addresses, and read what is addressed to it on
+  the bus.
+
+## Work
+
+- The runtime MUST express the nucleus in the work it is given, and MUST
+  keep the product's own checks passing.
+- It MUST NOT claim work done while a check fails.
+
+## Reflect
+
+- The runtime MUST write what it learned to `acquired/`, as the nucleus's
+  Reflection gene requires.
+
+## Succeed
+
+- The runtime MUST be able to write its successor: a nucleus and a runtime,
+  writable by the successor, each gene marked inherited or new.
+- Its successor's runtime MAY differ from this one: the way the organism
+  works is inherited and can change, not only what it knows.
+- Nothing invalid is carried on: every card it writes passes `hmd lint`.

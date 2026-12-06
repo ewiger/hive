@@ -1,0 +1,57 @@
+---
+uri: hive/meta/genesis/hive/runtime
+tags: [genome/runtime, status/draft]
+genome:
+    name: hive-runtime
+    kind: runtime
+    generation: 0
+    lifecycle: open
+    nucleus: hive/meta/genesis/hive/genome
+    leap: hive/meta/leaps/hive
+---
+
+# Genesis of the hive: the runtime
+
+The [[meta/concepts/hive-runtime|runtime]] of the [[meta/leaps/hive|hive]]:
+the infrastructure every actor in it shares. It is described here so that it
+can change with [[meta/genesis/hive/genome|the hive's genome]]. The hive
+depends on no external product for any of it.
+
+The runtime genome only selects. Each gene lives in its own directory under
+`genes/`, as a contract and its expression.
+
+```hql#eval id=genes
+// The genome selects genes by their directory; each gene's contract card
+// supplies its summary. A successor sets `inherited` to its parent's
+// selection and appends its own: an ordered list, or a set by `union`.
+type Gene = { gene: String, active: Bool, origin: String }
+type GeneHead = { name: String, domain: String, category: String, function: String, summary: String, explains: String }
+type Contract = { dir: String, summary: String }
+contracts = cards
+    | filter(c => c.path | starts_with("genes/"))
+    | filter(c => c.path | ends_with("/contract.hmd"))
+    | map(c => {dir: c.path | replace_first("/contract.hmd", ""), summary: (c.header.gene | GeneHead).summary})
+    | Contract
+inherited : List<Data> = []
+new : List<Data> = [
+    {gene: "genes/hive/communication/messaging/bus", active: true, origin: "new"},
+    {gene: "genes/hive/time/scheduling/clock", active: true, origin: "new"},
+    {gene: "genes/hive/storage/history/store", active: true, origin: "new"},
+    {gene: "genes/hive/integrity/history/protection", active: true, origin: "new"}
+]
+inherited | concat(new) | Gene
+    | map(g => {
+        gene: "[[" + g.gene + "/contract]]",
+        summary: contracts | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing contract"),
+        active: g.active,
+        origin: g.origin})
+    | Table(columns = ["gene", "summary", "active", "origin"])
+```
+<!-- hql:output id=genes hash=565047d06ce4 status=ok -->
+| gene                                                 | summary                                                               | active | origin |
+| ---------------------------------------------------- | --------------------------------------------------------------------- | ------ | ------ |
+| [[genes/hive/communication/messaging/bus/contract]]  | Everyone writes in their own file and reads what is addressed to them | true   | new    |
+| [[genes/hive/time/scheduling/clock/contract]]        | Wakes whoever has something waiting, following the protocol           | true   | new    |
+| [[genes/hive/storage/history/store/contract]]        | Keeps the cards and their history                                     | true   | new    |
+| [[genes/hive/integrity/history/protection/contract]] | Keeps sealed history from being rewritten                             | true   | new    |
+<!-- /hql:output -->

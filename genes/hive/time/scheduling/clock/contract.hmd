@@ -1,0 +1,30 @@
+---
+uri: hive/genes/hive/time/scheduling/clock/contract
+tags: [gene]
+gene:
+    name: clock
+    domain: hive
+    category: time
+    function: scheduling
+    summary: Wakes whoever has something waiting, following the protocol
+    explains: hive/meta/concepts/protocol
+---
+
+# Clock
+
+Wakes whoever has something waiting, following the protocol. The idea is explained in [[meta/concepts/protocol]]; this card states it as a
+contract, and [[genes/hive/time/scheduling/clock/expression|its expression]] realizes it.
+
+## Terms
+
+- $\mathrm{waiting}(a)$ holds when an entry addressed to $a$ is unread, or a task of $a$ is open.
+- $P$, the hive's protocol.
+
+## Contract
+
+1. On each tick, the clock wakes every $a$ with $\mathrm{waiting}(a)$, and no other.
+2. Every waking follows $P$: its time budget, and its rules for ending a generation and for sealing.
+
+## Source
+
+The first attempt's learnings, on the tick.

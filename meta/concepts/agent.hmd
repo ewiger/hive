@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/agent
+tags: [concept]
+---
+
+# Agent
+
+An agent is a simulation, role-played with a prompt, that works in the ordinary project.
+
+## Place
+
+Agents are the biome's internal [[meta/concepts/environment|environment]], not organisms. An agent needs no sandbox, clone or secret environment to qualify as an agent.
+
+## Knowledge and transition
+
+An agent can keep reusable working knowledge in its own genome card and experience in its own `acquired/`. This does not establish an evolutionary process.
+
+An agent becomes an [[meta/concepts/organism|organism]] only if the hive produces it with its own genome, loop and boundary.
+
+## Open
+
+The transition is subject to the open [[meta/concepts/organism#Open|organism criteria]].

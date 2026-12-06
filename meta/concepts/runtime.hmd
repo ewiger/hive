@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/runtime
+tags: [concept]
+---
+
+# Runtime
+
+An organism's runtime is the operational compartment through which it expresses its genome and acts.
+
+## Ownership
+
+The runtime belongs to the organism and is intended to evolve through its hereditary description. It and the [[meta/concepts/nucleus|nucleus]] are parts of one identity.
+
+The [[meta/concepts/hive-runtime|hive runtime]] belongs to the biome and supplies shared infrastructure. Organism self-construction still depends on an execution environment with models, compute and storage.
+
+## Operations
+
+Resolving cards, invoking action, persisting results, observing events, scheduling continuation and requesting sealing are candidate operations, not a fixed instruction set.
+
+The current genome card and abstract genes do not yet define a complete process for constructing this machinery.
+
+## Open
+
+The operational interface, the bootstrap substrate and the reconstruction of runtime behavior from genes remain open.

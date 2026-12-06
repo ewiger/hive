@@ -1,0 +1,18 @@
+---
+uri: hive/meta/concepts/card
+tags: [concept]
+---
+
+# Card
+
+A card is an individually addressable unit of knowledge stored as a HyperMarkdown document.
+
+## Storage
+
+Everything the hive stores is an `.hmd` card, prompts included. Front matter holds structured metadata; headings and subsections organize the body; wikilinks reference cards and headings by name.
+
+Each concept card has `uri: hive/meta/concepts/<slug>` and `tags: [concept]`. The `uri` field is the hive's metadata convention, not a built-in HyperMarkdown resolver.
+
+## Granularity
+
+A genome card brings together several abstract features through references. A [[meta/concepts/gene|gene]] has its own directory in the [[meta/concepts/gene#Layout|gene layout]], with its description stored as `.hmd` cards. A directory groups cards; it is not itself a card, and one gene need not equal one file.

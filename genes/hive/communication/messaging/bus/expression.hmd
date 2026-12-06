@@ -1,0 +1,55 @@
+---
+uri: hive/genes/hive/communication/messaging/bus/expression
+tags: [gene, expression, status/draft]
+gene:
+    name: bus
+---
+
+# Bus: expression
+
+How [[genes/hive/communication/messaging/bus/contract|the Bus contract]] is realized: as one card for each actor, and a prompt part that tells an actor how to use its own.
+
+## Files
+
+The file of an actor `<name>` is the card `biomes/hive/bus/<name>.hmd`. Its front matter holds the actor's entries and what the actor has read:
+
+```yaml
+uri: hive/biomes/hive/bus/ada
+tags: [bus]
+bus:
+    actor: ada
+    read: [yy-1]
+    entries:
+        - {id: ada-1, to: [yy], kind: question, closes: ""}
+        - {id: ada-2, to: [yy], kind: note, closes: yy-1}
+```
+
+- `id` is the actor's name and a number, counted up within the file.
+- `to` names the recipients.
+- `kind` is `task`, `question`, `review`, `decision` or `note`.
+- `closes` is the `id` of the task this entry completes, or empty.
+- `read` lists the `id` of every entry of another actor that this actor has taken in.
+
+The text of an entry is the section of the card's body whose heading is the entry's `id`.
+
+## Prompt parts
+
+### Bus
+
+Your file on the bus is `biomes/hive/bus/<name>.hmd`. Write only in it.
+
+- To read: the entries addressed to you are listed in your waking. Open each one in its author's file, under the heading that is its `id`. Then add its `id` to `read` in your own file.
+- To write: add an entry to `entries` in your own file, with the next number, and its text under a heading that is its `id`. Every task, question, review and decision you make is an entry.
+- To finish a task: write an entry whose `closes` is the task's `id`, saying what was done and where the evidence is.
+
+- Kept: Ada is asked a question in `yy-3`. She adds `yy-3` to her `read` and answers in `ada-4`, addressed to `yy`, in her own file.
+- Broken: Ada writes her answer under the heading `yy-3` in the file of `yy`.
+
+## Editing
+
+- Place the Bus part in every prompt that wakes an actor, with `<name>` replaced by the actor's name.
+- Create an actor's file when the actor is created, with empty `read` and `entries`.
+
+## Validation
+
+Not validated: no actor has a file yet. The first clause of the contract can be checked from the store's history, by comparing the author of each change with the file changed. The second holds when a waking lists exactly the rows the [[genes/hive/time/scheduling/clock/expression|clock's]] waiting query gives for that actor.

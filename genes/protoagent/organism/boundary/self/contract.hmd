@@ -1,0 +1,61 @@
+---
+uri: hive/genes/protoagent/organism/boundary/self/contract
+tags: [gene, status/draft]
+gene:
+    name: self
+    domain: protoagent
+    category: organism
+    function: boundary
+    summary: An organism is its nucleus and the runtime that expresses and maintains it; everything else is environment
+    explains: hive/meta/concepts/organism
+---
+
+# Self
+
+What is inside an organism, what is its environment, and from when an actor
+counts as alive. The ideas are explained in [[meta/concepts/organism]],
+[[meta/concepts/environment]], [[meta/concepts/write-authority]] and
+[[meta/concepts/generational-strange-loop]]; this card states them as a
+contract.
+
+## Terms
+
+- An organism in generation $k$ is a pair $o_k = (N_k, R_k)$: its nucleus
+  $N_k$, the genome cards, and its runtime $R_k$, the self that acts.
+- $\mathrm{start}(N)$ is a runtime started from the nucleus $N$ alone, with
+  no history of any earlier runtime.
+- $\mathrm{succ}(R)$ is the nucleus that the runtime $R$ writes for its
+  successor.
+- $\mathrm{inside}(o_k) = N_k \cup R_k \cup \mathrm{record}(o_k)$, where
+  $\mathrm{record}(o_k)$ is what $o_k$ wrote of its work: its runs and its
+  `acquired/`.
+- The environment of $o_k$ is everything in its biome outside
+  $\mathrm{inside}(o_k)$: the biome's runtime, agents, other organisms, and
+  the external forces it works on.
+
+## Contract
+
+1. **Expression.** $R_k = \mathrm{start}(N_k)$: the runtime is the
+   expression of the nucleus, and of nothing else that persists.
+2. **Maintenance.** $N_{k+1} = \mathrm{succ}(R_k)$: the nucleus is
+   maintained by the runtime, and by no one else, except through a recorded
+   intervention of the Sovereign.
+3. **Membrane.** Nothing in the environment writes inside
+   $\mathrm{inside}(o_k)$. The environment reaches $o_k$ only through entries
+   addressed to it on the bus, and $o_k$ records in its `acquired/` what it
+   took from each one.
+4. **Action.** $o_k$ writes outside $\mathrm{inside}(o_k)$ only the work it
+   was given, and its own entries on the bus.
+5. **Life.** An actor is alive from the first $k$ for which $R_k$ does work,
+   writes $N_{k+1} = \mathrm{succ}(R_k)$, and $\mathrm{start}(N_{k+1})$ does
+   work in turn. Until then it is an agent: part of the environment,
+   role-played with a prompt.
+6. **Habitat.** The biome is where the organism lives and evolves, and is
+   never inside it.
+
+## Source
+
+The discussion of boundaries with Yy, 2026-12-06: the biome as the place
+where things evolve, agents interacting, what counts as a living organism and
+from when, and the runtime as the expression of the genome and its
+maintainer.

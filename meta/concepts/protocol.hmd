@@ -1,0 +1,27 @@
+---
+uri: hive/meta/concepts/protocol
+tags: [concept]
+---
+
+# Protocol
+
+A protocol is the set of rules by which the hive's clock runs the life of those who live in it: when they wake, for how long, what ends their work, and through which channels it passes.
+
+## Part of the clock
+
+The protocol belongs to the clock of the [[meta/concepts/hive-runtime|hive runtime]]. The clock is the mechanism that wakes whoever has something waiting; the protocol is what it follows. It covers:
+
+- what wakes an actor: an entry addressed to it on the bus, or an open task;
+- the [[meta/concepts/time-budget|time budget]] of a session, and how many sessions a piece of work may take;
+- what ends a [[meta/concepts/generation|generation]], and when the clock asks for [[meta/concepts/sealing|sealing]];
+- which channels on the bus carry tasks, questions and decisions.
+
+## Boundary
+
+A protocol is the biome's, not heredity. An organism lives under it and does not inherit it: a [[meta/concepts/genome|genome]] holds genes, and the rules of the environment stay outside it. A genome MAY name the protocol it was made for.
+
+A protocol changes by the hive's own [[meta/concepts/meta-work|meta-work]]: it is a card, written once and applied without asking. Only a change that someone would decide differently goes to the [[meta/concepts/sovereign|Sovereign]].
+
+## Open
+
+Whether an organism may propose changes to the protocol it lives under, how several protocols coexist in one biome, and how the clock enforces them remain open.

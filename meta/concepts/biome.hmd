@@ -1,0 +1,18 @@
+---
+uri: hive/meta/concepts/biome
+tags: [concept]
+---
+
+# Biome
+
+A biome is the environment in which organisms can live and work.
+
+## Contents
+
+A biome contains its [[meta/concepts/environment|internal and external environment]] and owns the infrastructure shared by its population. Organisms belong to the [[meta/concepts/levels|organisms level]], even while living in a biome.
+
+The [[meta/concepts/hive|hive]] is a biome. A biome continues to exist when an organism ceases activity; it does not acquire an organism's identity or genome by hosting it.
+
+## Open
+
+How organisms participate in more than one biome remains open.

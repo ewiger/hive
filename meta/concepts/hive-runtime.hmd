@@ -1,0 +1,29 @@
+---
+uri: hive/meta/concepts/hive-runtime
+tags: [concept]
+---
+
+# Hive runtime
+
+The hive runtime is the biome-owned infrastructure for communication, waking actors, storing cards and protecting sealed history.
+
+## Components
+
+| Component | Responsibility |
+| --- | --- |
+| Bus | Everyone writes in their own file and reads what is addressed to them |
+| Clock | Wake whoever has something waiting, following the [[meta/concepts/protocol|protocol]] |
+| Store | Retain cards and their history |
+| Protection | Prevent rewriting of sealed history |
+
+Persisted messages and prompts follow the [[meta/concepts/card|card convention]]. The [[meta/concepts/time-budget|time budget]] bounds sessions and continuation.
+
+## Boundary
+
+The hive's runtime depends on no external product. It does not become an organism's runtime merely by invoking that organism.
+
+Shared infrastructure preserves [[meta/concepts/write-authority|local write authority]] while supporting communication. Protection of history must survive changes to an organism's machinery.
+
+## Open
+
+The concrete bus, clock and its protocol, storage, delivery semantics and enforcement mechanisms remain open.

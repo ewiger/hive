@@ -1,0 +1,41 @@
+---
+uri: hive/meta/concepts/analogies
+tags: [concept]
+---
+
+# Analogies
+
+Analogies are limited comparisons that clarify the hive's boundaries and ambitions without prescribing mechanisms.
+
+## Biological comparisons
+
+| Analogy | Adopt | Do not assume |
+| --- | --- | --- |
+| Biome | A shared environment for a population | That the environment is itself an organism |
+| DNA | Heritable descriptions and composable features | Biochemistry or nucleotide encoding |
+| RNA and proteins | A contract transcribed by queries into a message, and the prompt parts built from it | One gene per function or literal molecular processes |
+| Stem cell | A small undifferentiated seed capable of specialization | Fixed developmental stages or copying every byte |
+| Death | An archived generation becomes read-only | Destruction of knowledge or the end of organism identity |
+| Cell division | Creation of independently evolving identities | Physical duplication of all inherited material |
+| Natural selection | Variation and environmental pressure | Random search, compulsory competition or a fixed fitness function |
+
+## Other comparisons
+
+| Analogy | Adopt | Do not assume |
+| --- | --- | --- |
+| Durable cryptographic addressing | Identity, possible integrity checks and signatures | A blockchain, currency or proof of semantic correctness |
+| Source, intermediate form and execution | Distinct representation and realization | Deterministic compilation of all knowledge |
+| Construction blocks | Separately understandable contracts and composition | Universal connectors or absence of dependencies |
+| Operating system | Invocation facilities and protected invariants | Permanently fixed organism machinery |
+| Hands drawing each other | Reciprocal construction across generations | Instantaneous circular rewriting or separate organisms |
+| Software factory | Useful engineering work | A fixed team topology or only software as output |
+| Root authority | A decision boundary for authorized intervention | Silent retroactive changes to history |
+| Self-extracting program | Reconstruction from a compact description | Independence from execution resources |
+
+## Constraint
+
+[[meta/concepts/work-first|Work comes first]]. These comparisons establish neither biological equivalence nor a working genetic process.
+
+## Open
+
+Which analogies remain useful as the gene model and actual operation develop remains open.

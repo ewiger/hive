@@ -1,0 +1,21 @@
+---
+uri: hive/meta/concepts/levels
+tags: [concept]
+---
+
+# Levels
+
+The levels are the four repository divisions that separate biomes, organisms, genes and work about the hive.
+
+## Repository
+
+| Level | Location | Contents |
+| --- | --- | --- |
+| Biomes | `biomes/<name>/` | Each [[meta/concepts/biome|biome]], the environment of organisms |
+| Organisms | `organisms/` | What the hive itself produces; empty until it produces an organism |
+| Genes | `genes/` | [[meta/concepts/gene|Genes]] organized by domain, category and function, referenced by genome cards |
+| Meta | `meta/` | The Sovereign, Genesis, experiments, leaps, concepts and reports |
+
+## Distinction
+
+Descriptions, realized activity and environmental conditions are different aspects of an organism's world, not additional repository levels. An organism's internal organization does not add another top-level division.

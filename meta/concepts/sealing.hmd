@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/sealing
+tags: [concept]
+---
+
+# Sealing
+
+Sealing is the act of making a completed hereditary record permanently read-only.
+
+## Protection
+
+Sealed material cannot be rewritten retrospectively, including by an evolving runtime or sovereign intervention. Descendants reference it and create new material when change is needed.
+
+Retaining referenced material and its dependencies is necessary for durable inheritance. Read-only status alone does not ensure availability.
+
+## Scope
+
+Sealing preserves history; it does not necessarily terminate an organism's identity. It follows useful work under [[meta/concepts/work-first|work first]], rather than serving as a prerequisite to activity.
+
+## Open
+
+The archival scope beyond the genome, sealing conditions, concurrent writes and recovery from a failed transition remain open.

@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/generation
+tags: [concept]
+---
+
+# Generation
+
+A generation is a unit of an organism's work worth passing on.
+
+## Continuity
+
+A generation relates work and its resulting hereditary material within the history of one [[meta/concepts/organism|organism]]. It is not a block of time, a session count or merely a stopped execution.
+
+## History
+
+The intended hereditary model distinguishes inherited material, work performed from it and a candidate for what comes next. Sealed material remains available to later generations by reference.
+
+No particular task size or transition schedule is implied by the word.
+
+## Open
+
+The precise unit of work, its completion criteria and its relationship to sessions and sealing remain open.

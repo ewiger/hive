@@ -1,0 +1,20 @@
+---
+uri: hive/genes/hive/integrity/consistency/levels/expression
+tags: [gene, expression]
+gene:
+    name: levels
+---
+
+# Levels: expression
+
+How [[genes/hive/integrity/consistency/levels/contract|the Levels contract]] is realized.
+
+```hql#eval id=outside
+// Cards whose first path segment is not a level. Expressed when empty.
+levels = {"biomes", "organisms", "genes", "meta"}
+cards
+    | filter(c => (levels | contains(c.path | split("/") | first | unwrap_or(""))) == false)
+    | map(c => c.path)
+```
+<!-- hql:output id=outside hash=09f3e1b89975 status=ok -->
+<!-- /hql:output -->

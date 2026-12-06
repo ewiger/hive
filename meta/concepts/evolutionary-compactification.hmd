@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/evolutionary-compactification
+tags: [concept]
+---
+
+# Evolutionary compactification
+
+Evolutionary compactification is the extraction of reusable hereditary knowledge that preserves capability while reducing the history a successor must replay.
+
+## Transformation
+
+Repeated experience may yield a general strategy, constraint, capability contract or reconstructive description. Product facts and environment facts remain in their own records under the [[meta/concepts/knowledge-boundary|knowledge boundary]].
+
+Compactification can operate repeatedly on already generalized knowledge. It is not simply shorter wording.
+
+## Evidence
+
+A useful result lets a fresh realization recover or improve capability without consuming the full ancestral conversation. Relevant dependencies count toward the inherited material; unique historical evidence remains referenceable.
+
+A shorter description that no longer supports the work is not an improvement.
+
+## Open
+
+Measures of reconstructive sufficiency, capability preservation and useful reduction remain open.

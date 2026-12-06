@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/acquired-knowledge
+tags: [concept]
+---
+
+# Acquired knowledge
+
+Acquired knowledge is the record of what an actor experienced during a run.
+
+## Location and content
+
+It belongs in the actor's `acquired/` as [[meta/concepts/card|cards]]. It records what the actor tried, observed and concluded, linking to product evidence without copying product features, issues, tests or state.
+
+Tool capabilities, paths and limits belong in the environment. A run record may link to those facts while describing their effect on the actor's work.
+
+## Heredity
+
+Experience is not automatically a [[meta/concepts/gene|gene]]. Generalization can produce a separately stated working principle, while the experience remains available as evidence.
+
+## Open
+
+Which run records are retained at sealing, and what may be pruned without losing necessary evidence, remain open.

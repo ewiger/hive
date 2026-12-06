@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/succession
+tags: [concept]
+---
+
+# Succession
+
+Succession is the continuation of the same organism through another generation.
+
+## Identity and inheritance
+
+A [[meta/concepts/candidate-successor|candidate successor]] becomes the basis for continued work while prior sealed material remains available. Succession preserves organism identity; [[meta/concepts/reproduction|reproduction]] creates another independent identity.
+
+## Transition
+
+The [[meta/concepts/generation|unit of work]] and its hereditary value govern the intended transition. Expiration of a session is not by itself a reason to declare a new generation.
+
+This is a design relation, not a prescribed sequence of genetic operations.
+
+## Open
+
+Acceptance criteria, transition triggers, handover and recovery after unsuccessful succession remain open.

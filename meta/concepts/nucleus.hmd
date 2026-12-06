@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/nucleus
+tags: [concept]
+---
+
+# Nucleus
+
+The nucleus is the intended compartment of an organism that holds and organizes its hereditary material.
+
+## Organization
+
+The nucleus contains the organism's [[meta/concepts/genome|genome]] and the relations needed to interpret what it inherits. It is not a separate organism.
+
+Its own organization, as well as the organism's [[meta/concepts/runtime|runtime]], is intended to have a hereditary description. Genes follow the [[meta/concepts/gene#Layout|gene layout]]; the nucleus's wider organization remains open.
+
+## Construction
+
+The nucleus describes machinery that acts; that machinery can help construct a candidate successor nucleus. The [[meta/concepts/generational-strange-loop|generational strange loop]] relates these roles across generations.
+
+## Open
+
+How the nucleus first differentiates, how its organization is described and how that description is reconstructed remain open.

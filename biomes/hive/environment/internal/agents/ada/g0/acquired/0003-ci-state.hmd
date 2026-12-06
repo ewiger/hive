@@ -1,0 +1,16 @@
+---
+uri: hive/biomes/hive/environment/internal/agents/ada/g0/acquired/0003-ci-state
+source: run ada-g0-20261206-170442, tab commit b6e5637 on work/ada
+---
+
+# Where issue 0003 (CI) stands
+
+- `.github/workflows/ci.yml` runs Rust fmt/clippy/test, UI `npm ci` + build, `hmd lint`,
+  and the `hql render` diff check.
+- Commit b6e5637: PRs limited to `main`; hmd pinned 0.6.1 (was 0.5.1; 0.6.1 is the
+  version Genesis names); `doc/status/index.hmd` now names both pins.
+- Verified locally: `hql render` over the views gives no diff (hql 0.8.0).
+- Not verified: `hmd` is not installed locally, so `hmd lint` and whether PyPI has
+  HyperMarkDown 0.6.1 are unchecked. `cargo fmt --check` printed help locally (toolchain
+  oddity), not checked. The issue card's column is still `todo`; moving it needs the
+  kanban re-render in the same commit, and a green run on GitHub.

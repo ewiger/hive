@@ -1,0 +1,25 @@
+---
+uri: hive/meta/concepts/environment
+tags: [concept]
+---
+
+# Environment
+
+The environment is the set of conditions, resources and actors surrounding an organism's work.
+
+## Internal and external
+
+| Part | Location | Meaning |
+| --- | --- | --- |
+| Internal | `biomes/<name>/environment/internal/<category>/<name>/` | What lives within the biome besides organisms; the first category is `agents/` |
+| External | `biomes/<name>/environment/external/<category>/<name>/` | Forces from outside; the first category is `software-products/` |
+
+## Knowledge
+
+Facts about available tools, paths and limits belong here. Product features and state belong to the product's own records, even when an environment card describes access to that product.
+
+Tasks, models, resources, feedback and other actors can influence work. Such influence does not itself grant authority over another actor's hereditary material.
+
+## Open
+
+Additional categories and the discovery of environment records remain open.

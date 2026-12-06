@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/write-authority
+tags: [concept]
+---
+
+# Write authority
+
+Write authority is the boundary that determines who may change an actor's hereditary material.
+
+## Local control
+
+An organism constructs its own candidate successor. Another organism may communicate knowledge or proposals but cannot directly rewrite that hereditary material.
+
+The [[meta/concepts/sovereign|Sovereign]] can authorize an explicit meta-level intervention. Such authority does not permit rewriting [[meta/concepts/sealing|sealed history]].
+
+## Shared infrastructure
+
+Shared storage and communication do not imply shared genetic write access. A service writing on behalf of an actor must preserve that actor's authority boundary.
+
+## Open
+
+Enforcement, delegation and the recording of authorized interventions remain open.

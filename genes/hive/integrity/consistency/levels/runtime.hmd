@@ -1,0 +1,31 @@
+---
+uri: hive/genes/hive/integrity/consistency/levels/runtime
+tags: [gene, runtime]
+gene:
+    name: levels
+    implemented: true
+---
+
+# Levels: runtime
+
+How [[genes/hive/integrity/consistency/levels/genome|the Levels genome]] is implemented.
+
+```hql#eval id=outside
+// Cards whose first path segment is not a level. The obligation holds when this is empty.
+// README.md is the door, which Homeostasis admits; it is not a card.
+levels = {"biomes", "organisms", "genes", "meta"}
+cards
+    | filter(c => c.path != "README.md")
+    | filter(c => (levels | contains(c.path | split("/") | first | unwrap_or(""))) == false)
+    | map(c => c.path)
+```
+<!-- hql:output id=outside hash=8f5aae75b176 status=ok -->
+<!-- /hql:output -->
+
+## Verification
+
+The query above is the verification: the obligation holds when its output is empty. It is run before every commit.
+
+## Reflection
+
+None yet.

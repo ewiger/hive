@@ -1,0 +1,21 @@
+---
+uri: hive/genes/hive/governance/decision/sovereign/runtime
+tags: [gene, runtime]
+gene:
+    name: sovereign
+    implemented: false
+---
+
+# Sovereign: runtime
+
+How [[genes/hive/governance/decision/sovereign/genome|the Sovereign genome]] is implemented.
+
+Not yet implemented.
+
+## Verification
+
+Nothing to verify: the runtime implements nothing.
+
+## Reflection
+
+The bus exists now, so a decision can be an entry of kind `decision`. What is missing is a query that finds the questions that were contested or irreversible and shows that each was decided by the Sovereign.

@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/governance/conventions/meta-work/contract
-tags: [gene]
+uri: hive/genes/hive/governance/conventions/meta-work/genome
+tags: [gene, genome]
 gene:
     name: meta-work
     domain: hive
@@ -12,10 +12,10 @@ gene:
 
 # Meta-work
 
-Conventions, checks and reviews are the hive's own work. The idea is explained in [[meta/concepts/meta-work]]; this card states it as a
-contract, and [[genes/hive/governance/conventions/meta-work/expression|its expression]] realizes it.
+Conventions, checks and reviews are the hive's own work. The idea is explained in [[meta/concepts/meta-work]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/governance/conventions/meta-work/runtime|Its runtime]] implements them.
 
-## Contract
+## Obligations
 
 1. A convention is written once, as a card, and applied without asking.
 2. A relay of an entry carries exactly what the entry says: nothing added, nothing removed.

@@ -1,0 +1,21 @@
+---
+uri: hive/genes/hive/integrity/history/protection/runtime
+tags: [gene, runtime]
+gene:
+    name: protection
+    implemented: false
+---
+
+# Protection: runtime
+
+How [[genes/hive/integrity/history/protection/genome|the Protection genome]] is implemented.
+
+Not yet implemented.
+
+## Verification
+
+Nothing to verify: the runtime implements nothing.
+
+## Reflection
+
+The implementation needs a check over tags and commits, which a query over the vault does not see.

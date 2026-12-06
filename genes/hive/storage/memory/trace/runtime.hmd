@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/hive/storage/memory/trace/expression
-tags: [gene, expression, status/draft]
+uri: hive/genes/hive/storage/memory/trace/runtime
+tags: [gene, runtime, status/draft]
 gene:
     name: trace
+    implemented: true
 ---
 
-# Trace: expression
+# Trace: runtime
 
-How [[genes/hive/storage/memory/trace/contract|the Trace contract]] is realized: as one file for each day, outside the vault and ignored by git, written and read with HQL, and a prompt part that tells an actor how to do both.
+How [[genes/hive/storage/memory/trace/genome|the Trace genome]] is implemented: as one file for each day, outside the vault and ignored by git, written and read with HQL, and a prompt part that tells an actor how to do both.
 
 ## Files
 
@@ -69,7 +70,7 @@ The hive's trace is `.hive/trace/`, a log of events that is never committed. It 
 
 ## Editing
 
-- Place the Trace part in every prompt that wakes an actor, after the [[genes/hive/communication/messaging/bus/expression#Bus|Bus part]], with `bob` replaced by the actor's name.
+- Place the Trace part in every prompt that wakes an actor, after the [[genes/hive/communication/messaging/bus/runtime#Bus|Bus part]], with `bob` replaced by the actor's name.
 - The clock writes a `wake` event for each session it starts and a `sleep` event for each it stops, under the name `clock`.
 - The commands in the part are the two programs above, each given to `hql eval`. Change a program there and in the part together.
 
@@ -77,6 +78,11 @@ The hive's trace is `.hive/trace/`, a log of events that is never committed. It 
 
 How many days are kept comes from the hive's [[meta/concepts/protocol|protocol]]. While no protocol card exists, no actor deletes a day's file; the person may.
 
-## Validation
+## Verification
 
 Both commands were run on 2026-12-06 with HQL 0.8.0, by a session writing as `meta`. The write added one line to the day's file and left the line before it; a text holding both kinds of quotation mark was written as valid JSON. The read gave the events of two days in order. `git status` did not show the files. The write fails if `.hive/trace/` does not exist. No actor has used the part in a waking yet.
+
+## Reflection
+
+- The trace was read and written through a whole day of sessions writing as `meta`, and it carried what one session left for the next. No agent has used it in a waking.
+- The Trace part is long. Most of its length is the two commands, which every actor needs word for word.

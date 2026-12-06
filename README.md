@@ -51,10 +51,10 @@ The repository defines four organizational levels. Each card belongs to exactly 
 |---|---|
 | `biomes/hive/` | The Hive environment, including agents, communication infrastructure and software products under development. |
 | `organisms/` | Organisms produced by the Hive. |
-| `genes/` | Gene definitions, including their contracts and expressions, organized as `genes/<domain>/<category>/<function>/<name>/`. |
+| `genes/` | Gene definitions, each a genome and a runtime, organized as `genes/<domain>/<category>/<function>/<name>/`. |
 | `meta/` | Genesis configurations, experiments, the Sovereign, evolutionary leaps and conceptual specifications. |
 
-A genome is a card containing references to selected genes. Gene definitions are maintained independently of the genomes that reference them.
+Whatever lives in the Hive is a genome and a runtime, and nothing more. A genome is a contract for gene expression: a card that says what must be expressed, in words, in mathematics and as a LEN ontology, and selects genes by reference. A runtime is the implementation: the queries, programs and prompt parts that turn the selected genes into something that works, closed by its verification and a reflection on it. The hive, each agent and each gene are all written as this pair, `genome.hmd` and `runtime.hmd`. Gene definitions are maintained independently of the genomes that select them.
 
 The conceptual model and architectural principles are documented in [Hive Architecture](meta/concepts/hive-architecture.hmd).
 
@@ -80,8 +80,8 @@ Genesis defines the initial configuration from which the Hive and its organisms 
 
 The Hive's configuration consists of two components:
 
-- [Genome](meta/genesis/hive/genome.hmd) - references to genes defining its inherited properties and capabilities.
-- [Runtime](meta/genesis/hive/runtime.hmd) - references to genes defining its operational mechanisms, including communication, scheduling, storage, tracing and protection.
+- [Genome](meta/genesis/hive/genome.hmd) - the contract: the genes the Hive selects, each stating its obligations in words.
+- [Runtime](meta/genesis/hive/runtime.hmd) - the implementation: for each selected gene, its runtime and whether it works yet.
 
 The protoagent follows the same structure.
 
@@ -103,8 +103,8 @@ The clock coordinates the activation of actors according to pending work and ava
 
 Both mechanisms are defined through genes:
 
-- [Communication bus](genes/hive/communication/messaging/bus/expression.hmd)
-- [Clock](genes/hive/time/scheduling/clock/expression.hmd)
+- [Communication bus](genes/hive/communication/messaging/bus/runtime.hmd)
+- [Clock](genes/hive/time/scheduling/clock/runtime.hmd)
 
 ## Memory
 
@@ -120,7 +120,7 @@ Short-term memory supports immediate reasoning and execution. Medium-term memory
 
 The trace uses JSON Lines, with one event per line, and is excluded from Git.
 
-The event schema and read/write operations are defined in the [trace expression](genes/hive/storage/memory/trace/expression.hmd).
+The event schema and read/write operations are defined in the [trace runtime](genes/hive/storage/memory/trace/runtime.hmd).
 
 ## Sealing generations
 
@@ -148,8 +148,8 @@ With `hmd` and `hql` available on `PATH`, the repository can be checked using:
 
 ```sh
 hmd lint
-hql render --cell outside --emit after genes/hive/integrity/consistency/levels/expression.hmd
-hql render --cell not_cards --emit after genes/hive/integrity/validity/homeostasis/expression.hmd
+hql render --cell outside --emit after genes/hive/integrity/consistency/levels/runtime.hmd
+hql render --cell not_cards --emit after genes/hive/integrity/validity/homeostasis/runtime.hmd
 ```
 
 The `outside` cell identifies cards outside the defined organizational levels. The `not_cards` cell identifies files that have not been converted into cards.

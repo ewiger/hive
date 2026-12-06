@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/agent/role/construction/builder/expression
-tags: [gene, expression, status/draft]
+uri: hive/genes/agent/role/construction/builder/runtime
+tags: [gene, runtime, status/draft]
 gene:
     name: builder
+    implemented: true
 ---
 
-# Builder: expression
+# Builder: runtime
 
-How [[genes/agent/role/construction/builder/contract|the Builder contract]] is realized: as a prompt part for the agent that plays the role.
+How [[genes/agent/role/construction/builder/genome|the Builder genome]] is implemented: as a prompt part for the agent that plays the role.
 
 ## Prompt parts
 
@@ -20,8 +21,12 @@ You are the builder. You build software the way a person does: read the code, de
 
 ## Editing
 
-- Place the Builder part in the prompt of the agent that plays the role, after the [[genes/hive/storage/memory/trace/expression#Trace|Trace part]].
+- Place the Builder part in the prompt of the agent that plays the role, after the [[genes/hive/storage/memory/trace/runtime#Trace|Trace part]].
 
-## Validation
+## Verification
 
-Not validated: no task has been built under this part yet.
+Not verified: no task has been built under this part yet.
+
+## Reflection
+
+None yet: no agent has been woken with this part.

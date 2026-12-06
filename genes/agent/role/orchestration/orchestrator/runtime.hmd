@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/agent/role/orchestration/orchestrator/expression
-tags: [gene, expression, status/draft]
+uri: hive/genes/agent/role/orchestration/orchestrator/runtime
+tags: [gene, runtime, status/draft]
 gene:
     name: orchestrator
+    implemented: true
 ---
 
-# Orchestrator: expression
+# Orchestrator: runtime
 
-How [[genes/agent/role/orchestration/orchestrator/contract|the Orchestrator contract]] is realized: as a prompt part for the agent that plays the role.
+How [[genes/agent/role/orchestration/orchestrator/genome|the Orchestrator genome]] is implemented: as a prompt part for the agent that plays the role.
 
 ## Prompt parts
 
@@ -20,8 +21,12 @@ You are the orchestrator. Turn what is wanted into tasks. Give each task to one 
 
 ## Editing
 
-- Place the Orchestrator part in the prompt of the agent that plays the role, after the [[genes/hive/storage/memory/trace/expression#Trace|Trace part]].
+- Place the Orchestrator part in the prompt of the agent that plays the role, after the [[genes/hive/storage/memory/trace/runtime#Trace|Trace part]].
 
-## Validation
+## Verification
 
-Not validated: no task has been given on the bus yet.
+Not verified: no task has been given on the bus yet.
+
+## Reflection
+
+None yet: no agent has been woken with this part.

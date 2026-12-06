@@ -1,62 +1,39 @@
 ---
 uri: hive/meta/genesis/hive/genome
 tags: [genome/genesis, biome, status/draft]
+leap: hive/meta/leaps/hive
 genome:
     name: hive
-    kind: nucleus
     generation: 0
     lifecycle: open        # open until sealed; sealed generations never change
     runtime: hive/meta/genesis/hive/runtime
-    leap: hive/meta/leaps/hive
+    genes:
+        - {gene: genes/hive/integrity/consistency/formula, active: true, origin: new}
+        - {gene: genes/hive/integrity/consistency/levels, active: true, origin: new}
+        - {gene: genes/hive/integrity/validity/homeostasis, active: true, origin: new}
+        - {gene: genes/hive/integrity/identity/addresses, active: true, origin: new}
+        - {gene: genes/hive/integrity/history/protection, active: true, origin: new}
+        - {gene: genes/hive/governance/decision/sovereign, active: true, origin: new}
+        - {gene: genes/hive/governance/conventions/meta-work, active: true, origin: new}
+        - {gene: genes/hive/governance/priority/work-first, active: true, origin: new}
+        - {gene: genes/hive/communication/messaging/bus, active: true, origin: new}
+        - {gene: genes/hive/time/scheduling/clock, active: true, origin: new}
+        - {gene: genes/hive/storage/history/store, active: true, origin: new}
+        - {gene: genes/hive/storage/memory/trace, active: true, origin: new}
 ---
 
 # Genesis of the hive: the genome
 
 The genome of the [[meta/leaps/hive|hive]], a biome: the place where agents,
 and one day organisms, live and work. It describes the hive itself, not any
-one of them. What the hive runs on, its bus and clock, is
-[[meta/genesis/hive/runtime|its runtime]].
+one of them.
 
-The genome only selects. Each gene lives in its own directory under
-`genes/`, as a contract and its expression; the concept it makes precise is
-named in the contract.
+A [[meta/concepts/genome|genome]] is a contract for gene expression: it says
+what must be expressed, in words, and nothing about how. This one is the
+selection in this card's front matter. Each selected gene lives in its own
+directory under `genes/`, and the gene's own `genome.hmd` states its
+obligations. A successor copies its parent's selection, marks what it keeps
+as inherited, and appends its own.
 
-```hql#eval id=genes
-// The genome selects genes by their directory; each gene's contract card
-// supplies its summary. A successor sets `inherited` to its parent's
-// selection and appends its own: an ordered list, or a set by `union`.
-type Gene = { gene: String, active: Bool, origin: String }
-type GeneHead = { name: String, domain: String, category: String, function: String, summary: String, explains: String }
-type Contract = { dir: String, summary: String }
-contracts = cards
-    | filter(c => c.path | starts_with("genes/"))
-    | filter(c => c.path | ends_with("/contract.hmd"))
-    | map(c => {dir: c.path | replace_first("/contract.hmd", ""), summary: (c.header.gene | GeneHead).summary})
-    | Contract
-inherited : List<Data> = []
-new : List<Data> = [
-    {gene: "genes/hive/integrity/consistency/levels", active: true, origin: "new"},
-    {gene: "genes/hive/governance/decision/sovereign", active: true, origin: "new"},
-    {gene: "genes/hive/governance/conventions/meta-work", active: true, origin: "new"},
-    {gene: "genes/hive/integrity/validity/homeostasis", active: true, origin: "new"},
-    {gene: "genes/hive/integrity/identity/addresses", active: true, origin: "new"},
-    {gene: "genes/hive/governance/priority/work-first", active: true, origin: "new"}
-]
-inherited | concat(new) | Gene
-    | map(g => {
-        gene: "[[" + g.gene + "/contract]]",
-        summary: contracts | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing contract"),
-        active: g.active,
-        origin: g.origin})
-    | Table(columns = ["gene", "summary", "active", "origin"])
-```
-<!-- hql:output id=genes hash=d46a4261e33f status=ok -->
-| gene                                                     | summary                                                     | active | origin |
-| -------------------------------------------------------- | ----------------------------------------------------------- | ------ | ------ |
-| [[genes/hive/integrity/consistency/levels/contract]]     | Every card in the hive lies in exactly one level            | true   | new    |
-| [[genes/hive/governance/decision/sovereign/contract]]    | A person decides only what someone would decide differently | true   | new    |
-| [[genes/hive/governance/conventions/meta-work/contract]] | Conventions, checks and reviews are the hive's own work     | true   | new    |
-| [[genes/hive/integrity/validity/homeostasis/contract]]   | Nothing invalid enters the hive                             | true   | new    |
-| [[genes/hive/integrity/identity/addresses/contract]]     | A card's address is its path                                | true   | new    |
-| [[genes/hive/governance/priority/work-first/contract]]   | Something works before anything is measured                 | true   | new    |
-<!-- /hql:output -->
+How the selected genes are implemented, and which of them are not yet, is
+[[meta/genesis/hive/runtime|the runtime]].

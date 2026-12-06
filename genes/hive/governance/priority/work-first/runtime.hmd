@@ -1,0 +1,21 @@
+---
+uri: hive/genes/hive/governance/priority/work-first/runtime
+tags: [gene, runtime]
+gene:
+    name: work-first
+    implemented: false
+---
+
+# Work first: runtime
+
+How [[genes/hive/governance/priority/work-first/genome|the Work first genome]] is implemented.
+
+Not yet implemented.
+
+## Verification
+
+Nothing to verify: the runtime implements nothing.
+
+## Reflection
+
+The gene orders decisions, and so far it is kept only by whoever reviews a change. No query can tell whether a mechanism of measurement came before the work it measures.

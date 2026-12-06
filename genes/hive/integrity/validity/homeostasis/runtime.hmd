@@ -1,0 +1,29 @@
+---
+uri: hive/genes/hive/integrity/validity/homeostasis/runtime
+tags: [gene, runtime]
+gene:
+    name: homeostasis
+    implemented: true
+---
+
+# Homeostasis: runtime
+
+How [[genes/hive/integrity/validity/homeostasis/genome|the Homeostasis genome]] is implemented.
+
+```hql#eval id=not_cards
+// Files the vault holds that are not cards. The obligation holds when this is empty.
+// Cards whose front matter does not parse are skipped by the loader with a
+// warning; `hmd lint` covers them once it runs again.
+// README.md is the door, the one file the genome admits that is not a card.
+cards | filter(c => c.format != "Hmd") | filter(c => c.path != "README.md") | map(c => c.path)
+```
+<!-- hql:output id=not_cards hash=fbb284fe00ec status=ok -->
+<!-- /hql:output -->
+
+## Verification
+
+Two things verify the obligations: `hmd lint`, which must report nothing, and the query above, which must be empty. Both are run before every commit.
+
+## Reflection
+
+A check that cannot run verifies nothing. On 2026-12-06 `hmd lint` had been broken on this machine for some time, and two cards with front matter that did not parse and nine links that did not resolve had gone unnoticed.

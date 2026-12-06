@@ -1,13 +1,13 @@
 ---
 uri: hive/meta/genesis/protoagent/genome
 tags: [genome/genesis, status/draft]
+leap: hive/meta/leaps/protoagent
 genome:
     name: protoagent
-    kind: nucleus
     generation: 0
     lifecycle: open        # open until sealed; sealed generations never change
     runtime: hive/meta/genesis/protoagent/runtime
-    leap: hive/meta/leaps/protoagent
+    genes: []             # its genes are still sections of this card, not gene directories
 ---
 
 # Genesis of the protoagent: the genome

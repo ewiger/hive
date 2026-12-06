@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/storage/memory/trace/contract
-tags: [gene]
+uri: hive/genes/hive/storage/memory/trace/genome
+tags: [gene, genome]
 gene:
     name: trace
     domain: hive
@@ -12,21 +12,21 @@ gene:
 
 # Trace
 
-Remembers what happened, outside the store, until it is kept or forgotten. The idea is explained in [[meta/concepts/hive-runtime]]; this card states it as a
-contract, and [[genes/hive/storage/memory/trace/expression|its expression]] realizes it.
+Remembers what happened, outside the store, until it is kept or forgotten. The idea is explained in [[meta/concepts/hive-runtime]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/storage/memory/trace/runtime|Its runtime]] implements them.
 
 ## Terms
 
 - An *event* is one thing an actor did or observed, with its instant and its author.
 - The *trace* is the record of events on one machine, in the order they happened.
-- A session's own context is the short memory; [[genes/hive/storage/history/store/contract|the store]] is the long one. The trace lies between them: it outlasts a session and does not outlast the machine.
+- A session's own context is the short memory; [[genes/hive/storage/history/store/genome|the store]] is the long one. The trace lies between them: it outlasts a session and does not outlast the machine.
 
-## Contract
+## Obligations
 
 1. Every waking, act, failure and decision of an actor is an event in the trace, appended when it happens.
 2. An event is never changed once written. The trace is only appended to, and forgotten a whole day at a time.
 3. The trace is never committed.
-4. What must outlast the trace is written as a card by its author: an entry on [[genes/hive/communication/messaging/bus/contract|the bus]], or [[meta/concepts/acquired-knowledge|acquired knowledge]].
+4. What must outlast the trace is written as a card by its author: an entry on [[genes/hive/communication/messaging/bus/genome|the bus]], or [[meta/concepts/acquired-knowledge|acquired knowledge]].
 5. Nothing depends on the trace: the hive can be started again from the store alone.
 
 ## Source

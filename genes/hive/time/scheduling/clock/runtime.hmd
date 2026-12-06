@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/hive/time/scheduling/clock/expression
-tags: [gene, expression, status/draft]
+uri: hive/genes/hive/time/scheduling/clock/runtime
+tags: [gene, runtime, status/draft]
 gene:
     name: clock
+    implemented: true
 ---
 
-# Clock: expression
+# Clock: runtime
 
-How [[genes/hive/time/scheduling/clock/contract|the Clock contract]] is realized: as a query that says who is waiting, and the prompt parts for whoever plays the clock and for whoever it wakes. It reads the files of [[genes/hive/communication/messaging/bus/expression|the bus]].
+How [[genes/hive/time/scheduling/clock/genome|the Clock genome]] is implemented: as a query that says who is waiting, and the prompt parts for whoever plays the clock and for whoever it wakes. It reads the files of [[genes/hive/communication/messaging/bus/runtime|the bus]].
 
 ## Waiting
 
@@ -34,6 +35,10 @@ readers
         | map(e => {actor: r.name, entry: e.id, kind: e.kind, from: e.author}))
     | Table(columns = ["actor", "entry", "kind", "from"])
 ```
+<!-- hql:output id=waiting hash=f4b68641e723 status=ok -->
+| actor | entry | kind | from |
+| ----- | ----- | ---- | ---- |
+<!-- /hql:output -->
 
 ## Prompt parts
 
@@ -41,7 +46,7 @@ readers
 
 You are the hive's clock. On each tick:
 
-1. Run the Waiting query: `hql render --cell waiting --emit after genes/hive/time/scheduling/clock/expression.hmd`, and read the table from the output. Do not write the output back into the card.
+1. Run the Waiting query: `hql render --cell waiting --emit after genes/hive/time/scheduling/clock/runtime.hmd`, and read the table from the output. Do not write the output back into the card.
 2. If the table is empty, the tick ends: wake no one.
 3. For each actor in the table that is an agent or an organism, start one session with the Waking part below, filled with that actor's rows and the session's minutes. Wake no actor that is not in the table.
 4. For each actor in the table that is a person, start nothing. Tell the person which entries wait for them.
@@ -63,9 +68,14 @@ You have `<minutes>` minutes. Read each entry and act on it. Before the time is 
 ## Editing
 
 - Fill `<name>`, the rows and `<minutes>` at each waking. Do not edit the stored parts.
-- Follow the Waking part with the [[genes/hive/communication/messaging/bus/expression#Bus|Bus part]], then with the prompt of the actor's own runtime.
+- Follow the Waking part with the [[genes/hive/communication/messaging/bus/runtime#Bus|Bus part]], then with the prompt of the actor's own runtime.
 - The Tick part is the whole prompt of the clock. It is used alone.
 
-## Validation
+## Verification
 
-Not validated in the hive: the three agents have files on the bus but no entry yet, so the query returns nothing. On a test store with three files it named an actor with a read but unclosed task and an actor with an unread note, and left out an actor whose task was read and closed. The second clause of the contract cannot be met until the protocol is a card.
+Not verified in the hive: the three agents have files on the bus but no entry yet, so the query returns nothing. On a test store with three files it named an actor with a read but unclosed task and an actor with an unread note, and left out an actor whose task was read and closed.
+
+## Reflection
+
+- The second obligation of the genome cannot be met until the protocol is a card: the minutes of a session and the end of a generation are stated by whoever starts the tick.
+- The query has only run over a test store. It is verified in the hive once an agent has an entry waiting.

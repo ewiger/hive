@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/agent/role/construction/builder/contract
-tags: [gene]
+uri: hive/genes/agent/role/construction/builder/genome
+tags: [gene, genome]
 gene:
     name: builder
     domain: agent
@@ -12,10 +12,10 @@ gene:
 
 # Builder
 
-Builds what a task asks for, and shows it with the product's own checks. The idea is explained in [[meta/concepts/agent]]; this card states it as a
-contract, and [[genes/agent/role/construction/builder/expression|its expression]] realizes it.
+Builds what a task asks for, and shows it with the product's own checks. The idea is explained in [[meta/concepts/agent]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/agent/role/construction/builder/runtime|Its runtime]] implements them.
 
-## Contract
+## Obligations
 
 1. The builder works in the repository of the [[meta/concepts/software-product|software product]], on the branch the product's card names.
 2. Before it builds what a task asks for, the builder finds out what already exists.
@@ -23,4 +23,4 @@ contract, and [[genes/agent/role/construction/builder/expression|its expression]
 
 ## Source
 
-The builder of the first attempt. The second clause is that attempt's learning: a workflow that already existed was nearly written over.
+The builder of the first attempt. The second obligation is that attempt's learning: a workflow that already existed was nearly written over.

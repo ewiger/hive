@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/governance/decision/sovereign/contract
-tags: [gene]
+uri: hive/genes/hive/governance/decision/sovereign/genome
+tags: [gene, genome]
 gene:
     name: sovereign
     domain: hive
@@ -12,8 +12,8 @@ gene:
 
 # Sovereign
 
-A person decides only what someone would decide differently. The idea is explained in [[meta/concepts/sovereign]]; this card states it as a
-contract, and [[genes/hive/governance/decision/sovereign/expression|its expression]] realizes it.
+A person decides only what someone would decide differently. The idea is explained in [[meta/concepts/sovereign]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/governance/decision/sovereign/runtime|Its runtime]] implements them.
 
 ## Terms
 
@@ -21,7 +21,7 @@ contract, and [[genes/hive/governance/decision/sovereign/expression|its expressi
 - A question $q$ is *contested* when two actors would answer it differently.
 - A question is *irreversible* when it starts a lineage, terminates one, or accepts a seed.
 
-## Contract
+## Obligations
 
 1. $q$ is decided by $S$ if and only if $q$ is contested or irreversible.
 2. Every other question is decided by the hive's own work, by applying a convention.

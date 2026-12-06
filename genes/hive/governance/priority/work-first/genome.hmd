@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/governance/priority/work-first/contract
-tags: [gene]
+uri: hive/genes/hive/governance/priority/work-first/genome
+tags: [gene, genome]
 gene:
     name: work-first
     domain: hive
@@ -12,10 +12,10 @@ gene:
 
 # Work first
 
-Something works before anything is measured. The idea is explained in [[meta/concepts/work-first]]; this card states it as a
-contract, and [[genes/hive/governance/priority/work-first/expression|its expression]] realizes it.
+Something works before anything is measured. The idea is explained in [[meta/concepts/work-first]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/governance/priority/work-first/runtime|Its runtime]] implements them.
 
-## Contract
+## Obligations
 
 1. A mechanism of measurement, isolation or evaluation is added only after the work it measures has been done.
 2. A biological term names a direction, not a specification: no card is required to realize an analogy.

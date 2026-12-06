@@ -1,59 +1,79 @@
 ---
 uri: hive/meta/genesis/hive/runtime
-tags: [genome/runtime, status/draft]
-genome:
-    name: hive-runtime
-    kind: runtime
+tags: [runtime/genesis, biome, status/draft]
+leap: hive/meta/leaps/hive
+runtime:
+    name: hive
     generation: 0
     lifecycle: open
-    nucleus: hive/meta/genesis/hive/genome
-    leap: hive/meta/leaps/hive
+    genome: hive/meta/genesis/hive/genome
 ---
 
 # Genesis of the hive: the runtime
 
 The [[meta/concepts/hive-runtime|runtime]] of the [[meta/leaps/hive|hive]]:
-the infrastructure every actor in it shares. It is described here so that it
-can change with [[meta/genesis/hive/genome|the hive's genome]]. The hive
-depends on no external product for any of it.
+the implementation of [[meta/genesis/hive/genome|its genome]]. A
+[[meta/concepts/runtime|runtime]] states no obligation of its own. It is the
+capacity that turns the genes a genome selects into something that works:
+queries, programs and prompt parts. The hive depends on no external product
+for any of it.
 
-The runtime genome only selects. Each gene lives in its own directory under
-`genes/`, as a contract and its expression.
+The hive's runtime is composed of the runtimes of the genes its genome
+selects. The table is computed from the genome's selection:
 
 ```hql#eval id=genes
-// The genome selects genes by their directory; each gene's contract card
-// supplies its summary. A successor sets `inherited` to its parent's
-// selection and appends its own: an ordered list, or a set by `union`.
-type Gene = { gene: String, active: Bool, origin: String }
+// One row for each gene the genome selects: what the gene obliges, taken
+// from its genome card, and whether its runtime card implements it.
+type Sel = { gene: String, active: Bool, origin: String }
+type GenomeHead = { name: String, generation: Int, lifecycle: String, runtime: String, genes: List<Sel> }
 type GeneHead = { name: String, domain: String, category: String, function: String, summary: String, explains: String }
-type Contract = { dir: String, summary: String }
-contracts = cards
+type RuntimeHead = { name: String, implemented: Bool }
+type Obliges = { dir: String, summary: String }
+type State = { dir: String, implemented: Bool }
+selected = cards
+    | filter(c => c.path == "meta/genesis/hive/genome.hmd")
+    | flat_map(c => (c.header.genome | GenomeHead).genes | unwrap_or([]))
+obliges = cards
     | filter(c => c.path | starts_with("genes/"))
-    | filter(c => c.path | ends_with("/contract.hmd"))
-    | map(c => {dir: c.path | replace_first("/contract.hmd", ""), summary: (c.header.gene | GeneHead).summary})
-    | Contract
-inherited : List<Data> = []
-new : List<Data> = [
-    {gene: "genes/hive/communication/messaging/bus", active: true, origin: "new"},
-    {gene: "genes/hive/time/scheduling/clock", active: true, origin: "new"},
-    {gene: "genes/hive/storage/history/store", active: true, origin: "new"},
-    {gene: "genes/hive/storage/memory/trace", active: true, origin: "new"},
-    {gene: "genes/hive/integrity/history/protection", active: true, origin: "new"}
-]
-inherited | concat(new) | Gene
+    | filter(c => c.path | ends_with("/genome.hmd"))
+    | map(c => {dir: c.path | replace_first("/genome.hmd", ""), summary: (c.header.gene | GeneHead).summary})
+    | Obliges
+states = cards
+    | filter(c => c.path | starts_with("genes/"))
+    | filter(c => c.path | ends_with("/runtime.hmd"))
+    | map(c => {dir: c.path | replace_first("/runtime.hmd", ""), implemented: (c.header.gene | RuntimeHead).implemented})
+    | State
+selected
     | map(g => {
-        gene: "[[" + g.gene + "/contract]]",
-        summary: contracts | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing contract"),
+        gene: "[[" + g.gene + "/genome]]",
+        obliges: obliges | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing genome"),
+        runtime: "[[" + g.gene + "/runtime]]",
+        implemented: states | filter(k => k.dir == g.gene) | map(k => k.implemented) | first | unwrap_or(false),
         active: g.active,
         origin: g.origin})
-    | Table(columns = ["gene", "summary", "active", "origin"])
+    | Table(columns = ["gene", "obliges", "runtime", "implemented", "active", "origin"])
 ```
-<!-- hql:output id=genes hash=e914bd279d9b status=ok -->
-| gene                                                 | summary                                                                   | active | origin |
-| ---------------------------------------------------- | ------------------------------------------------------------------------- | ------ | ------ |
-| [[genes/hive/communication/messaging/bus/contract]]  | Everyone writes in their own file and reads what is addressed to them     | true   | new    |
-| [[genes/hive/time/scheduling/clock/contract]]        | Wakes whoever has something waiting, following the protocol               | true   | new    |
-| [[genes/hive/storage/history/store/contract]]        | Keeps the cards and their history                                         | true   | new    |
-| [[genes/hive/storage/memory/trace/contract]]         | Remembers what happened, outside the store, until it is kept or forgotten | true   | new    |
-| [[genes/hive/integrity/history/protection/contract]] | Keeps sealed history from being rewritten                                 | true   | new    |
+<!-- hql:output id=genes hash=fa2b5cb8ce33 status=ok -->
+| gene                                                   | obliges                                                                   | runtime                                                 | implemented | active | origin |
+| ------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- | ------ | ------ |
+| [[genes/hive/integrity/consistency/formula/genome]]    | Whatever lives in the hive is a genome and a runtime, and nothing more    | [[genes/hive/integrity/consistency/formula/runtime]]    | true        | true   | new    |
+| [[genes/hive/integrity/consistency/levels/genome]]     | Every card in the hive lies in exactly one level                          | [[genes/hive/integrity/consistency/levels/runtime]]     | true        | true   | new    |
+| [[genes/hive/integrity/validity/homeostasis/genome]]   | Nothing invalid enters the hive                                           | [[genes/hive/integrity/validity/homeostasis/runtime]]   | true        | true   | new    |
+| [[genes/hive/integrity/identity/addresses/genome]]     | A card's address is its path                                              | [[genes/hive/integrity/identity/addresses/runtime]]     | true        | true   | new    |
+| [[genes/hive/integrity/history/protection/genome]]     | Keeps sealed history from being rewritten                                 | [[genes/hive/integrity/history/protection/runtime]]     | false       | true   | new    |
+| [[genes/hive/governance/decision/sovereign/genome]]    | A person decides only what someone would decide differently               | [[genes/hive/governance/decision/sovereign/runtime]]    | false       | true   | new    |
+| [[genes/hive/governance/conventions/meta-work/genome]] | Conventions, checks and reviews are the hive's own work                   | [[genes/hive/governance/conventions/meta-work/runtime]] | true        | true   | new    |
+| [[genes/hive/governance/priority/work-first/genome]]   | Something works before anything is measured                               | [[genes/hive/governance/priority/work-first/runtime]]   | false       | true   | new    |
+| [[genes/hive/communication/messaging/bus/genome]]      | Everyone writes in their own file and reads what is addressed to them     | [[genes/hive/communication/messaging/bus/runtime]]      | true        | true   | new    |
+| [[genes/hive/time/scheduling/clock/genome]]            | Wakes whoever has something waiting, following the protocol               | [[genes/hive/time/scheduling/clock/runtime]]            | true        | true   | new    |
+| [[genes/hive/storage/history/store/genome]]            | Keeps the cards and their history                                         | [[genes/hive/storage/history/store/runtime]]            | true        | true   | new    |
+| [[genes/hive/storage/memory/trace/genome]]             | Remembers what happened, outside the store, until it is kept or forgotten | [[genes/hive/storage/memory/trace/runtime]]             | true        | true   | new    |
 <!-- /hql:output -->
+
+## Verification
+
+The table above is the verification of the hive's runtime against its genome: a row whose `implemented` is false is a gene the genome selects and the hive cannot express. [[genes/hive/integrity/consistency/formula/runtime|The Formula runtime]] derives the same in LEN, as what the hive waits on.
+
+## Reflection
+
+Selection has run ahead of implementation: the genome selects genes whose runtime holds nothing. Each of them is either implemented, or the genome stops selecting it.

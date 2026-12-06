@@ -1,0 +1,172 @@
+---
+uri: hive/genes/hive/integrity/consistency/formula/runtime
+tags: [gene, runtime, status/draft]
+gene:
+    name: formula
+    implemented: true
+---
+
+# Formula: runtime
+
+How [[genes/hive/integrity/consistency/formula/genome|the Formula genome]] is implemented: as queries over the cards, and the facts and questions that let LEN derive what each bearer expresses and what it waits on.
+
+## Pairs
+
+```hql#eval id=unpaired
+// Folders that hold a genome card without a runtime card, or a runtime card
+// without a genome card. The first two obligations hold when this is empty.
+type Half = { dir: String }
+genomes = cards | filter(c => c.path | ends_with("/genome.hmd")) | map(c => c.path | replace_first("/genome.hmd", ""))
+runtimes = cards | filter(c => c.path | ends_with("/runtime.hmd")) | map(c => c.path | replace_first("/runtime.hmd", ""))
+(genomes | filter(d => not (runtimes | contains(d))) | map(d => d + ": no runtime"))
+    | concat(runtimes | filter(d => not (genomes | contains(d))) | map(d => d + ": no genome"))
+```
+<!-- hql:output id=unpaired hash=5a2faacf2c17 status=ok -->
+<!-- /hql:output -->
+
+## Words and code
+
+```hql#eval id=code_in_genome
+// Genome cards that hold an executable cell. The third obligation holds
+// when this is empty. A fenced `len` block is not a cell: it does not run.
+cards
+    | filter(c => c.path | ends_with("/genome.hmd"))
+    | filter(c => c.body | contains("#eval"))
+    | map(c => c.path)
+```
+<!-- hql:output id=code_in_genome hash=93acc8798ce3 status=ok -->
+- meta/genesis/protoagent/genome.hmd
+<!-- /hql:output -->
+
+## Sections
+
+```hql#eval id=unclosed
+// Runtime cards that lack a Verification or a Reflection section. The fifth
+// obligation holds when this is empty.
+cards
+    | filter(c => c.path | ends_with("/runtime.hmd"))
+    | filter(c => not (c.path | starts_with("meta/concepts/")))
+    | filter(c => not ((c.body | contains("## Verification")) and (c.body | contains("## Reflection"))))
+    | map(c => c.path)
+```
+<!-- hql:output id=unclosed hash=5160582e3d7c status=ok -->
+- meta/genesis/protoagent/runtime.hmd
+<!-- /hql:output -->
+
+## Expression
+
+The sixth obligation is stated in LEN in [[genes/hive/integrity/consistency/formula/genome#Ontology|the genome's ontology]]. The runtime supplies what the ontology is asked about. The facts are not written by hand: the cell below computes them from the cards, every genome's selection and whether each gene's runtime card says `implemented`. Its output is LEN: one constant for each bearer and gene, and one fact for each selection and each runtime's state.
+
+```hql#eval id=len
+// One constant for each bearer and gene, and one fact for each selection
+// and each runtime's state, as LEN source.
+type Sel = { gene: String, active: Bool, origin: String }
+type GenomeHead = { name: String, generation: Int, lifecycle: String, runtime: String, genes: List<Sel> }
+type RuntimeHead = { name: String, implemented: Bool }
+type Bearer = { name: String, genes: List<String> }
+type GeneState = { name: String, implemented: Bool }
+bearers = cards
+    | filter(c => c.path | ends_with("/genome.hmd"))
+    | filter(c => not (c.path | starts_with("genes/")))
+    | filter(c => not (c.path | starts_with("meta/concepts/")))
+    | map(c => {
+        name: (c.header.genome | GenomeHead).name | unwrap_or("") | replace_all("-", "_"),
+        genes: (c.header.genome | GenomeHead).genes | unwrap_or([]) | filter(g => g.active) | map(g => g.gene | split("/") | last | unwrap_or("") | replace_all("-", "_"))})
+    | Bearer
+    | filter(b => (b.genes | count) > 0)
+genes = cards
+    | filter(c => c.path | starts_with("genes/"))
+    | filter(c => c.path | ends_with("/runtime.hmd"))
+    | map(c => {
+        name: (c.header.gene | RuntimeHead).name | unwrap_or("") | replace_all("-", "_"),
+        implemented: (c.header.gene | RuntimeHead).implemented | unwrap_or(false)})
+    | GeneState
+consts = [
+    "const " + (bearers | map(b => b.name) | join(", ")) + ": Bearer",
+    "const " + (genes | map(g => g.name) | join(", ")) + ": Gene"]
+states = (genes | filter(g => g.implemented) | map(g => "fact implemented(" + g.name + ")"))
+    | concat(genes | filter(g => not g.implemented) | map(g => "fact unimplemented(" + g.name + ")"))
+selects = bearers | flat_map(b => b.genes | map(g => "fact selects(" + b.name + ", " + g + ")"))
+consts | concat(states) | concat(selects) | join("\n")
+```
+<!-- hql:output id=len hash=f4029d60432c status=ok -->
+const alice, bob, carol, hive: Bearer
+const builder, orchestrator, reviewer, bus, meta_work, sovereign, work_first, formula, levels, protection, addresses, homeostasis, store, trace, clock, self: Gene
+fact implemented(builder)
+fact implemented(orchestrator)
+fact implemented(reviewer)
+fact implemented(bus)
+fact implemented(meta_work)
+fact implemented(formula)
+fact implemented(levels)
+fact implemented(addresses)
+fact implemented(homeostasis)
+fact implemented(store)
+fact implemented(trace)
+fact implemented(clock)
+fact unimplemented(sovereign)
+fact unimplemented(work_first)
+fact unimplemented(protection)
+fact unimplemented(self)
+fact selects(alice, orchestrator)
+fact selects(alice, meta_work)
+fact selects(alice, clock)
+fact selects(alice, bus)
+fact selects(alice, trace)
+fact selects(bob, builder)
+fact selects(bob, meta_work)
+fact selects(bob, clock)
+fact selects(bob, bus)
+fact selects(bob, trace)
+fact selects(carol, reviewer)
+fact selects(carol, meta_work)
+fact selects(carol, clock)
+fact selects(carol, bus)
+fact selects(carol, trace)
+fact selects(hive, formula)
+fact selects(hive, levels)
+fact selects(hive, homeostasis)
+fact selects(hive, addresses)
+fact selects(hive, protection)
+fact selects(hive, sovereign)
+fact selects(hive, meta_work)
+fact selects(hive, work_first)
+fact selects(hive, bus)
+fact selects(hive, clock)
+fact selects(hive, store)
+fact selects(hive, trace)
+<!-- /hql:output -->
+
+The questions LEN is asked:
+
+```len
+?- expresses(who: Bearer, what: Gene)
+?- waits_on(who: Bearer, what: Gene)
+```
+
+## Programs
+
+LEN 0.2.0 reads `.len` files and does not yet read cards. This program copies the ontology from the genome, and the computed facts and the questions from this card, into `.hive/len/hive/formula.len`, a file outside the hive, and asks LEN. Run it from the repository's root, after rendering this card:
+
+```sh
+mkdir -p .hive/len/hive
+hql eval --bare 'genome = source(file("genes/hive/integrity/consistency/formula/genome.hmd"), Lines)
+runtime = source(file("genes/hive/integrity/consistency/formula/runtime.hmd"), Lines)
+(genome | drop_while(l => l != "```len") | drop(1) | take_while(l => l != "```")) | concat(runtime | drop_while(l => not (l | starts_with("<!-- hql:output id=len"))) | drop(1) | take_while(l => l != "<!-- /hql:output -->")) | concat(runtime | drop_while(l => l != "```len") | drop(1) | take_while(l => l != "```")) | target(file(".hive/len/hive/formula.len"), Lines)'
+len check --modules .hive/len .hive/len/hive/formula.len
+```
+
+LEN answers each question with one line for each bearer and gene: what the bearer expresses, and what it waits on.
+
+## Verification
+
+Each of the first five obligations has a query above, and holds when the query's output is empty. The sixth is verified by the program: on 2026-12-06, with LEN 0.2.0, the module checked, and LEN derived that each agent expresses all five genes it selects and that the hive waits on the Sovereign, Work first and Protection genes. LEN's answers are not kept here, because they change with every selection.
+
+What is not verified: that a runtime marked `implemented` does meet its genome. The mark is set by hand in the runtime card's front matter.
+
+## Reflection
+
+- The `code_in_genome` query lists the protoagent's genome, and the `unclosed` query its runtime: the seed is older than this gene, keeps its genes as sections of one card, and states obligations in its runtime. It needs the same division as the hive's own seed.
+- LEN does not read cards and an HQL cell may not write a file, so the program copies LEN source out of two cards. When LEN reads cards, the ontology can stay in the genome as a cell and the program goes away.
+- `implemented` is a claim made by hand. The loop closes only when each gene's Verification section is what sets it.
+- LEN's goals and records, its second level, are not used: `len apply` writes record files that are not cards.

@@ -15,17 +15,17 @@ A fixed index is necessary to interpret a positional activation vector. Such a v
 
 ## Transcription
 
-The hive's runtime acts through [[meta/concepts/prompt|prompts]], so a gene is expressed as prompt material. The contract is the heritable description. The gene's expression card holds what produces the prompt: HQL queries that select and assemble material from cards, the prompt parts they yield, and editing instructions for placing those parts in the prompt being built. The assembled prompt, or a part of one, is the realization.
+The hive's runtime acts through [[meta/concepts/prompt|prompts]], so a gene is expressed as prompt material. The genome is the heritable description. The gene's runtime card holds what produces the prompt: HQL queries that select and assemble material from cards, the prompt parts they yield, and editing instructions for placing those parts in the prompt being built. The assembled prompt, or a part of one, is the realization.
 
-Examples of a contract kept and broken belong with the prompt parts. They instruct the invoked agent, and they are the cases its output is judged against.
+Examples of an obligation kept and broken belong with the prompt parts. They instruct the invoked agent, and they are the cases its output is judged against.
 
-A query that inspects the store, such as one that returns nothing when a contract holds, is validation. It is not the realization.
+A query that inspects the store, such as one that returns nothing when an obligation holds, is a check. It belongs to the runtime too: for a gene that obliges the store to have a property, the check is what the runtime has to offer.
 
 ## Interaction
 
-One contract can have different realizations in different environments, and several genes can contribute to one capability. Dependencies and incompatibilities constrain composition.
+One genome can have different runtimes in different environments, and several genes can contribute to one capability. Dependencies and incompatibilities constrain composition.
 
-Expression needs [[meta/concepts/gene#Validation|validation]] against the contract; selecting or describing a feature is not evidence of realizing it.
+Expression needs [[meta/concepts/gene#Validation|validation]] against the genome; selecting or describing a feature is not evidence of realizing it.
 
 ## Open
 

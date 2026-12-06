@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/integrity/consistency/levels/contract
-tags: [gene]
+uri: hive/genes/hive/integrity/consistency/levels/genome
+tags: [gene, genome]
 gene:
     name: levels
     domain: hive
@@ -13,8 +13,8 @@ gene:
 # Levels
 
 Every card in the hive lies in exactly one level. The idea is explained in
-[[meta/concepts/levels]]; this card states it as a contract, and
-[[genes/hive/integrity/consistency/levels/expression|its expression]] checks it.
+[[meta/concepts/levels]]; this card states it as a genome: the obligations of the gene, in words.
+[[genes/hive/integrity/consistency/levels/runtime|Its runtime]] checks them.
 
 ## Terms
 
@@ -22,7 +22,7 @@ Every card in the hive lies in exactly one level. The idea is explained in
 - For a card $f$ in the hive's repository, $\mathrm{top}(f)$ is the first
   segment of its path.
 
-## Contract
+## Obligations
 
 1. For every card $f$: $\mathrm{top}(f) \in L$.
 2. A biome $b$ lies at `biomes/<b>/`. What lives within it besides organisms

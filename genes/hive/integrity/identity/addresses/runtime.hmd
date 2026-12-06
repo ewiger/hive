@@ -1,0 +1,30 @@
+---
+uri: hive/genes/hive/integrity/identity/addresses/runtime
+tags: [gene, runtime]
+gene:
+    name: addresses
+    implemented: true
+---
+
+# Addresses: runtime
+
+How [[genes/hive/integrity/identity/addresses/genome|the Addresses genome]] is implemented.
+
+```hql#eval id=mismatched
+// Cards whose uri is not their path. The obligation holds when this is empty.
+cards
+    | filter(c => c.format == "Hmd")
+    | map(c => {path: c.path, uri: c.header.uri, expected: "hive/" + (c.path | replace_first(".hmd", ""))})
+    | filter(r => r.uri != some(r.expected))
+    | map(r => r.path)
+```
+<!-- hql:output id=mismatched hash=586ffa8991da status=ok -->
+<!-- /hql:output -->
+
+## Verification
+
+The query above is the verification: the first obligation holds when its output is empty. The second, that a sealed card's address is neither moved nor reused, is not verified by anything.
+
+## Reflection
+
+The second obligation was not kept: the cards of the first attempt were moved after their generations were sealed. A check needs the tags, which a query over the vault does not see.

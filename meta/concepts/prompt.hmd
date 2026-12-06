@@ -7,9 +7,9 @@ tags: [concept]
 
 A prompt is a stored call to action whose body becomes an executable request when invoked.
 
-## Card contract
+## Card interface
 
-A prompt is an [[meta/concepts/card|.hmd card]]. Its front matter holds its address and contract; its body contains the instructions to invoke.
+A prompt is an [[meta/concepts/card|.hmd card]]. Its front matter holds its address and interface; its body contains the instructions to invoke.
 
 The runtime supplies execution-specific values without editing the stored text and invokes only the body. Storage and [[meta/concepts/invocation|invocation]] are separate operations.
 
@@ -19,4 +19,4 @@ A prompt can instruct an ordinary agent without making it an organism. A genome 
 
 ## Open
 
-The contract fields, parameter notation and validation of supplied values remain open.
+The interface fields, parameter notation and validation of supplied values remain open.

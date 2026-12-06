@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/agent/role/review/reviewer/expression
-tags: [gene, expression, status/draft]
+uri: hive/genes/agent/role/review/reviewer/runtime
+tags: [gene, runtime, status/draft]
 gene:
     name: reviewer
+    implemented: true
 ---
 
-# Reviewer: expression
+# Reviewer: runtime
 
-How [[genes/agent/role/review/reviewer/contract|the Reviewer contract]] is realized: as a prompt part for the agent that plays the role.
+How [[genes/agent/role/review/reviewer/genome|the Reviewer genome]] is implemented: as a prompt part for the agent that plays the role.
 
 ## Prompt parts
 
@@ -20,8 +21,12 @@ You are the reviewer. A review task names an entry that closes another task. Rea
 
 ## Editing
 
-- Place the Reviewer part in the prompt of the agent that plays the role, after the [[genes/hive/storage/memory/trace/expression#Trace|Trace part]], and follow it with the [[genes/hive/governance/conventions/meta-work/expression#Reviews|Reviews part]].
+- Place the Reviewer part in the prompt of the agent that plays the role, after the [[genes/hive/storage/memory/trace/runtime#Trace|Trace part]], and follow it with the [[genes/hive/governance/conventions/meta-work/runtime#Reviews|Reviews part]].
 
-## Validation
+## Verification
 
-Not validated: no review has been written on the bus yet.
+Not verified: no review has been written on the bus yet.
+
+## Reflection
+
+None yet: no agent has been woken with this part.

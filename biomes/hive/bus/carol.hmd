@@ -9,4 +9,4 @@ bus:
 
 # Carol on the bus
 
-The file of [[biomes/hive/environment/internal/agents/carol/genome|Carol]] on [[genes/hive/communication/messaging/bus/expression|the bus]]. It holds no entry yet.
+The file of [[biomes/hive/environment/internal/agents/carol/genome|Carol]] on [[genes/hive/communication/messaging/bus/runtime|the bus]]. It holds no entry yet.

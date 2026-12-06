@@ -1,0 +1,62 @@
+---
+uri: hive/genes/hive/integrity/consistency/formula/genome
+tags: [gene, genome]
+gene:
+    name: formula
+    domain: hive
+    category: integrity
+    function: consistency
+    summary: Whatever lives in the hive is a genome and a runtime, and nothing more
+    explains: hive/meta/concepts/genome
+---
+
+# Formula
+
+Whatever lives in the hive is a genome and a runtime, and nothing more. The idea is explained in [[meta/concepts/genome]] and [[meta/concepts/runtime]]; this card states it as a genome:
+the obligations of the gene, in words and in logic. [[genes/hive/integrity/consistency/formula/runtime|Its runtime]] implements them.
+
+## Terms
+
+- A *bearer* is whatever has a genome of its own: the hive, an agent, an organism.
+- A *genome* is a contract for gene expression: it says what must be expressed, and nothing about how.
+- A *runtime* is the implementation of a genome: the capacity that turns the genes it selects into something that works.
+- For a bearer $b$ and a gene $g$: $\mathrm{selects}(b, g)$ when the genome of $b$ selects $g$ as active, and $\mathrm{implemented}(g)$ when the runtime of $g$ holds an implementation.
+
+## Obligations
+
+1. A gene is a directory holding exactly two cards: `genome.hmd`, its obligations, and `runtime.hmd`, their implementation.
+2. A bearer is two cards in one folder: `genome.hmd`, which selects genes, and `runtime.hmd`, which is composed of the runtimes of the selected genes.
+3. A genome is a contract and only that. It states its terms and obligations in words, and where it can be precise, in mathematics and in LEN: the vocabulary of the gene and the rules that hold in it. It holds nothing that runs: no query, program or prompt part.
+4. A runtime is the implementation. It holds what runs: queries and programs, mostly in HQL, goals and questions in LEN, and prompt parts. It states no obligation of its own.
+5. A runtime ends with two sections. *Verification* says how it is known that the runtime meets its genome, and what was found. *Reflection* says what that taught, and what should change in the genome or the runtime because of it.
+6. $\mathrm{expresses}(b, g) \iff \mathrm{selects}(b, g) \land \mathrm{implemented}(g)$. A gene that is selected and not implemented is waited on, and is said to be so.
+
+## Ontology
+
+The sixth obligation in LEN: the vocabulary, and the two rules that hold in it. This is the contract as a reasoner reads it. The facts and the questions are the runtime's.
+
+```len
+module hive.formula
+
+type Bearer
+type Gene
+
+rel selects(bearer: Bearer, gene: Gene)
+rel implemented(gene: Gene)
+rel unimplemented(gene: Gene)
+rel expresses(bearer: Bearer, gene: Gene)
+rel waits_on(bearer: Bearer, gene: Gene)
+
+/// A bearer expresses a gene it selects, once the gene's runtime implements it.
+rule Expression {
+    forall b: Bearer, g: Gene { selects(b, g) and implemented(g) implies expresses(b, g) }
+}
+/// A bearer waits on a gene it selects while the gene's runtime implements nothing.
+rule Waiting {
+    forall b: Bearer, g: Gene { selects(b, g) and unimplemented(g) implies waits_on(b, g) }
+}
+```
+
+## Source
+
+Yy, 2026-12-06: the formula for life is a genome plus a runtime. The genome is a contract for gene expression, in words, in ontology and in mathematics, and LEN at the level of logic makes it a true contract. The runtime is the implementation, the capacity driven by genes that builds what is expressed into something of value, mostly in HQL; verification and reflection belong to it, as the loop by which a system is kept.

@@ -5,19 +5,32 @@ tags: [concept]
 
 # Runtime
 
-An organism's runtime is the operational compartment through which it expresses its genome and acts.
+A runtime is the implementation of a genome: the capacity, driven by the genes the genome selects, that builds what is expressed into something of value.
+
+## Implementation
+
+A runtime holds what runs: queries and programs, mostly in HQL; goals, facts and questions in LEN, which put the genome's ontology to work; and prompt parts. No language is reserved for either side: the division is between what must hold and what makes it hold. A runtime states no obligation of its own. Every obligation it serves is in the [[meta/concepts/genome|genome]].
+
+A gene's runtime card implements that gene's genome card. A bearer's runtime is composed of the runtimes of the genes its genome selects. A selected gene whose runtime implements nothing is waited on: the bearer cannot express it yet.
+
+## Verification and reflection
+
+A runtime ends with two sections, and they are the loop by which a system is kept.
+
+- *Verification* says how it is known that the runtime meets its genome: the query, the program or the proof, and what it found. What is not verified is said as plainly.
+- *Reflection* says what verification taught, and what should change because of it, in the genome or in the runtime.
+
+A change that follows from reflection is verified in turn. A genome whose runtime has no verification is a contract no one has held anyone to.
 
 ## Ownership
 
-The runtime belongs to the organism and is intended to evolve through its hereditary description. It and the [[meta/concepts/nucleus|nucleus]] are parts of one identity.
+An organism's runtime belongs to the organism and is intended to evolve through its hereditary description. It and the [[meta/concepts/nucleus|nucleus]], which holds the genome, are parts of one identity.
 
 The [[meta/concepts/hive-runtime|hive runtime]] belongs to the biome and supplies shared infrastructure. Organism self-construction still depends on an execution environment with models, compute and storage.
 
 ## Operations
 
 Resolving cards, invoking action, persisting results, observing events, scheduling continuation and requesting sealing are candidate operations, not a fixed instruction set.
-
-The current genome card and abstract genes do not yet define a complete process for constructing this machinery.
 
 ## Open
 

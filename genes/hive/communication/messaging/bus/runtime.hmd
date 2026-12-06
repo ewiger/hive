@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/hive/communication/messaging/bus/expression
-tags: [gene, expression, status/draft]
+uri: hive/genes/hive/communication/messaging/bus/runtime
+tags: [gene, runtime, status/draft]
 gene:
     name: bus
+    implemented: true
 ---
 
-# Bus: expression
+# Bus: runtime
 
-How [[genes/hive/communication/messaging/bus/contract|the Bus contract]] is realized: as one card for each actor, and a prompt part that tells an actor how to use its own.
+How [[genes/hive/communication/messaging/bus/genome|the Bus genome]] is implemented: as one card for each actor, and a prompt part that tells an actor how to use its own.
 
 ## Files
 
@@ -50,6 +51,10 @@ Your file on the bus is `biomes/hive/bus/<name>.hmd`. Write only in it.
 - Place the Bus part in every prompt that wakes an actor, with `<name>` replaced by the actor's name.
 - Create an actor's file when the actor is created, with empty `read` and `entries`.
 
-## Validation
+## Verification
 
-Not validated: the three agents have files but no entry yet. The first clause of the contract can be checked from the store's history, by comparing the author of each change with the file changed. The second holds when a waking lists exactly the rows the [[genes/hive/time/scheduling/clock/expression|clock's]] waiting query gives for that actor.
+Not verified: the three agents have files but no entry yet. The first obligation of the genome can be checked from the store's history, by comparing the author of each change with the file changed. The second holds when a waking lists exactly the rows the [[genes/hive/time/scheduling/clock/runtime|clock's]] waiting query gives for that actor.
+
+## Reflection
+
+None yet: no entry has been written on the bus.

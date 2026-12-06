@@ -1,13 +1,12 @@
 ---
 uri: hive/meta/genesis/protoagent/runtime
-tags: [genome/runtime, status/draft]
-genome:
-    name: protoagent-runtime
-    kind: runtime
+tags: [runtime/genesis, status/draft]
+leap: hive/meta/leaps/protoagent
+runtime:
+    name: protoagent
     generation: 0
     lifecycle: open
-    nucleus: hive/meta/genesis/protoagent/genome
-    leap: hive/meta/leaps/protoagent
+    genome: hive/meta/genesis/protoagent/genome
 ---
 
 # Genesis of the protoagent: the runtime

@@ -17,7 +17,7 @@ There are exactly four levels: `biomes/<name>/` holds each biome, `organisms/` h
 
 ## Genetic model
 
-A genome is a HyperMarkdown card that brings distinct abstract genes together by reference. Genes use `genes/<domain>/<category>/<function>/geneXYZ/` from the repository root, with descriptions stored as `.hmd` cards. The [[meta/concepts/gene#Layout|layout]] organizes the material; composition and runtime expression remain an open genetic process.
+A genome is a contract for gene expression: a HyperMarkdown card that says in words what its bearer must express, and selects genes by reference. A runtime is its implementation. Genes use `genes/<domain>/<category>/<function>/geneXYZ/` from the repository root, each a `genome.hmd` and a `runtime.hmd`. The [[meta/concepts/gene#Layout|layout]] organizes the material; activation and inheritance remain an open genetic process.
 
 ## Concepts
 

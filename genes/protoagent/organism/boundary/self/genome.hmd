@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/protoagent/organism/boundary/self/contract
-tags: [gene, status/draft]
+uri: hive/genes/protoagent/organism/boundary/self/genome
+tags: [gene, genome, status/draft]
 gene:
     name: self
     domain: protoagent
@@ -16,7 +16,7 @@ What is inside an organism, what is its environment, and from when an actor
 counts as alive. The ideas are explained in [[meta/concepts/organism]],
 [[meta/concepts/environment]], [[meta/concepts/write-authority]] and
 [[meta/concepts/generational-strange-loop]]; this card states them as a
-contract.
+genome: the obligations of the gene, in words.
 
 ## Terms
 
@@ -33,7 +33,7 @@ contract.
   $\mathrm{inside}(o_k)$: the biome's runtime, agents, other organisms, and
   the external forces it works on.
 
-## Contract
+## Obligations
 
 1. **Expression.** $R_k = \mathrm{start}(N_k)$: the runtime is the
    expression of the nucleus, and of nothing else that persists.

@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/communication/messaging/bus/contract
-tags: [gene]
+uri: hive/genes/hive/communication/messaging/bus/genome
+tags: [gene, genome]
 gene:
     name: bus
     domain: hive
@@ -12,8 +12,8 @@ gene:
 
 # Bus
 
-Everyone writes in their own file and reads what is addressed to them. The idea is explained in [[meta/concepts/hive-runtime]]; this card states it as a
-contract, and [[genes/hive/communication/messaging/bus/expression|its expression]] realizes it.
+Everyone writes in their own file and reads what is addressed to them. The idea is explained in [[meta/concepts/hive-runtime]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/communication/messaging/bus/runtime|Its runtime]] implements them.
 
 ## Terms
 
@@ -21,7 +21,7 @@ contract, and [[genes/hive/communication/messaging/bus/expression|its expression
 - Each $a \in A$ owns exactly one file $F(a)$ on the bus.
 - An entry $e$ has an author $\mathrm{author}(e) \in A$ and recipients $\mathrm{to}(e) \subseteq A$.
 
-## Contract
+## Obligations
 
 1. $e$ is written only in $F(\mathrm{author}(e))$.
 2. $a$ is given $e$ if and only if $a \in \mathrm{to}(e)$.

@@ -1,0 +1,21 @@
+---
+uri: hive/genes/protoagent/organism/boundary/self/runtime
+tags: [gene, runtime]
+gene:
+    name: self
+    implemented: false
+---
+
+# Self: runtime
+
+How [[genes/protoagent/organism/boundary/self/genome|the Self genome]] is implemented.
+
+Not yet implemented.
+
+## Verification
+
+Nothing to verify: the runtime implements nothing.
+
+## Reflection
+
+Expression and maintenance need the protoagent's runtime; the membrane needs the bus and a check of who wrote each commit inside an organism's namespace. There is no organism yet: `organisms/` is empty, so by the fifth obligation of the genome nothing in the hive is alive.

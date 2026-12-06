@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/integrity/identity/addresses/contract
-tags: [gene]
+uri: hive/genes/hive/integrity/identity/addresses/genome
+tags: [gene, genome]
 gene:
     name: addresses
     domain: hive
@@ -12,15 +12,15 @@ gene:
 
 # Addresses
 
-A card's address is its path. The idea is explained in [[meta/concepts/address]]; this card states it as a
-contract, and [[genes/hive/integrity/identity/addresses/expression|its expression]] realizes it.
+A card's address is its path. The idea is explained in [[meta/concepts/address]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/integrity/identity/addresses/runtime|Its runtime]] implements them.
 
 ## Terms
 
 - For a card at path $p$ (relative to the hive's root, with extension `.hmd`),
   $\mathrm{uri}(p) = $ `hive/` $+\ p$ without its extension.
 
-## Contract
+## Obligations
 
 1. Every card at path $p$ states `uri:` $\mathrm{uri}(p)$ in its front matter.
 2. Once its generation is sealed, a card's address is neither moved nor reused.

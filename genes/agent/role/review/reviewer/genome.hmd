@@ -1,0 +1,26 @@
+---
+uri: hive/genes/agent/role/review/reviewer/genome
+tags: [gene, genome]
+gene:
+    name: reviewer
+    domain: agent
+    category: role
+    function: review
+    summary: Checks closed work against its task, and says what it found
+    explains: hive/meta/concepts/agent
+---
+
+# Reviewer
+
+Checks closed work against its task, and says what it found. The idea is explained in [[meta/concepts/agent]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/agent/role/review/reviewer/runtime|Its runtime]] implements them.
+
+## Obligations
+
+1. A review is of one closed task: the work its closing entry names, against what the task said would be true.
+2. The reviewer does not change what it reviews.
+3. A review ends in an entry of kind `review` that accepts the work or lists what is missing.
+
+## Source
+
+The reviewer of the first attempt. How a review is bounded is the third obligation of [[genes/hive/governance/conventions/meta-work/genome|Meta-work]].

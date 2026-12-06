@@ -29,17 +29,24 @@ The ones that come up in almost every change:
 - **Levels.** Every card lies under `biomes/`, `organisms/`, `genes/` or
   `meta/`. `organisms/` holds only what the hive itself produces.
 - **Genes.** A gene is a directory
-  `genes/<domain>/<category>/<function>/<name>/` holding `contract.hmd` and
-  `expression.hmd`. The contract names the concept card it makes precise. A
-  genome only selects genes by their directory.
+  `genes/<domain>/<category>/<function>/<name>/` holding `genome.hmd` and
+  `runtime.hmd`. The genome states the gene's obligations in words and names the
+  concept card it makes precise; the runtime implements them. A bearer's
+  genome only selects genes by their directory, in its front matter.
+- **Genome and runtime.** Whatever lives in the hive is this pair. A genome is
+  the contract: obligations in words, in mathematics and as a LEN ontology,
+  and nothing that runs. A runtime is the implementation: queries and
+  programs, mostly HQL, LEN facts and questions, and prompt parts. It ends
+  with Verification and Reflection. Do not put what runs in a genome or an
+  obligation in a runtime.
 - **Computed tables.** The output under an `hql#eval` cell is computed. Never
   edit it by hand. After changing a cell or what it reads, write it again:
   `hql render --in-place --emit after <file>`.
-- **Prompt parts.** A gene's expression may hold prompt parts. Embed a part
+- **Prompt parts.** A gene's runtime may hold prompt parts. Embed a part
   whole, under its heading, with both examples. Do not paraphrase it.
 
-The sources are the contracts under `genes/hive/`. When one of them and this
-file disagree, the contract is right and this file is to be corrected.
+The sources are the genomes under `genes/hive/`. When one of them and this
+file disagree, the genome is right and this file is to be corrected.
 
 ## Before a commit
 
@@ -62,7 +69,7 @@ else is the hive's own work: do it, and say what you did.
 
 Your file on the bus is `biomes/hive/bus/<name>.hmd`. Write only in it.
 The whole part, with how to read, write and finish a task, is under the
-heading Bus in `genes/hive/communication/messaging/bus/expression.hmd`. Read
+heading Bus in `genes/hive/communication/messaging/bus/runtime.hmd`. Read
 it before your first entry.
 
 ## Trace
@@ -89,4 +96,4 @@ The hive's trace is `.hive/trace/`, a log of events that is never committed. It 
 - Broken: Bob writes "see the trace of 6 December" in a bus entry as the evidence that a task is done. The reader may have no such trace.
 
 The kinds are `wake`, `read`, `act`, `fail`, `decide`, `learn` and `sleep`.
-The source of this part is `genes/hive/storage/memory/trace/expression.hmd`.
+The source of this part is `genes/hive/storage/memory/trace/runtime.hmd`.

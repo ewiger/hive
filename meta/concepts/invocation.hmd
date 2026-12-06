@@ -11,7 +11,7 @@ Invocation is the act of requesting action from an actor using a prompt and the 
 
 Stored knowledge does not act by itself. The runtime reads a [[meta/concepts/prompt|prompt card]], invokes only its body and supplies values at invocation time.
 
-Front matter holds the address and contract; it is not part of the invoked body. Filling in values never edits the stored text.
+Front matter holds the address and interface; it is not part of the invoked body. Filling in values never edits the stored text.
 
 ## Continuation
 
@@ -21,4 +21,4 @@ Invoking a genome card does not by itself demonstrate gene expression or inherit
 
 ## Open
 
-The value-binding format, contract checks and execution interface remain open.
+The value-binding format, interface checks and execution interface remain open.

@@ -1,63 +1,72 @@
 ---
 uri: hive/biomes/hive/environment/internal/agents/carol/runtime
-tags: [genome/runtime, agent, status/draft]
-genome:
-    name: carol-runtime
-    kind: runtime
+tags: [runtime, agent, status/draft]
+runtime:
+    name: carol
+    generation: 0
     lifecycle: open
-    nucleus: hive/biomes/hive/environment/internal/agents/carol/genome
+    genome: hive/biomes/hive/environment/internal/agents/carol/genome
 ---
 
 # Carol: the runtime
 
-How [[biomes/hive/environment/internal/agents/carol/genome|Carol]] runs: as one session of the agent system, started in this repository by the clock, with the prompt below. Carol's file on the bus is [[biomes/hive/bus/carol]].
+The implementation of [[biomes/hive/environment/internal/agents/carol/genome|Carol's genome]]: one session of the agent system, started in this repository by the clock, with the prompt below. A [[meta/concepts/runtime|runtime]] states no obligation of its own. Carol's file on the bus is [[biomes/hive/bus/carol]].
 
-The runtime only selects. Each gene lives in its own directory under `genes/`, as a contract and its expression.
+The runtime is composed of the runtimes of the genes the genome selects. The table is computed from the genome's selection:
 
 ```hql#eval id=genes
-// The runtime selects the genes whose prompt parts wake the agent; each
-// gene's contract card supplies its summary.
-type Gene = { gene: String, active: Bool, origin: String }
+// One row for each gene the genome selects: what the gene obliges, taken
+// from its genome card, and whether its runtime card implements it.
+type Sel = { gene: String, active: Bool, origin: String }
+type GenomeHead = { name: String, generation: Int, lifecycle: String, runtime: String, genes: List<Sel> }
 type GeneHead = { name: String, domain: String, category: String, function: String, summary: String, explains: String }
-type Contract = { dir: String, summary: String }
-contracts = cards
+type RuntimeHead = { name: String, implemented: Bool }
+type Obliges = { dir: String, summary: String }
+type State = { dir: String, implemented: Bool }
+selected = cards
+    | filter(c => c.path == "biomes/hive/environment/internal/agents/carol/genome.hmd")
+    | flat_map(c => (c.header.genome | GenomeHead).genes | unwrap_or([]))
+obliges = cards
     | filter(c => c.path | starts_with("genes/"))
-    | filter(c => c.path | ends_with("/contract.hmd"))
-    | map(c => {dir: c.path | replace_first("/contract.hmd", ""), summary: (c.header.gene | GeneHead).summary})
-    | Contract
-inherited : List<Data> = []
-new : List<Data> = [
-    {gene: "genes/hive/time/scheduling/clock", active: true, origin: "new"},
-    {gene: "genes/hive/communication/messaging/bus", active: true, origin: "new"},
-    {gene: "genes/hive/storage/memory/trace", active: true, origin: "new"}
-]
-inherited | concat(new) | Gene
+    | filter(c => c.path | ends_with("/genome.hmd"))
+    | map(c => {dir: c.path | replace_first("/genome.hmd", ""), summary: (c.header.gene | GeneHead).summary})
+    | Obliges
+states = cards
+    | filter(c => c.path | starts_with("genes/"))
+    | filter(c => c.path | ends_with("/runtime.hmd"))
+    | map(c => {dir: c.path | replace_first("/runtime.hmd", ""), implemented: (c.header.gene | RuntimeHead).implemented})
+    | State
+selected
     | map(g => {
-        gene: "[[" + g.gene + "/contract]]",
-        summary: contracts | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing contract"),
+        gene: "[[" + g.gene + "/genome]]",
+        obliges: obliges | filter(k => k.dir == g.gene) | map(k => k.summary) | first | unwrap_or("missing genome"),
+        runtime: "[[" + g.gene + "/runtime]]",
+        implemented: states | filter(k => k.dir == g.gene) | map(k => k.implemented) | first | unwrap_or(false),
         active: g.active,
         origin: g.origin})
-    | Table(columns = ["gene", "summary", "active", "origin"])
+    | Table(columns = ["gene", "obliges", "runtime", "implemented", "active", "origin"])
 ```
-<!-- hql:output id=genes hash=bd728b27ec50 status=ok -->
-| gene                                                | summary                                                                   | active | origin |
-| --------------------------------------------------- | ------------------------------------------------------------------------- | ------ | ------ |
-| [[genes/hive/time/scheduling/clock/contract]]       | Wakes whoever has something waiting, following the protocol               | true   | new    |
-| [[genes/hive/communication/messaging/bus/contract]] | Everyone writes in their own file and reads what is addressed to them     | true   | new    |
-| [[genes/hive/storage/memory/trace/contract]]        | Remembers what happened, outside the store, until it is kept or forgotten | true   | new    |
+<!-- hql:output id=genes hash=01e6b3792773 status=ok -->
+| gene                                                   | obliges                                                                   | runtime                                                 | implemented | active | origin |
+| ------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- | ------ | ------ |
+| [[genes/agent/role/review/reviewer/genome]]            | Checks closed work against its task, and says what it found               | [[genes/agent/role/review/reviewer/runtime]]            | true        | true   | new    |
+| [[genes/hive/governance/conventions/meta-work/genome]] | Conventions, checks and reviews are the hive's own work                   | [[genes/hive/governance/conventions/meta-work/runtime]] | true        | true   | new    |
+| [[genes/hive/time/scheduling/clock/genome]]            | Wakes whoever has something waiting, following the protocol               | [[genes/hive/time/scheduling/clock/runtime]]            | true        | true   | new    |
+| [[genes/hive/communication/messaging/bus/genome]]      | Everyone writes in their own file and reads what is addressed to them     | [[genes/hive/communication/messaging/bus/runtime]]      | true        | true   | new    |
+| [[genes/hive/storage/memory/trace/genome]]             | Remembers what happened, outside the store, until it is kept or forgotten | [[genes/hive/storage/memory/trace/runtime]]             | true        | true   | new    |
 <!-- /hql:output -->
 
 ## Prompt
 
-The prompt is the parts below, in this order, each embedded whole from the gene that owns it. Print it with `hmd render biomes/hive/environment/internal/agents/carol/runtime.hmd` and take what follows this heading. Whoever wakes Carol fills `<name>` with `carol`, the rows and the minutes, and writes `carol` where the Trace part's command names an actor.
+The prompt is the parts below, in this order, each embedded whole from the runtime of the gene that owns it. Print it with `hmd render biomes/hive/environment/internal/agents/carol/runtime.hmd` and take what lies between this heading and Verification. Whoever wakes Carol fills `<name>` with `carol`, the rows and the minutes, and writes `carol` where the Trace part's command names an actor.
 
-![[genes/hive/time/scheduling/clock/expression#Waking]]
+![[genes/hive/time/scheduling/clock/runtime#Waking]]
 
-![[genes/hive/communication/messaging/bus/expression#Bus]]
+![[genes/hive/communication/messaging/bus/runtime#Bus]]
 
-![[genes/hive/storage/memory/trace/expression#Trace]]
+![[genes/hive/storage/memory/trace/runtime#Trace]]
 
-![[genes/agent/role/review/reviewer/expression#Reviewer]]
+![[genes/agent/role/review/reviewer/runtime#Reviewer]]
 
 ### Workplace
 
@@ -65,8 +74,16 @@ You work on [[biomes/hive/environment/external/software-products/tab/index|Tab]]
 
 ![[biomes/hive/environment/internal/agents/carol/genome#Personality]]
 
-![[genes/hive/governance/conventions/meta-work/expression#Conventions]]
+![[genes/hive/governance/conventions/meta-work/runtime#Conventions]]
 
-![[genes/hive/governance/conventions/meta-work/expression#Relays]]
+![[genes/hive/governance/conventions/meta-work/runtime#Relays]]
 
-![[genes/hive/governance/conventions/meta-work/expression#Reviews]]
+![[genes/hive/governance/conventions/meta-work/runtime#Reviews]]
+
+## Verification
+
+Not verified: Carol has never been woken with this prompt. The table shows that every selected gene has a runtime, and `hmd render` prints the prompt with every part embedded.
+
+## Reflection
+
+None yet.

@@ -5,15 +5,25 @@ tags: [concept]
 
 # Genome
 
-A genome is a HyperMarkdown card describing an actor's way of working or, separately, a software product's features.
+A genome is a contract for gene expression: a HyperMarkdown card that says what its bearer must express, and nothing about how.
 
-## Conceptual composition
+## Contract
 
-The intended mental model breaks a genome into several [[meta/concepts/gene|genes]]: abstract features that can be understood and expressed separately. The genome collects the selected features and their relationships; the runtime realizes them.
+A genome holds obligations and the terms they need. It states them at three levels of precision, and all three are the contract:
 
-The genome remains a card and references gene cards in the [[meta/concepts/gene#Layout|gene directory layout]]. A gene's presence in that tree does not itself mean a genome selects or expresses it.
+- in words, which every reader can follow;
+- in mathematics, where a definition can be made exact;
+- in LEN, as an ontology: the types and relations of the gene, and the rules that hold among them. This is the contract as a reasoner reads it, and what makes it a true contract: something that can be checked, and reasoned from.
 
-Individual genes and the genetic process are not yet defined as operational machinery. A genome card does not by itself provide gene extraction, activation, inheritance or execution.
+A genome holds nothing that runs: no query, program or prompt part. Whatever makes an obligation hold belongs to the [[meta/concepts/runtime|runtime]]. The pair is the whole of what lives in the hive: a genome and the runtime that implements it.
+
+The word contract is kept for this one meaning. A gene's obligations are its genome, not a separate contract card.
+
+## Composition
+
+A bearer, such as the hive, an agent or an organism, has one genome card. It selects [[meta/concepts/gene|genes]] by their directory, in its front matter, each active or not and each with its origin. Every gene has a genome card of its own, which states that gene's obligations. The bearer's contract is what its selected genes oblige, together with what its own card adds in words.
+
+A gene's presence under `genes/` does not mean any genome selects it, and selecting a gene does not implement it.
 
 ## Reconstruction and ownership
 
@@ -23,4 +33,4 @@ The [[meta/concepts/knowledge-boundary|actor and product genomes]] remain separa
 
 ## Open
 
-The genome's gene-reference format, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
+Activation, revision, inheritance between generations and the meaning of a genome for a software product remain open.

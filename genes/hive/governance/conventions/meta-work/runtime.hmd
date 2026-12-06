@@ -1,13 +1,14 @@
 ---
-uri: hive/genes/hive/governance/conventions/meta-work/expression
-tags: [gene, expression]
+uri: hive/genes/hive/governance/conventions/meta-work/runtime
+tags: [gene, runtime]
 gene:
     name: meta-work
+    implemented: true
 ---
 
-# Meta-work: expression
+# Meta-work: runtime
 
-How [[genes/hive/governance/conventions/meta-work/contract|the Meta-work contract]] is realized: as the prompt parts below, one for each clause of the contract. Each part is an instruction and a pair of examples, the clause kept and the clause broken.
+How [[genes/hive/governance/conventions/meta-work/genome|the Meta-work genome]] is implemented: as the prompt parts below, one for each obligation of the genome. Each part is an instruction and a pair of examples, the obligation kept and the obligation broken.
 
 ## Prompt parts
 
@@ -38,6 +39,10 @@ State the scope of a review in its first line, before reading anything. Report w
 - Embed a part by its heading, whole, with both examples. Do not paraphrase it: a paraphrase is a relay that adds.
 - Put the parts after the task, as constraints on how the task is done. The task comes first.
 
-## Validation
+## Verification
 
-Not validated. The example pairs are the cases an agent's output is judged against. The Relays part can be checked mechanically once [[genes/hive/communication/messaging/bus/contract|the bus]] exists, by comparing a relay with the entry it names; the other two parts do not depend on the bus.
+Not verified. The example pairs are the cases an agent's output is judged against. The Relays part can be checked mechanically once [[genes/hive/communication/messaging/bus/genome|the bus]] exists, by comparing a relay with the entry it names; the other two parts do not depend on the bus.
+
+## Reflection
+
+None yet: no agent's output has been judged against the example pairs.

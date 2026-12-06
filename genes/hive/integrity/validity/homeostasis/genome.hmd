@@ -1,6 +1,6 @@
 ---
-uri: hive/genes/hive/integrity/validity/homeostasis/contract
-tags: [gene]
+uri: hive/genes/hive/integrity/validity/homeostasis/genome
+tags: [gene, genome]
 gene:
     name: homeostasis
     domain: hive
@@ -12,8 +12,8 @@ gene:
 
 # Homeostasis
 
-Nothing invalid enters the hive. The idea is explained in [[meta/concepts/card]]; this card states it as a
-contract, and [[genes/hive/integrity/validity/homeostasis/expression|its expression]] realizes it.
+Nothing invalid enters the hive. The idea is explained in [[meta/concepts/card]]; this card states it as a genome:
+the obligations of the gene, in words. [[genes/hive/integrity/validity/homeostasis/runtime|Its runtime]] implements them.
 
 ## Terms
 
@@ -22,7 +22,7 @@ contract, and [[genes/hive/integrity/validity/homeostasis/expression|its express
 - The *door* is `README.md` at the repository's root. It tells a reader from outside what the hive is and how to start it, in a form that reader's tools show, and it is the one file in the hive that is not a card.
 - A file whose path begins with a dot, such as `.gitignore` or one under `.hmd/` or `.claude/`, configures a tool. It is not in the hive.
 
-## Contract
+## Obligations
 
 1. Every file committed to the hive, except the door, is valid.
 2. No generation is sealed while a file in it is invalid.

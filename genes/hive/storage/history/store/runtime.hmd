@@ -1,0 +1,21 @@
+---
+uri: hive/genes/hive/storage/history/store/runtime
+tags: [gene, runtime]
+gene:
+    name: store
+    implemented: true
+---
+
+# Store: runtime
+
+How [[genes/hive/storage/history/store/genome|the Store genome]] is implemented.
+
+Implemented by the hive's git repository.
+
+## Verification
+
+Not verified by a query. Git keeps every committed version of a file by construction, so the obligation holds for whatever is committed.
+
+## Reflection
+
+The runtime holds no code of the hive's own: it names a tool that already does the work.

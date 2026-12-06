@@ -1,0 +1,427 @@
+---
+genome:
+    name: genesis
+    generation: 0
+    state: open
+stack:
+    - tool: HyperMarkDown (HMD)
+      does: Markdown plus wikilinks and transclusion; each .hmd file is an addressable card, and the cards form a knowledge graph that a linter checks. Carries the genetic material.
+      version: 0.6.1
+      spec: 0.1.1
+      project: https://github.com/ewiger/hypermarkdown
+      docs: https://hypermarkdown.org/
+    - tool: HQL (Hyper Query Language)
+      does: Strongly typed expression and query language; pipelines over files, streams, structured data and HMD vaults, with semantic retrieval and graph traversal. Runs as executable cells inside HMD cards.
+      version: 0.8.0
+      project: https://github.com/ewiger/hql
+      docs: https://hql-lang.org/
+    - tool: LEN
+      does: Declarative language for reasoning about knowledge; states typed facts, rules and claims, and resolves goals with a backend (horn derivation, or a Lean-checked proof), recording each result with its inputs.
+      version: 0.2.0
+      project: https://github.com/ewiger/len
+      docs: https://len-lang.org/
+state:
+    hypothesis: A successor built only from its predecessor's genetic configuration, with no conversation history, beats an unchanged Genesis baseline on the same task under the same conditions.
+    status: experimental
+---
+
+# Genesis
+## The Generational Strange Loop and Evolution by Design
+
+*Foundational research proposal for TabHub*
+
+## 1. Introduction
+
+What if an intelligence system could evolve not only its knowledge, but also the machinery through which that knowledge becomes operational?
+
+Contemporary agentic systems are predominantly designed externally. Their roles, workflows, memory structures, tools and organizational principles are established by their creators.
+
+Genesis proposes a different approach: an infrastructure for intelligence systems capable of reconstructing their own organization, accumulating hereditary knowledge, and developing new capabilities across generations.
+
+The fundamental architectural principle is the **generational strange loop**.
+
+Biology provides inspiration, but biological processes are not requirements. We are not attempting to simulate life or implement another genetic optimization algorithm.
+
+We are designing an evolutionary system that operates primarily with knowledge.
+
+## 2. Knowledge as Genetic Material
+
+The fundamental informational unit is an addressable knowledge card, represented initially using HyperMarkdown (HMD).
+
+Each card has a persistent identity and may contain:
+
+- Natural-language knowledge.
+- Formal specifications.
+- Interface contracts.
+- Logical propositions.
+- Operational instructions.
+- Prompts and invocations.
+- References to other knowledge units.
+- Executable or verifiable representations.
+
+A **gene** is an addressable, heritable contract.
+
+The contract establishes what must be realized, independently of its concrete implementation.
+
+A gene may have multiple representations and expressions. Natural language, LEN, Lean, HQL and executable code may represent different aspects of the same genetic contract.
+
+The objective is not to establish a universal representation but to preserve meaning, identity and composability.
+
+## 3. The Genome
+
+A genome is an addressable informational namespace containing or referencing the genetic material of an organism.
+
+Conceptually, its minimal representation consists of a set of gene references and their activation states.
+
+A genome can inherit genetic material without duplicating it.
+
+Two fundamental mutation mechanisms are introduced:
+
+1. **Activation mutation:** enabling or disabling existing genetic material.
+2. **Structural mutation:** creating new genetic material, potentially derived from existing genes, with a new identity.
+
+Structural mutations follow copy-on-write semantics.
+
+An ancestral gene remains available under its original address. Its successor may reference it, extend it, replace it or establish a formal relationship with it.
+
+Knowledge is not destroyed merely because it is no longer expressed.
+
+## 4. Expression
+
+Genetic material is informational. Expression makes it operational.
+
+The distinction is analogous to the relationship between source code, intermediate representations and executable machinery.
+
+A gene establishes a contract. Its expression realizes that contract within an available environment.
+
+Each gene should be independently expressible and composable with other genes.
+
+However, independently valid expressions do not necessarily produce a valid composition. Both individual and compositional validation must therefore be possible.
+
+The resulting organism is not merely a collection of expressed genes. It is a dynamic system arising from their interactions.
+
+## 5. Genesis and Differentiation
+
+Genesis is the minimal, initially undifferentiated description from which an organism can develop.
+
+Its first significant organizational transformation is differentiation into two complementary compartments:
+
+**Nucleus**
+
+The informational compartment containing hereditary material and the contracts governing its organization, expression and transformation.
+
+**Runtime**
+
+The operational compartment responsible for realizing genetic contracts and interacting with the environment.
+
+Both compartments possess their own genetic descriptions.
+
+Neither represents a separate organism. Together, they constitute a single organism capable of reconstructing its own organization.
+
+Genesis should not initially prescribe specialized agents, roles, teams or organizational hierarchies.
+
+Such structures may emerge through development or be introduced deliberately through design.
+
+## 6. The Runtime Boundary
+
+The runtime transforms informational descriptions into operational activity.
+
+An initial runtime genome may establish the following primitive capabilities:
+
+| Capability | Purpose |
+|---|---|
+| Resolve | Retrieve addressable knowledge |
+| Invoke | Initiate an expression or operation |
+| Persist | Create and modify knowledge |
+| Observe | Receive results and environmental events |
+| Schedule | Initiate subsequent operations |
+| Seal | Establish an immutable historical namespace |
+
+These are candidate primitives rather than a definitive instruction set.
+
+The runtime itself must be expressible from genetic contracts.
+
+A minimal external bootstrap mechanism is required to initiate Genesis. It provides the initial computational substrate, model access and execution facilities.
+
+Beyond this initial boundary, the organism should be capable of developing increasingly sophisticated operational machinery.
+
+## 7. The Generational Strange Loop
+
+The nucleus defines the runtime.
+
+The runtime participates in constructing the successor nucleus.
+
+The successor nucleus defines the successor runtime.
+
+This reciprocal construction constitutes a strange loop spanning successive generations.
+
+Unlike unrestricted instantaneous self-modification, the generational strange loop introduces a temporal boundary.
+
+During its existence, an organism can construct, express, evaluate and modify candidate genetic material for its successor.
+
+Its inherited genetic foundation remains protected from retrospective modification.
+
+The organism can therefore reconstruct the machinery responsible for its own reconstruction without invalidating its historical foundations.
+
+The two compartments are analogous to two hands drawing one another, except that their reciprocal construction unfolds across generations.
+
+## 8. Generational Sealing
+
+Sealing transforms a completed generational namespace into immutable historical knowledge.
+
+A sealed generation remains addressable but cannot be modified.
+
+Its genetic material may be referenced by subsequent generations or other organisms.
+
+A successor generation begins with a selected genetic configuration, potentially containing references to multiple historical generations.
+
+Sealing establishes:
+
+- Historical integrity.
+- Persistent knowledge identity.
+- Traceable genetic ancestry.
+- Reproducible informational configurations.
+- Protection against retrospective mutation.
+
+Exact operational reproducibility additionally depends on the availability and behavior of the execution environment.
+
+Cryptographic hashes and signatures may eventually strengthen historical integrity, but cryptographic infrastructure is not the primary objective of the initial experiment.
+
+## 9. Evolutionary Capabilities
+
+The organism possesses a minimal set of evolutionary capabilities.
+
+| Capability | Meaning |
+|---|---|
+| Expression | Realize genetic contracts |
+| Reflection | Acquire knowledge about itself and its activities |
+| Mutation | Transform candidate hereditary material |
+| Succession | Establish the next generation |
+| Reproduction | Establish another independent organism |
+
+These are capabilities, not mandatory sequential stages of an evolutionary algorithm.
+
+They can be invoked independently, repeatedly, concurrently or recursively.
+
+Reflection changes what an organism knows.
+
+Mutation changes what an organism may inherit.
+
+Succession changes its generational incarnation.
+
+Reproduction creates another evolutionary identity.
+
+The criteria for evolutionary success and the triggers for generational succession remain deliberately underspecified.
+
+They may themselves become subjects of reflection, formalization and evolution.
+
+## 10. The Boundary of an Organism
+
+An organism is an autonomous unit containing its own generational strange loop.
+
+It possesses:
+
+- A persistent evolutionary identity.
+- Hereditary knowledge.
+- A nucleus and runtime.
+- A generational history.
+- Authority over its developing genetic material.
+
+An organism cannot directly modify the hereditary material of another organism.
+
+Organisms may communicate, exchange knowledge and influence each other's environments. However, the incorporation of external knowledge into hereditary material belongs to the receiving organism, subject to authorized meta-level intervention.
+
+The boundary of the organism is therefore also a boundary of genetic write authority.
+
+## 11. Succession and Reproduction
+
+Generational succession and reproduction are distinct operations.
+
+**Succession** continues an existing evolutionary identity through a new generation.
+
+**Reproduction** creates another independently evolving identity.
+
+Without reproduction, the evolutionary process remains confined to a single lineage.
+
+With reproduction, multiple organisms can develop independently, exchange knowledge, specialize and establish different evolutionary trajectories.
+
+An organism may eventually express an agent, a team, a research system or another organizational structure.
+
+None of these must be foundational abstractions.
+
+## 12. The Hive
+
+A Hive is a shared environment in which a population of organisms exists.
+
+The Hive is not itself an organism.
+
+It provides an environment for:
+
+- Communication.
+- Knowledge exchange.
+- Collaboration.
+- Resource allocation.
+- Operational activity.
+- Reproduction.
+- Historical preservation.
+
+Humans, computational infrastructure, external services, tasks and other organisms form parts of the broader environment.
+
+Knowledge propagates through two fundamentally different mechanisms:
+
+**Vertical inheritance** - knowledge transmitted across generations.
+
+**Horizontal exchange** - knowledge transmitted between independently evolving organisms.
+
+Shared environmental knowledge does not automatically become genetic material.
+
+The distinction between acquired knowledge and inherited knowledge must remain explicit.
+
+## 13. Sovereignty
+
+An evolutionary system requires an external decision boundary.
+
+The Sovereign is a meta-level entity capable of interacting with organisms and authorizing transformations beyond their internal decision authority.
+
+The Sovereign may be realized by a human, an artificial intelligence system or a combination of both.
+
+Candidate sovereign operations include:
+
+| Operation | Purpose |
+|---|---|
+| Genesis | Initiate a new evolutionary identity |
+| Fork | Establish independent evolutionary trajectories |
+| Intervention | Authorize externally directed transformations |
+| Selection | Determine continuation and resource allocation |
+| Leap | Authorize deliberate organizational transformation |
+| Termination | End active existence while preserving history |
+
+The Sovereign is not required to participate in every evolutionary operation.
+
+Autonomous evolution remains possible.
+
+Sovereignty introduces an explicit meta-level feedback and decision mechanism without eliminating organism-level autonomy.
+
+Even sovereign intervention should preserve sealed historical generations.
+
+## 14. Leap: Evolution by Design
+
+Autonomous evolutionary progress is not the only mechanism through which an organism can develop.
+
+Genesis introduces **Leap** as a first-class operation.
+
+A leap transforms an organism into a deliberately designed organizational or functional state without requiring the intermediate evolutionary trajectory that might otherwise produce it.
+
+For example, an initially undifferentiated organism may leap directly into:
+
+- A specialized software engineering agent.
+- An autonomous research organism.
+- A formal verification system.
+- A complex multi-component intelligence system.
+
+A leap may be proposed by the organism or initiated by the Sovereign.
+
+Its authorization belongs to the meta-level decision boundary.
+
+Its design establishes the candidate genetic and operational configuration.
+
+Its expression and validation establish whether the transformed organism can operate and sustain its evolutionary strange loop.
+
+This introduces two complementary modes of development:
+
+**Evolution through experience**
+
+Knowledge is acquired, reflected upon and incorporated into successive generations.
+
+**Evolution by design**
+
+Knowledge and organizational structures are deliberately constructed and introduced through authorized leaps.
+
+The system is therefore neither purely evolutionary nor purely engineered.
+
+It is an infrastructure in which both approaches coexist.
+
+## 15. The Genesis Experiment
+
+The initial experiment should deliberately minimize architectural complexity.
+
+Start with a single HyperMarkdown file:
+
+`genesis.hmd`
+
+This file constitutes the initial informational seed.
+
+It should establish the minimal contracts necessary for:
+
+- Expression.
+- Reflection.
+- Mutation.
+- Generational succession.
+- Reproduction.
+- Interaction with the environment.
+- Interaction with sovereign authority.
+- Authorization and realization of leaps.
+
+No specialized agents, predefined organizational hierarchy or fixed evolutionary workflow should be encoded initially.
+
+### Experimental environment
+
+Provide the organism with an external model, addressable persistent storage, a minimal execution mechanism, an external task and bounded computational resources.
+
+### Experimental objective
+
+Determine whether the organism can acquire knowledge through activity, distinguish acquired knowledge from hereditary knowledge, and construct an operational successor.
+
+The original execution session should then be terminated.
+
+A new session should be initialized from the successor's genetic configuration without restoring the original conversation history.
+
+The experiment should investigate whether the successor exhibits capabilities acquired by its predecessor.
+
+A comparison against an unchanged Genesis configuration under equivalent conditions would help distinguish genuine hereditary improvement from ordinary model capabilities.
+
+### Subsequent experiments
+
+Further experiments should investigate differentiation into nucleus and runtime, runtime reconstruction, independent reproduction, horizontal knowledge exchange and sovereign-authorized leaps.
+
+The experimental evaluation should also examine whether accumulated genetic material introduces contradictions, unnecessary complexity or regressions.
+
+## 16. The Research Program
+
+The following questions remain open:
+
+- What is the minimum viable Genesis description?
+- Which runtime primitives are genuinely irreducible?
+- How can genetic contracts be composed and validated?
+- How can semantic equivalence between different genetic representations be established?
+- How can hereditary knowledge be compactified without losing meaningful capabilities?
+- Under what conditions should a generation be sealed?
+- How can autonomous continuation emerge without a predetermined workflow?
+- How can sovereignty and organism-level autonomy coexist?
+- How can evolutionary improvements be measured independently of changes in evaluation criteria?
+- Can a population of organisms demonstrate cumulative intelligence?
+
+These questions should not all be answered before the first experiment.
+
+They constitute the research program that the experiment is intended to initiate.
+
+## 17. Conclusion
+
+Genesis proposes a transition from externally designed agentic systems toward intelligence systems capable of reconstructing their own organization.
+
+Its central architectural principle is the generational strange loop: the reciprocal reconstruction of hereditary knowledge and its operational machinery.
+
+The organism establishes the boundary of autonomous evolution.
+
+The Hive establishes the environment for a population.
+
+Sovereignty establishes the meta-level decision boundary.
+
+The leap establishes the possibility of deliberate evolutionary transformation.
+
+The objective is not to reproduce biological life.
+
+It is to establish an infrastructure in which knowledge can become hereditary, operational, composable and evolvable.
+
+**We are not designing intelligence as a finished system. We are designing the conditions under which intelligence can reconstruct itself.**
+

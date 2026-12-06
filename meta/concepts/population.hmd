@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/population
+tags: [concept]
+---
+
+# Population
+
+A population is the collection of organisms living in a biome.
+
+## Lineage
+
+A lineage relates an organism's successive generations and the independent organisms descended from it. Continuing an identity and creating another identity are distinct relations.
+
+A primary lineage tree can aid navigation, while inherited references and exchange across lineages form a graph. That graph is not a team hierarchy or a filesystem tree.
+
+## Coexistence
+
+Organisms can cooperate, specialize or compete. No single relationship is compulsory, and an organism can cease activity while the population and biome continue.
+
+## Open
+
+Population governance and the representation of lineage relationships remain open.

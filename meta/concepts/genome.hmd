@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/genome
+tags: [concept]
+---
+
+# Genome
+
+A genome is a HyperMarkdown card describing an actor's way of working or, separately, a software product's features.
+
+## Conceptual composition
+
+The intended mental model breaks a genome into several [[meta/concepts/gene|genes]]: abstract features that can be understood and expressed separately. The genome collects the selected features and their relationships; the runtime realizes them.
+
+Individual genes and the genetic process are not yet defined as operational machinery. A genome card does not by itself provide gene extraction, activation, inheritance or execution.
+
+## Reconstruction and ownership
+
+An actor's genome aims to carry enough reusable knowledge to reconstruct its capabilities in an execution environment, possibly through retained references. It is not self-sufficient.
+
+The [[meta/concepts/knowledge-boundary|actor and product genomes]] remain separate. Neither a fixed taxonomy nor one file per gene is required.
+
+## Open
+
+Gene representation, composition, activation, revision and the process connecting a genome card to runtime expression remain open.

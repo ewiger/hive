@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/time-budget
+tags: [concept]
+---
+
+# Time budget
+
+The time budget is the wall-clock time allowed per session together with the number of sessions.
+
+## Scope
+
+Time is the only budget. Token counts, compute quantities and intervention counts are not additional budget currencies.
+
+A session is an execution interval, not a generation. Finishing a time allowance does not by itself produce work worth passing on.
+
+## Boundaries
+
+Continuation operates within the allotted time and number of sessions. Exhaustion of a budget is an operational stop, not evidence of successful inheritance.
+
+## Open
+
+Who assigns session allowances and how the runtime enforces them remain open.

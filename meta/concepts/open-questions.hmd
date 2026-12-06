@@ -1,0 +1,32 @@
+---
+uri: hive/meta/concepts/open-questions
+tags: [concept]
+---
+
+# Open questions
+
+Open questions are the unresolved design choices whose answers are not yet part of the hive's definitions.
+
+## The hive and its levels
+
+- [[meta/concepts/biome#Open|Biome]]: How organisms participate in more than one biome remains open.
+- [[meta/concepts/environment#Open|Environment]]: Additional categories and the discovery of environment records remain open.
+- [[meta/concepts/sovereign#Open|Sovereign]]: The scope and delegation of sovereignty across biomes and organisms remain open.
+
+## What lives in it
+
+- [[meta/concepts/organism#Open|Organism]]: The evidence sufficient to establish an organism's genome, autonomous loop and boundary remains open.
+- [[meta/concepts/agent#Open|Agent]]: The transition is subject to the open [[meta/concepts/organism#Open|organism criteria]].
+- [[meta/concepts/population#Open|Population]]: Population governance and the representation of lineage relationships remain open.
+- [[meta/concepts/software-product#Open|Software product]]: How actors discover the relevant product records without copying them remains open.
+- [[meta/concepts/software-product-genome#Open|Software product genome]]: Feature decomposition, separate gene representation and inheritance mechanics remain open.
+
+## Heredity
+
+- [[meta/concepts/address#Open|Address]]: Address derivation, revision selection, relocation, archival resolution and integrity mechanisms remain open.
+- [[meta/concepts/genome#Open|Genome]]: Gene representation, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
+- [[meta/concepts/gene#Open|Gene]]: Individual genes are not yet operationally defined. Their granularity, storage, composition rules and validation of equivalent or refined contracts remain open.
+
+## Principles
+
+- [[meta/concepts/time-budget#Open|Time budget]]: Who assigns session allowances and how the runtime enforces them remain open.

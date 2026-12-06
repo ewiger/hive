@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/software-product
+tags: [concept]
+---
+
+# Software product
+
+A software product is an external object of work whose features and state belong to its own records.
+
+## Ownership
+
+Its features, issues, continuous integration, tests and current state remain in the product's repository or records. Its [[meta/concepts/software-product-genome|genome]] describes what is built.
+
+Agents and organisms may work on a product under that product's conventions. The biome records tools, access and limits; actors record their experience with links to product evidence.
+
+## Independence
+
+A product can change independently of the hive. Its feature history is not an organism's hereditary history.
+
+## Open
+
+How actors discover the relevant product records without copying them remains open.

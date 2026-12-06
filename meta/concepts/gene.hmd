@@ -1,0 +1,26 @@
+---
+uri: hive/meta/concepts/gene
+tags: [concept]
+---
+
+# Gene
+
+A gene is a distinct abstract feature or capability intended to be a composable part of a genome and expressed in a runtime.
+
+## Contract
+
+The intended boundary of a gene is an independently expressible contract: what it requires, provides or guarantees. The contract may use natural language, formal statements or executable specifications.
+
+Genes should be understandable separately. Their expressions can still depend on, reinforce or conflict with one another; conceptual separation does not imply mathematical independence.
+
+## Expression
+
+Identity, representation, selection and realized behavior are different concerns. Selecting a feature does not implement it. An actor's gene must pass the [[meta/concepts/knowledge-boundary#Gene test|gene test]]; a product feature belongs to its product.
+
+## Validation
+
+Evidence must establish that a realization satisfies the contract. Separate validity does not establish that several genes compose correctly, and similar wording does not establish semantic equivalence.
+
+## Open
+
+Individual genes are not yet operationally defined. Their granularity, storage, composition rules and validation of equivalent or refined contracts remain open.

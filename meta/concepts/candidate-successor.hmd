@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/candidate-successor
+tags: [concept]
+---
+
+# Candidate successor
+
+A candidate successor is proposed hereditary material and machinery for a future generation of the same organism.
+
+## Development
+
+The living organism can construct, revise, express and test a candidate before accepting it. The candidate may describe a changed runtime as well as changed working knowledge.
+
+The inherited description and the developing candidate are conceptually distinct. Neither permits rewriting [[meta/concepts/sealing|sealed history]].
+
+## Outcome
+
+A candidate is a proposal, not an accepted generation. Testing can justify revision or rejection without claiming that succession occurred.
+
+## Open
+
+Physical separation from inherited state, candidate execution, rejection handling and protection of current work remain open.

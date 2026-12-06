@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/mutation
+tags: [concept]
+---
+
+# Mutation
+
+Mutation is a proposed change to the hereditary description carried by a genome.
+
+## Forms
+
+An activation mutation selects or suppresses an inherited feature. A structural mutation introduces changed or new material under a new [[meta/concepts/address|address]], relating it to its origin when one exists.
+
+Unchanged material can be inherited by reference. Suppression does not delete the original. New material need not have an ancestor, and recombination can have several origins.
+
+## Boundary
+
+[[meta/concepts/reflection|Reflection]] produces knowledge; mutation proposes what a successor may inherit. Neither every observation nor every edit to a genome card establishes a genetic change.
+
+These forms describe the intended model, not an implemented mutation engine.
+
+## Open
+
+The distinction between an ordinary edit and a new semantic identity, and the mechanics of activation and structural change, remain open.

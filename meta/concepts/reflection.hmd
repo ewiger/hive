@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/reflection
+tags: [concept]
+---
+
+# Reflection
+
+Reflection is an actor's examination of its work and results to form knowledge about how it operates.
+
+## Result
+
+Reflection changes what the actor knows. Its run experience belongs in [[meta/concepts/acquired-knowledge|acquired knowledge]], with links to the product's own records.
+
+## Inheritance
+
+A reusable claim may motivate [[meta/concepts/mutation|mutation]], but reflection does not automatically modify a genome. A proposed actor gene must pass the [[meta/concepts/knowledge-boundary#Gene test|gene test]].
+
+External assessment and internal reflection can inform each other without becoming the same activity.
+
+## Open
+
+What evidence is sufficient to promote a reflected claim into candidate hereditary material remains open.

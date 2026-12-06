@@ -26,6 +26,18 @@ Open questions are the unresolved design choices whose answers are not yet part 
 - [[meta/concepts/address#Open|Address]]: Address derivation, revision selection, relocation, archival resolution and integrity mechanisms remain open.
 - [[meta/concepts/genome#Open|Genome]]: Gene representation, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
 - [[meta/concepts/gene#Open|Gene]]: Individual genes are not yet operationally defined. Their granularity, storage, composition rules and validation of equivalent or refined contracts remain open.
+- [[meta/concepts/expression#Open|Expression]]: How a genome card's abstract features are selected, composed and realized remains open.
+- [[meta/concepts/mutation#Open|Mutation]]: The distinction between an ordinary edit and a new semantic identity, and the mechanics of activation and structural change, remain open.
+- [[meta/concepts/reflection#Open|Reflection]]: What evidence is sufficient to promote a reflected claim into candidate hereditary material remains open.
+- [[meta/concepts/acquired-knowledge#Open|Acquired knowledge]]: Which run records are retained at sealing, and what may be pruned without losing necessary evidence, remain open.
+- [[meta/concepts/generation#Open|Generation]]: The precise unit of work, its completion criteria and its relationship to sessions and sealing remain open.
+- [[meta/concepts/sealing#Open|Sealing]]: The archival scope beyond the genome, sealing conditions, concurrent writes and recovery from a failed transition remain open.
+- [[meta/concepts/candidate-successor#Open|Candidate successor]]: Physical separation from inherited state, candidate execution, rejection handling and protection of current work remain open.
+- [[meta/concepts/succession#Open|Succession]]: Acceptance criteria, transition triggers, handover and recovery after unsuccessful succession remain open.
+- [[meta/concepts/reproduction#Open|Reproduction]]: The minimum evidence of independent identity, the representation of parentage and the reproduction mechanism remain open.
+- [[meta/concepts/horizontal-exchange#Open|Horizontal exchange]]: Discovery, compatibility checks and the representation of multiple origins remain open.
+- [[meta/concepts/write-authority#Open|Write authority]]: Enforcement, delegation and the recording of authorized interventions remain open.
+- [[meta/concepts/evolutionary-compactification#Open|Evolutionary compactification]]: Measures of reconstructive sufficiency, capability preservation and useful reduction remain open.
 
 ## Principles
 

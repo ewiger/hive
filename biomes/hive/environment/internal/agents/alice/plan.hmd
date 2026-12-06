@@ -24,7 +24,7 @@ Single cell is a metaphor. What follows turns it into checks that can fail.
 
 ## Two kinds of genome
 
-The hive works with two kinds of genome, defined in [[product-genome]]:
+The hive works with two kinds of genome, defined in [[software-product-genome]]:
 
 - **Organism genomes** say who builds: [[meta/genesis/g0/genesis|genesis]], and designs such as the
   [[protoagent]]. They live in this repository and change by generations.

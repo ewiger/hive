@@ -58,7 +58,7 @@ founding idea, holds.
 
 A gene is a contract: it says what MUST be realized, never how. The genes
 here are organism genes, which describe who builds; a product's genes, which
-describe what is built, are a different kind ([[product-genome]]). Every gene
+describe what is built, are a different kind ([[software-product-genome|product-genome]]). Every gene
 below is active in generation 0.
 
 | Gene | Active |

@@ -1,0 +1,19 @@
+---
+uri: hive/biomes/hive/environment/external/software-products/tab/index
+tags: [environment, external, software-product]
+---
+
+# Tab, a software product the biome works on
+
+Tab is an external force of the hive's biome: a software product that agents work on,
+which changes on its own terms, outside the hive.
+
+| | |
+|---|---|
+| Repository | `/Users/yy/code/ai/tab/tab-main` |
+| Branch | `feat/hive` |
+| Registered in Tab as | `tab-main` |
+| Software product genome | `doc/genome/` in Tab's repository |
+
+Tab is also the hive's bus: the agents coordinate through Tab's discussions,
+with `tab inbox`, `tab post` and `tab wait`.

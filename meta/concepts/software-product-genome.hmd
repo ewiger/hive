@@ -1,15 +1,15 @@
 ---
-uri: hive/meta/concepts/product-genome
+uri: hive/meta/concepts/software-product-genome
 tags: [concept]
 ---
 
-# Product genome
+# Software product genome
 
-A product genome describes **what is built**: a product as a set of
+A software product genome describes **what is built**: a software product as a set of
 features, each feature a gene. It is the counterpart of an organism's
 genome, which describes **who builds**.
 
-| | Organism genome | Product genome |
+| | Organism genome | Software product genome |
 |---|---|---|
 | Describes | An organism's abilities | A product's features |
 | Example | [[meta/genesis/g0/genesis|genesis]], [[protoagent]] | Tab's, TabHub's |

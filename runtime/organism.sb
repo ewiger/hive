@@ -1,6 +1,6 @@
 ;; Sandbox for one organism session (macOS Seatbelt, run with sandbox-exec).
 ;;
-;; Everything under the user's home folder, the shared temporary folders and
+;; Everything under /Users, the shared temporary folders and
 ;; mounted volumes is unreadable, except the session's own workspace and the
 ;; toolchains the work needs. Writes are confined to the workspace and the
 ;; Cargo download cache. Parameters:
@@ -12,26 +12,30 @@
 (version 1)
 (allow default)
 
-;; Reads: nothing personal.
+;; Reads: nothing personal, nobody's.
 (deny file-read*
-  (subpath (param "HOME"))
+  (subpath "/Users")
   (subpath "/private/tmp")
   (subpath "/private/var/folders")
   (subpath "/Volumes"))
 
 ;; Reads: the workspace, and the toolchains, read-only.
 (allow file-read*
+  (literal "/Users")
   (literal (param "HOME"))
   (subpath (param "WS"))
   (subpath (string-append (param "HOME") "/.local/share/claude"))
   (subpath (string-append (param "HOME") "/.local/bin"))
   (subpath (string-append (param "HOME") "/.cargo"))
   (subpath (string-append (param "HOME") "/.rustup"))
-  (subpath (string-append (param "HOME") "/.nvm/versions/node")))
+  (subpath (string-append (param "HOME") "/.nvm/versions/node"))
+  ;; The login: the keychain database, encrypted; secrets leave it only
+  ;; through the keychain service and its access rules.
+  (subpath (string-append (param "HOME") "/Library/Keychains")))
 
 ;; Writes: only the workspace, Cargo's download cache, and devices.
 (deny file-write*
-  (subpath (param "HOME"))
+  (subpath "/Users")
   (subpath "/private/tmp")
   (subpath "/private/var/folders")
   (subpath "/Volumes"))

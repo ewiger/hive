@@ -18,8 +18,9 @@
 #   LIMIT_SECONDS the session's time limit [3600]
 #   MODEL         [claude-opus-5-5]
 #
-# The organism's login token is read from runtime/.token, which is never
-# committed. Create it once with `claude setup-token`.
+# Sessions use the user's own Claude login, from the macOS keychain. The
+# sandbox makes ~/.claude unreadable, so no global instructions, memory,
+# hooks or settings of the user's reach the organism.
 set -euo pipefail
 
 ORG=${1:?organism}; GEN=${2:?generation}; SES=${3:?session}; SCORED=${4:-}
@@ -36,10 +37,9 @@ STAMP=$(date +%Y%m%d-%H%M%S)
 WS="$HIVE/runtime/work/$ORG-g$GEN-s$SES-$STAMP"
 RECORD="$NS/runs/s$SES-$STAMP"
 
-[[ -f "$HIVE/runtime/.token" ]] || { echo "runtime/.token is missing: run 'claude setup-token' and save the token there" >&2; exit 2; }
 git -C "$HIVE" rev-parse -q --verify "refs/tags/$GENOME_TAG" >/dev/null || { echo "tag $GENOME_TAG does not exist" >&2; exit 2; }
 
-mkdir -p "$WS"/{genome,home,tmp,config} "$NS"/{inbox,outbox,acquired,runs}
+mkdir -p "$WS"/{genome,home,tmp} "$NS"/{inbox,outbox,acquired,runs}
 
 # Resolve: the genome, read-only, from its sealed tag.
 git -C "$HIVE" archive "$GENOME_TAG" "$GENOME_PATH" | tar -x -C "$WS/genome"
@@ -71,17 +71,18 @@ set +e
 (
   cd "$WS"
   env -i PATH="$WS/home/bin:/Users/yy/.cargo/bin:/Users/yy/.nvm/versions/node/v24.14.0/bin:/Users/yy/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
-    HOME="$WS/home" TMPDIR="$WS/tmp" LANG=en_US.UTF-8 \
+    HOME=/Users/yy USER=yy TMPDIR="$WS/tmp" CLAUDE_CODE_TMPDIR="$WS/tmp" LANG=en_US.UTF-8 \
     CARGO_HOME=/Users/yy/.cargo RUSTUP_HOME=/Users/yy/.rustup CARGO_TARGET_DIR="$WS/target" \
-    npm_config_cache="$WS/home/.npm" GIT_CONFIG_NOSYSTEM=1 \
-    CLAUDE_CONFIG_DIR="$WS/config" CLAUDE_CODE_OAUTH_TOKEN="$(cat "$HIVE/runtime/.token")" \
+    npm_config_cache="$WS/home/.npm" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL="$WS/home/.gitconfig" \
     sandbox-exec -f "$HIVE/runtime/organism.sb" -D WS="$WS" -D HOME=/Users/yy \
     perl -e 'alarm shift; exec @ARGV' "$LIMIT_SECONDS" \
-    claude -p "$PROMPT" --model "$MODEL" --output-format json --dangerously-skip-permissions \
-    > "$WS/result.json" 2> "$WS/stderr.txt"
+    claude -p "$PROMPT" --model "$MODEL" --output-format stream-json --verbose \
+      --no-session-persistence --dangerously-skip-permissions \
+    < /dev/null > "$WS/stream.jsonl" 2> "$WS/stderr.txt"
 )
 EXIT=$?
 set -e
+grep '"type":"result"' "$WS/stream.jsonl" | tail -1 > "$WS/result.json" || true
 END_TIME=$(date +%s)
 
 # Observe: how the session ended.
@@ -98,8 +99,7 @@ if [[ "$SCORED" != "--scored" ]]; then
   git -C "$TAB_REPO" fetch --quiet "$WS/tab" "+refs/heads/$BRANCH:refs/heads/$BRANCH"
 fi
 mkdir -p "$RECORD"
-cp "$WS/result.json" "$WS/stderr.txt" "$RECORD/" 2>/dev/null || true
-find "$WS/config/projects" -name '*.jsonl' -exec cp {} "$RECORD/" \; 2>/dev/null || true
+cp "$WS/stream.jsonl" "$WS/result.json" "$WS/stderr.txt" "$RECORD/" 2>/dev/null || true
 cat > "$RECORD/session.yaml" <<EOF
 organism: $ORG
 generation: $GEN

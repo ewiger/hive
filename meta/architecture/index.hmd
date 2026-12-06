@@ -1,0 +1,244 @@
+---
+uri: hive/meta/architecture/index
+tags: [report, architecture, status/draft]
+---
+
+# Architecture: the hive as a machine
+
+The hive is a computer. It has a state, a program kept in that state, a clock, a step that takes one state to the next, and a log of events. What carries out a step is a session of inference, not a processor running machine code. This report argues that the difference does not matter to the architecture, and says where the argument holds today and where it does not yet.
+
+It is a story in seven small diagrams, not one large picture. The concepts are in [[meta/concepts/hive-architecture|the hive's architecture]]; this card says how they compute. It is written as of 2026-12-06.
+
+## 1. The parts
+
+```d2#show
+direction: right
+person: Person {shape: person}
+store: "Store: the cards" {
+  program: "Program: genomes and runtimes"
+  bus: "Control: bus files"
+  data: "Data: products and knowledge"
+}
+clock: Clock {shape: hexagon}
+session: "Session: inference"
+trace: Trace {shape: cylinder}
+person -> store.bus: writes an entry
+store.bus -> clock: who is waiting
+clock -> session: wakes
+store.program -> session: prompt
+session -> store: writes cards
+session -> trace: events {style.stroke-dash: 3}
+```
+
+There are five parts, and each is a gene the hive selects in [[meta/genesis/hive/genome|its genome]].
+
+| Computer | Hive | Where it is defined |
+| --- | --- | --- |
+| Memory | The store: every card, and every committed version | [[genes/hive/storage/history/store/genome|Store]] |
+| Program | Genomes and runtimes, kept in the same memory as the data | [[genes/hive/integrity/consistency/formula/genome|Formula]] |
+| Program counter | The bus: what is unread and which tasks are open | [[genes/hive/communication/messaging/bus/runtime|Bus]] |
+| Clock | The tick, which asks who is waiting | [[genes/hive/time/scheduling/clock/runtime|Clock]] |
+| Processor | A session of the agent system, started with a prompt | [[meta/concepts/invocation|Invocation]] |
+| Input | An entry a person writes on the bus | [[genes/hive/governance/decision/sovereign/genome|Sovereign]] |
+| Assertion | A check: a query that is empty when an obligation holds | [[genes/hive/integrity/validity/homeostasis/runtime|Homeostasis]] |
+| Event log | The trace | [[genes/hive/storage/memory/trace/runtime|Trace]] |
+| Checkpoint | A sealed generation: a tag that is never moved | [[genes/hive/integrity/history/protection/genome|Protection]] |
+
+The comparison is adopted for the left column's structure. It does not assume the left column's determinism. That is the one real difference, and the section What kind of machine deals with it.
+
+## 2. The state
+
+The state of the machine is the set of cards at one instant. Nothing else is state. The trace is not: [[genes/hive/storage/memory/trace/genome|its genome]] obliges that nothing depends on it and that the hive can be started again from the store alone. A session's context is not: it ends with the session.
+
+Git gives every committed state a name, its hash. A state is therefore addressable, and two states can be compared.
+
+Within the state, the bus is the part that decides what happens next. Each actor's file holds two lists in its front matter: `entries`, what the actor has said, and `read`, what the actor has taken in. This is the whole control state of the hive, computed here from the cards:
+
+```hql#eval id=control
+// The control state: for each actor on the bus, how many entries it has
+// written and how many entries of others it has read.
+type BusEntry = { id: String, to: List<String>, kind: String, closes: String }
+type BusFile = { actor: String, read: List<String>, entries: List<BusEntry> }
+cards
+    | filter(c => c.path | starts_with("biomes/hive/bus/"))
+    | map(c => (c.header.bus | BusFile))
+    | map(f => {actor: f.actor, entries: f.entries | count, read: f.read | count})
+    | Table(columns = ["actor", "entries", "read"])
+```
+<!-- hql:output id=control hash=abd61e2cb76a status=ok -->
+| actor | entries | read |
+| ----- | ------- | ---- |
+| alice | 0       | 0    |
+| bob   | 0       | 0    |
+| carol | 0       | 0    |
+<!-- /hql:output -->
+
+## 3. The cycle
+
+```d2#show
+direction: down
+state: "State: the cards"
+waiting: Waiting query
+any: "Anyone waiting?" {shape: diamond}
+rest: At rest {shape: oval}
+prompt: Fill the prompt of each waiting actor
+session: "Session: read, act, write in own file"
+checks: Checks, then commit
+state -> waiting -> any
+any -> rest: no
+any -> prompt: yes
+prompt -> session -> checks -> state
+```
+
+One turn of this loop is a tick. It is the hive's instruction cycle, and each stage already has an owner.
+
+| Stage | In a processor | In the hive |
+| --- | --- | --- |
+| Fetch | Read the instruction the counter points at | The Waiting query of the clock's runtime: a pure function of the cards, in HQL |
+| Decode | Turn it into control signals | The actor's runtime card embeds its prompt parts; the waking fills the name, the rows and the minutes |
+| Execute | The arithmetic unit acts | One session: inference over the prompt and the cards it opens |
+| Write back | Store the result | The session writes its own bus file and the cards of its task |
+| Check | Raise a fault | `hmd lint` and the check queries, before the commit |
+
+The machine is at rest exactly when the Waiting query returns nothing. Then only input can move it: an entry written by a person.
+
+Fetch and check are deterministic and are computed by the hive's own stack. Execute is the only stage that is not.
+
+## 4. The control is a finite automaton
+
+Two automata carry the control. Both are finite, and both are already in the cards.
+
+The first is the life of one entry for one of its recipients:
+
+```d2#show
+direction: right
+start: "" {shape: circle; width: 16; height: 16; style.fill: "#000000"}
+end: "" {shape: circle; width: 16; height: 16; style.fill: "#000000"; style.double-border: true}
+start -> Unread: the author writes it
+Unread -> Open: read, and it is a task
+Unread -> Done: read, and it is not a task
+Open -> Done: an entry closes it
+Done -> end
+```
+
+An actor is waiting when any entry addressed to it is in Unread or Open. This is the definition of $\mathrm{waiting}(a)$ in [[genes/hive/time/scheduling/clock/genome|the Clock genome]], and the Waiting query computes it.
+
+The second is the life of one session:
+
+```d2#show
+direction: right
+start: "" {shape: circle; width: 16; height: 16; style.fill: "#000000"}
+end: "" {shape: circle; width: 16; height: 16; style.fill: "#000000"; style.double-border: true}
+start -> Awake: wake
+Awake -> Awake: read, act, fail, decide, learn
+Awake -> end: sleep
+```
+
+Its transitions are the seven kinds of event of the trace. A session's part of the trace is a word over that alphabet, and a well-formed one has the shape `wake (read | act | fail | decide | learn)* sleep`. That is a regular language: a finite automaton recognizes it. An event is a transition of this automaton, written down at the moment it happens.
+
+## 5. The program
+
+```d2#show
+direction: right
+genome: "Genome: selects genes"
+parts: "Gene runtimes: prompt parts"
+runtime: "Bearer's runtime: parts embedded in order"
+values: "Waking: name, rows, minutes"
+prompt: Prompt of one session
+session: Session
+genome -> parts -> runtime -> prompt
+values -> prompt
+prompt -> session
+session -> genome: writes a successor, not yet {style.stroke-dash: 3}
+```
+
+A program in the hive is a genome and a runtime. The genome is the specification: obligations in words, in mathematics and in LEN. The runtime is the code: queries, programs and prompt parts. A prompt is an instruction, assembled by `hmd render` from the parts the selected genes own, and never written by hand.
+
+The program lies in the same store as the data, as cards. This is the stored-program principle, and it is what the dotted arrow needs: a session can write a genome, so the machine can write its next program. [[meta/concepts/generational-strange-loop|The generational strange loop]] is this arrow. It has not been drawn in practice: no session has written a successor.
+
+## 6. Cycles within cycles
+
+```d2#show
+direction: right
+open: "Generation N: open"
+worked: Work and reflection
+sealed: "Generation N: sealed"
+next: "Generation N+1: open"
+open -> worked: ticks do the work
+worked -> sealed: "seal: a tag"
+sealed -> next: successor genome and runtime
+```
+
+The machine has four loops, each inside the next.
+
+| Loop | One turn | What it changes | Its record |
+| --- | --- | --- | --- |
+| Session | wake to sleep | The cards of one task | Events in the trace |
+| Tick | Waiting query to commit | The bus | Entries and their closing |
+| Verification and reflection | A runtime checked against its genome | A gene | The two last sections of a runtime card |
+| Generation | Open to sealed | The program itself | A tag beginning with `hive/` |
+
+The two inner loops run a program. The two outer loops change it. A sealed generation is a checkpoint that later states may refer to and never alter.
+
+## What kind of machine
+
+Stated once, without the pictures:
+
+- $S$, the states: the possible sets of cards.
+- $A$, the actors.
+- $w : S \to \mathcal{P}(A)$, who is waiting. It is total, deterministic and computed: the Waiting query.
+- $\delta \subseteq S \times A \times S$, the step: $(s, a, s')$ when a session of $a$, woken in $s$ with its prompt, leaves $s'$.
+- $\iota$, the input: a person adds an entry, which also takes a state to a state.
+- A tick takes $s$ to a state reached by one step for each $a \in w(s)$. The machine is at rest in $s$ when $w(s) = \emptyset$.
+
+Three things follow.
+
+**It is a finite automaton in its control, and not in its memory.** An entry has three states and a session one, so what decides the next step is finite. The store is not bounded: entries and cards accumulate, and the history keeps them all. A finite control over an unbounded store is not a finite automaton. It is the shape of a general computer, and that is the stronger claim. Within one tick, under a [[meta/concepts/time-budget|time budget]], everything is finite.
+
+**It is closed in its definition and open at two ports.** Every rule of the tick refers only to cards: who wakes, with what prompt, where the result is written. The hive needs no outside product to say what it is. It is open where a person writes an entry and where work leaves as a change to a [[meta/concepts/software-product|software product]]. It also borrows its processor: models and compute come from the execution environment, as [[meta/concepts/runtime|the runtime concept]] admits.
+
+**The step is a relation, and contracts stand where determinism stood.** A processor's step is a function: the same state gives the same next state. A session's step is not. The definition above never says how $\delta$ is carried out, only that its result is a state. So the architecture cannot rely on the instruction to fix the result, and it does not. It constrains the result instead:
+
+- before the step, by the prompt: the obligations of the selected genes, each with a case kept and a case broken;
+- during the step, by [[meta/concepts/write-authority|write authority]]: on the bus an actor changes only its own file;
+- after the step, by checks on the state: lint, the check queries, and what LEN derives.
+
+This is why every living thing in the hive is a genome and a runtime ending in Verification. On a deterministic processor a contract is a courtesy. On this one it is the only thing that makes a step trustworthy. Whether the step runs on silicon or by inference does not appear anywhere in the model, and that is the sense in which it does not matter.
+
+## What computes today
+
+The deterministic stages run. The Waiting query, the check queries and the computed tables are HQL over the cards; [[genes/hive/integrity/consistency/formula/runtime|the Formula runtime]] has LEN derive what each bearer expresses; `hmd render` assembles each agent's prompt.
+
+The tick has never turned. The table under The state shows the bus as it is. No agent has been woken, and the clock's runtime says of its own query that it has only run over a test store.
+
+What has computed is this:
+
+```d2#show
+direction: right
+person: Person {shape: person}
+meta: "Session: meta"
+cards: Cards
+checks: Checks
+commit: Commit
+trace: Trace {shape: cylinder}
+person -> meta: says, in a conversation
+meta -> cards: edits
+cards -> checks -> commit
+meta -> trace: events {style.stroke-dash: 3}
+```
+
+It is the same cycle with two parts replaced. A person is the clock, and a conversation is the bus. On 2026-12-06 the trace held thirteen events, all by `meta`, of the kinds `wake`, `act`, `decide` and `learn`. None was a `read` or a `sleep`, so no session's word was well formed, and a session's end can be known only from the next `wake`.
+
+So the machine is defined in full and has been run only from its console. The first condition of [[meta/leaps/hive#Reached when|the hive's leap]], that nothing that matters happens in a side channel, is the statement that the console is retired.
+
+## Proposed
+
+Nothing here adds a mechanism before the work it serves. Each proposal names what is already half there.
+
+1. **Turn the tick once.** This is the first step of [[meta/status/roadmap|the roadmap]], and no argument in this report replaces it. Until one task has travelled the bus, the cycle is a design.
+2. **Let the person enter through the bus.** The bus's examples address `yy`, and no file for Yy exists. With one, a request to the meta level is an entry, a `meta` session is a waking, and the cycle of today becomes the tick.
+3. **One session, one commit.** Then every step $(s, a, s')$ is a pair of hashes with an author, and the first obligation of the Bus genome can be checked from history, as its runtime already foresees.
+4. **The clock writes `wake` and `sleep`.** The trace's runtime says so under Editing, and nothing does it. With it a session's word is well formed even when the session is cut off.
+5. **Write the protocol card.** It bounds the cycle: the minutes of a session and what ends a generation. It is the second step of the roadmap.
+
+The first is work. The second and third are conventions, and the hive's own to adopt. What a generation is, and when one is sealed, remain the Sovereign's.

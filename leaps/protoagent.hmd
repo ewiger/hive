@@ -2,7 +2,7 @@
 tags: [leap, design, status/draft]
 leap:
     name: protoagent
-    from: genesis at the tag seal/genesis/g0
+    from: genesis at the tag hive/genesis/g0
     drafted_by: alice      # an external entity: a draft for the Sovereign to adopt, not a proposal of an organism
     authorized: no         # the Sovereign decided on 15:48 and 15:49 not to authorise it now
 ---
@@ -47,7 +47,7 @@ built. The two kinds are set side by side in [[product-genome]].
 
 ## Its genome
 
-All the genes of Genesis as sealed at the tag `seal/genesis/g0`, by
+All the genes of Genesis as sealed at the tag `hive/genesis/g0`, by
 reference and active, plus five working genes.
 
 | Gene | Contract |

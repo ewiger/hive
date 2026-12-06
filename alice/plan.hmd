@@ -101,7 +101,7 @@ hive/                            repo root, one HMD vault
   alice/                         this plan and run reports
 ```
 
-**Sealing** a generation means tagging `seal/<org>/g<N>` and writing a
+**Sealing** a generation means tagging `hive/<org>/g<N>` and writing a
 `SHA256SUMS` file into its namespace. A check then rejects any later change
 under a sealed path. Organisms live as directories on the `hive` branch, not
 as branches, so that wikilinks between them resolve.

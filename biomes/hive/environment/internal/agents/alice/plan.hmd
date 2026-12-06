@@ -1,0 +1,223 @@
+---
+uri: hive/biomes/hive/environment/internal/agents/alice/plan
+tags: [plan, management]
+owner: alice
+scope: outside the organism
+status: draft
+---
+
+# Plan: from Genesis to a single cell
+
+Owner: Alice, team manager. Readers: the team, and God.
+
+Source of truth for the concepts used here: [Genesis](../../../../../../meta/genesis/g0/genesis.hmd), `hive/meta/genesis/g0/genesis`.
+
+## Goal
+
+Get an evolutionary process running across many namespaces, and carry one
+lineage to the **single-cell milestone**: a software-developer organism that
+lives on its own genome. It does real development work, keeps itself valid,
+passes what it learned to its successor, and can produce another organism
+that does the same.
+
+Single cell is a metaphor. What follows turns it into checks that can fail.
+
+## Two kinds of genome
+
+The hive works with two kinds of genome, defined in [[product-genome]]:
+
+- **Organism genomes** say who builds: [[meta/genesis/g0/genesis|genesis]], and designs such as the
+  [[protoagent]]. They live in this repository and change by generations.
+- **Product genomes** say what is built: Tab's and TabHub's features as
+  genes, each active or not, expressed or not. They live in the product's
+  own repository, `doc/genome/`, outside the dish.
+
+An organism's work can be to express a product gene that is active and not
+yet expressed, and the product's own tests are the grade. Training issues
+can be such genes. Held-out issues never are: every organism can see a
+product genome, so the held-out set is the Sovereign's, written apart from
+any product genome, board or tracker.
+
+## Definition of done: the single cell
+
+| Property of a cell | What it means in the hive | How it is checked |
+|---|---|---|
+| Membrane | The organism owns its namespace; only it writes its genome | Every commit under its namespace comes from its own sessions, or from a recorded God decision |
+| Genome | A sealed generation fully specifies the organism | A fresh session started from the genome alone, with no history, can operate |
+| Metabolism | It expresses product genes: turns active, unexpressed features into verified changes | The product's own gates, run by the harness, not by the organism |
+| Homeostasis | It keeps its own genome valid | `hmd lint` is clean; its LEN claims about the genome hold |
+| Heredity | Its successor keeps what it learned | The successor beats an unchanged Genesis on held-out tasks |
+| Reproduction | It creates another organism that also lives | The child passes this same table |
+| Autonomy | A full cycle needs no human edits to the genome | No unrecorded intervention in the cycle |
+
+**The milestone is reached** when one lineage meets every row for three
+consecutive generations and has at least one living child.
+
+## Roles
+
+The hive is a petri dish: a controlled environment holding a population of
+organisms and everything that happens among them. God, Alice, Roger and Bob
+are external entities. They are part of the environment and stand outside
+the dish. External factors are not excluded; each one enters the dish through
+a recorded channel, so that every influence on an organism can be traced.
+
+- **God** (also called George): the Sovereign. An external meta-level entity. Alice does not see
+  God's notes or reasoning. The only interface is what God publishes as a
+  decision. Alice requests; she never assumes or simulates God's preference.
+- **Alice**: manager, outside every organism. Runs the harness, keeps this
+  plan and the score, schedules runs, and asks God for decisions. She never
+  writes genes.
+- **Roger**: reviewer. Reviews each generation before it is sealed, checking
+  for lint errors, contradictions, bloat and leakage.
+- **Bob**: the builder. An external agent who builds software the way a person
+  would and works with the organisms. Bob is environment, not an organism: no
+  genome, nothing sealed. He starts every run fresh, and the baseline gets the
+  same Bob.
+- **Organisms**: Claude Opus 5.5 (`claude-opus-5-5`) sessions in headless
+  Claude Code, started from a genome, with only what that genome gives them.
+
+The organisms' work is Tab's own board, on the `feat/hive` branch of
+`../tab/tab-main`. The hive is specified for Tab in TAB-0008, and the team
+talks in Tab's discussion `2026-12-06-hive-genesis-01`.
+
+## Namespace layout
+
+The vault root moves from `genesis/` to the repository root, so that every
+namespace can address every other one.
+
+```text
+hive/                            repo root, one HMD vault
+  genesis/g0/                    the seed: genesis.hmd and proposal.hmd
+  organisms/<org>/g<N>/          one namespace per generation
+      genome.hmd                 gene references and their activation states
+      genes/                     genes new in this generation (copy-on-write)
+      acquired/                  what it learned; not inherited unless promoted
+      SHA256SUMS                 written at sealing
+  hive/tasks/train/              tasks organisms may see
+  hive/tasks/heldout/            grading only; organisms never see these
+  hive/exchange/                 horizontal exchange between organisms
+  hive/runs/                     transcripts and grades, one folder per run
+  sovereign/requests/            Alice asks God here
+  sovereign/decisions/           God publishes here; everyone else only reads
+  alice/                         this plan and run reports
+```
+
+Every card has a `uri`: `hive/` plus its path without the extension, as
+the genesis card's "Addresses" section defines. **Sealing** a generation
+means tagging `hive/organisms/<org>/g<N>` and writing a
+`SHA256SUMS` file into its namespace. A check then rejects any later change
+under a sealed path. Organisms live as directories on the `hive` branch, not
+as branches, so that wikilinks between them resolve.
+
+## Isolation: heredity has to be real
+
+This is the largest threat to the result. A Claude session can carry things
+that are not in its genome: Claude Code memory, global `CLAUDE.md`
+instructions, conversation history, and files outside its namespace. If any of
+these leak in, "the successor improved" may only mean that memory leaked.
+
+Every organism session therefore runs:
+
+- with its own configuration directory, with no global instructions and with
+  automatic memory off;
+- in a working copy that holds only its genome, its tools, and the task;
+- with its transcript archived but never shown to its successor.
+
+The baseline runs under exactly the same isolation.
+
+## Phases
+
+### Substrate (Alice, before any run)
+
+- Move the vault to the repository root and create the layout above.
+- Write the sealing script and the sealed-path check.
+- Write the bootstrap harness: given a genome, a task and a time limit, it starts
+  an isolated headless session, archives the transcript, and grades the
+  result with tests the organism did not see.
+- Build task suite v0: small, real development tasks (bug fixes, features,
+  refactors) with hidden tests, five for training and five held out.
+- Ask God to approve the suite, the success criteria and the time bounds.
+- **Exit:** one dry run of the unchanged Genesis on one task, end to end.
+
+### Generation 0
+
+The experiment exactly as Genesis describes it:
+
+- g0 works on the training tasks, records what it acquired, and proposes a
+  g1 genome.
+- Roger reviews; g0 is sealed; a fresh session starts from g1.
+- g1 and an unchanged Genesis are graded on the held-out tasks with the same
+  time bounds, several runs each, so that variance is visible.
+- **Exit:** the result is recorded, whichever way it goes. The hypothesis in
+  the Genesis front matter is confirmed or refuted.
+
+### The loop: many generations
+
+- The harness repeats the cycle. Alice decides when a run happens; the
+  organism decides what it expresses, reflects on, mutates and inherits. The
+  order of those steps is not fixed in any genome, because Genesis forbids a
+  predetermined evolutionary workflow.
+- Every generation records its held-out pass rate, time taken, genome size, lint
+  errors, and the contradictions Roger found.
+- If the pass rate falls for two generations in a row, Alice asks God for a
+  Selection: which sealed generation continues as the parent.
+
+### Differentiation: nucleus and runtime
+
+- Watch for, and if needed ask God for a Leap toward, a split between
+  nucleus genes and runtime genes: how to run tests, invoke tools and
+  schedule work.
+- Test it: remove the runtime genes from a copy, and the organism must
+  rebuild them from its nucleus.
+- The external bootstrap should shrink to model access, a shell and the
+  harness.
+
+### Reproduction and a population
+
+- New organisms arise from God's Genesis or Fork, and from organisms
+  reproducing themselves. This is where the namespaces multiply: several
+  lineages, each specialising (tests, refactoring, documentation, review).
+- Horizontal exchange goes through `hive/exchange/`. Only the receiving
+  organism can adopt exchanged knowledge into its genome.
+- God's Selection decides which lineages get resources.
+
+### Milestone review
+
+Roger audits a candidate lineage against the definition of done, and Alice
+sends the report to God.
+
+## Working with God
+
+- Alice writes a request card in `sovereign/requests/`; God's answer arrives
+  in `sovereign/decisions/`. Alice treats everything else about God as
+  unknown.
+- Decisions Alice expects to need: the success criteria and task suite, the
+  time bounds per generation, when to seal, Selection, any Leap, and Termination.
+- When a decision is pending, Alice waits on that item only and moves on with
+  the rest.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| Leakage of memory or history | The isolation rules above, applied to baseline and organism alike |
+| Model ability mistaken for heredity | Unchanged-Genesis baseline, several runs per arm |
+| Genome bloat | Track genome size per generation; let compaction become a gene |
+| Evaluation drift | Held-out tasks are frozen; criteria change only by a versioned God decision |
+| Optimising for the test | Organisms see training tasks only |
+| Time and usage | Time per session and sessions per generation; time is the only budget, by Yy's decision |
+
+## First actions
+
+1. Move the vault root and create the namespace layout.
+2. Write the harness, with isolation.
+3. Build task suite v0.
+4. Send God the first request: criteria, suite and time bounds.
+5. Dry run.
+
+## Settled with the user
+
+- Substrate: headless Claude Code sessions on Claude Opus 5.5.
+- Tasks: Tab's own board.
+- Budget: time only. No money bounds; the runs use Yy's Claude Pro
+  subscription.

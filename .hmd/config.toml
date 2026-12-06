@@ -1,6 +1,6 @@
 # Vault configuration for the hive repository.
 #
 # The presence of this directory marks the repository root as one
-# HyperMarkDown vault, so that every namespace (genesis/, organisms/, alice/,
-# bob/ and the rest) can address every other. The namespace root is the vault
+# HyperMarkDown vault, so that every namespace (biomes/, organisms/, meta/
+# and the rest) can address every other. The namespace root is the vault
 # itself, the default of `location_path`, so the setting is not written.

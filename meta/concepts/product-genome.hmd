@@ -1,0 +1,69 @@
+---
+uri: hive/meta/concepts/product-genome
+tags: [concept]
+---
+
+# Product genome
+
+A product genome describes **what is built**: a product as a set of
+features, each feature a gene. It is the counterpart of an organism's
+genome, which describes **who builds**.
+
+| | Organism genome | Product genome |
+|---|---|---|
+| Describes | An organism's abilities | A product's features |
+| Example | [[meta/genesis/g0/genesis|genesis]], [[protoagent]] | Tab's, TabHub's |
+| Lives in | The hive repository | The product's own repository, `doc/genome/` |
+| Changes by | Generations of organisms, sealed one by one | Features being specified and built, commit by commit |
+| Part of | The dish | The environment |
+
+## Genes, activation and expression
+
+A product gene is a contract for one feature: what the product MUST do, not
+how its code does it. Each gene names the record that specifies it in full.
+
+- A gene is **active** when the feature is in scope for the product now.
+- A gene is **expressed** when the feature is built and the product's own
+  tests pass for it.
+
+These are the two states Genesis gives every gene, applied to a product: a
+gene can be active and not yet expressed, which is work to do; or inactive,
+which is a feature deferred or set aside.
+
+## Inheritance between products
+
+A product forked from another has a genome of its own, with the other's as
+its parent. It inherits the parent's genes by reference, never by copy,
+changes the activation of some, and adds genes of its own. The reference
+points one way: the child names the parent's genes, and the parent never
+names the child's.
+
+TabHub is the first case: it is Tab hosted, built beside Tab, and its genome
+names Tab's as its parent.
+
+## How the hive uses it
+
+- **The work.** In later generations, and in the protoagent experiment,
+  an organism's task can be one product gene that is active and not yet
+  expressed. Expressing it is the organism's metabolism. Product genes are
+  not part of generation 0: its tasks are the Sovereign's three training
+  issues, as tracker rows at the pinned commit.
+- **The grade.** The product's own gates decide whether the gene is
+  expressed, not the organism and not an external entity.
+- **Not the held-out set.** A held-out issue is chosen by the Sovereign. It
+  is not in the product's genome, trackers or records at the pinned commit.
+  Once every arm that uses the held-out set has been graded, its issues MAY
+  enter the product genome as ordinary genes.
+- **The environment.** A product genome is outside the dish. Organisms read
+  it as they read the product's code and board, and change it only as the
+  product's own conventions allow.
+
+## Where they are
+
+| Product | Genome | Repository |
+|---|---|---|
+| Tab | `doc/genome/tab.hmd` | `ewiger/tab`, branch `feat/hive` |
+| TabHub | `doc/genome/tabhub.hmd`, parent Tab | `ewiger/tab`, branch `feature/tabhub`, beside its record TAB-0009 |
+
+Neither genome is at the pinned commit of generation 0, `3fd7cf9`. Changes
+to a product genome after that commit do not reach scored runs.

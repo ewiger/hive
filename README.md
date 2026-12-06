@@ -4,7 +4,7 @@
 
 # The Hive
 
-**Generational software development with autonomous agents**
+**Evolutionary software development with autonomous agents**
 
 [![HyperMarkDown](https://img.shields.io/badge/cards-HyperMarkDown-ffb300)](https://hypermarkdown.org/)
 [![HQL](https://img.shields.io/badge/computation-HQL-ffb300)](https://hql-lang.org/)

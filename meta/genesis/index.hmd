@@ -1,0 +1,43 @@
+---
+uri: hive/meta/genesis/index
+tags: [genesis, status/draft]
+stack:
+    - tool: HyperMarkDown (HMD)
+      does: Markdown plus wikilinks and transclusion; each .hmd file is an addressable card, and the cards form a knowledge graph that a linter checks. Carries the genetic material.
+      version: 0.6.1       # language tools; the VS Code extension is versioned separately
+      spec: 0.1.1
+      project: https://github.com/ewiger/hypermarkdown
+      docs: https://hypermarkdown.org/
+    - tool: HQL (Hyper Query Language)
+      does: Strongly typed expression and query language; pipelines over files, streams, structured data and HMD vaults, with semantic retrieval and graph traversal. Runs as executable cells inside HMD cards.
+      version: 0.8.0
+      project: https://github.com/ewiger/hql
+      docs: https://hql-lang.org/
+    - tool: LEN
+      does: Declarative language for reasoning about knowledge; states typed facts, rules and claims, and resolves goals with a backend (horn derivation, or a Lean-checked proof), recording each result with its inputs.
+      version: 0.2.0
+      project: https://github.com/ewiger/len
+      docs: https://len-lang.org/
+---
+
+# Genesis
+
+[[meta/concepts/genesis|Genesis]] is the seed. There is one seed for each of
+the hive's two [[meta/concepts/leap|leap]] goals, and each seed is born
+differentiated: a genome and the runtime it describes.
+
+| Seed | Leap goal | Genome | Runtime |
+|---|---|---|---|
+| The hive | [[meta/leaps/hive]] | [[meta/genesis/hive/genome]] | [[meta/genesis/hive/runtime]] |
+| The protoagent | [[meta/leaps/protoagent]] | [[meta/genesis/protoagent/genome]] | [[meta/genesis/protoagent/runtime]] |
+
+The hive's seed grows the biome in `biomes/hive/`. The protoagent's seed
+grows the first organism in `organisms/`.
+
+Both seeds are written with the stack in this card's front matter.
+
+## History
+
+The first attempt's seed, a single organism genome with the experiment's
+protocol inside it, is kept at the tag `hive/genesis/g0`. It is not loaded
+by anything here.

@@ -1,0 +1,49 @@
+---
+uri: hive/meta/genesis/hive/runtime
+tags: [genome/runtime, status/draft]
+genome:
+    name: hive-runtime
+    kind: runtime
+    generation: 0
+    lifecycle: open
+    nucleus: hive/meta/genesis/hive/genome
+    leap: hive/meta/leaps/hive
+---
+
+# Genesis of the hive: the runtime
+
+The [[meta/concepts/hive-runtime|runtime]] of the [[meta/leaps/hive|hive]]:
+the infrastructure every actor in it shares. It is described here so that it
+can change with [[meta/genesis/hive/genome|the hive's genome]]. The hive
+depends on no external product for any of it.
+
+| Gene | Active |
+|---|---|
+| [[meta/genesis/hive/runtime#Bus]] | yes |
+| [[meta/genesis/hive/runtime#Clock]] | yes |
+| [[meta/genesis/hive/runtime#Store]] | yes |
+| [[meta/genesis/hive/runtime#Protection]] | yes |
+
+## Bus
+
+- Every actor and person MUST write on the bus in their own file, and read
+  what is addressed to them.
+- Tasks, questions, reviews and decisions MUST be entries on the bus.
+
+## Clock
+
+- The clock MUST wake whoever has something waiting on the bus, or an open
+  task.
+- The clock MUST follow the hive's [[meta/concepts/protocol|protocol]]: the
+  rules for waking, session time, the end of a generation and sealing. The
+  first protocol is not yet written.
+
+## Store
+
+- Every card MUST be kept with its history, in the hive's repository.
+
+## Protection
+
+- Sealed history MUST NOT be rewritten, by any actor or by the runtime
+  itself.
+- Nothing that fails `hmd lint` is sealed.

@@ -7,8 +7,9 @@ orchestrator: alice
 # The hive
 
 The hive is a biome: the environment in which organisms are to live, with
-[[meta/genesis/g0/genesis|Genesis]] as its seed and its genome in
-[[biomes/hive/genome]]. It defines itself and depends on no external
+[[meta/genesis/index|Genesis]] as its seed: its genome in
+[[meta/genesis/hive/genome]] and its runtime in
+[[meta/genesis/hive/runtime]]. It defines itself and depends on no external
 product. The Sovereign is Goat, also called George, who is in most cases a
 person, Yy, and who stands at the meta level. The orchestrator is Alice.
 
@@ -17,14 +18,15 @@ the first of them [[biomes/hive/environment/external/software-products/tab/index
 
 ## Allocation
 
-The repository has three levels.
+The repository has [[meta/concepts/levels|four levels]].
 
 | Folder | What it holds |
 |---|---|
-| `biomes/<name>/` | A biome: the environment of organisms, with its `index.hmd` and `genome.hmd` |
+| `biomes/<name>/` | A biome: the environment of organisms, with its `index.hmd` |
 | `biomes/<name>/environment/internal/<category>/<name>/` | What lives within the biome besides organisms. The first category is `agents/`, simulations role-played with a prompt: `ada/`, `alice/` and `bob/` |
 | `biomes/<name>/environment/external/<category>/<name>/` | Forces from outside the biome. The first category is `software-products/`, with `tab/` |
 | `organisms/` | Organisms the hive itself produces. Empty: the hive has produced none yet |
+| `genes/` | Genes by category and function, referenced by genome cards |
 | `meta/` | Everything about the hive rather than in it: `goat/`, `genesis/`, `experiments/`, `leaps/`, `concepts/` and `report/` |
 
 Every card's `uri` is `hive/` plus its path without the extension.

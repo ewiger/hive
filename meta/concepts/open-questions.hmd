@@ -43,12 +43,13 @@ Open questions are the unresolved design choices whose answers are not yet part 
 
 - [[meta/concepts/nucleus#Open|Nucleus]]: How the nucleus first differentiates, how its organization is described and how that description is reconstructed remain open.
 - [[meta/concepts/runtime#Open|Runtime]]: The operational interface, the bootstrap substrate and the reconstruction of runtime behavior from genes remain open.
-- [[meta/concepts/hive-runtime#Open|Hive runtime]]: The concrete bus, clock, storage, delivery semantics and enforcement mechanisms remain open.
+- [[meta/concepts/hive-runtime#Open|Hive runtime]]: The concrete bus, clock and its protocol, storage, delivery semantics and enforcement mechanisms remain open.
+- [[meta/concepts/protocol#Open|Protocol]]: Whether an organism may propose changes to the protocol it lives under, how several protocols coexist in one biome, and how the clock enforces them remain open.
 - [[meta/concepts/generational-strange-loop#Open|Generational strange loop]]: The first differentiation, staging of mutual construction, synchronization and permanently external bootstrap responsibilities remain open.
 - [[meta/concepts/invocation#Open|Invocation]]: The value-binding format, contract checks and execution interface remain open.
 - [[meta/concepts/prompt#Open|Prompt]]: The contract fields, parameter notation and validation of supplied values remain open.
 - [[meta/concepts/autonomous-loop#Open|Autonomous loop]]: Continuation triggers, scheduling, stopping conditions and the minimum evidence of autonomous operation remain open.
-- [[meta/concepts/genesis#Open|Genesis]]: The sufficient initial contracts, actual continuation mechanism and first differentiation into nucleus and runtime remain open.
+- [[meta/concepts/genesis#Open|Genesis]]: The sufficient initial contracts and the actual continuation mechanism remain open.
 - [[meta/concepts/leap#Open|Leap]]: The validation standard, preservation of an autonomous loop and the relationship to generation boundaries and independent identity remain open.
 - [[meta/concepts/evaluation#Open|Evaluation]]: Success criteria, fair comparisons, resistance to evaluation drift and evidence sufficient to claim hereditary improvement remain open.
 

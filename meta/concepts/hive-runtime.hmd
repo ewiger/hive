@@ -12,7 +12,7 @@ The hive runtime is the biome-owned infrastructure for communication, waking act
 | Component | Responsibility |
 | --- | --- |
 | Bus | Everyone writes in their own file and reads what is addressed to them |
-| Clock | Wake whoever has something waiting |
+| Clock | Wake whoever has something waiting, following the [[meta/concepts/protocol|protocol]] |
 | Store | Retain cards and their history |
 | Protection | Prevent rewriting of sealed history |
 
@@ -26,4 +26,4 @@ Shared infrastructure preserves [[meta/concepts/write-authority|local write auth
 
 ## Open
 
-The concrete bus, clock, storage, delivery semantics and enforcement mechanisms remain open.
+The concrete bus, clock and its protocol, storage, delivery semantics and enforcement mechanisms remain open.

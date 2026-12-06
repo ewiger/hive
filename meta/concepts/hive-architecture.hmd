@@ -63,6 +63,7 @@ A genome is a HyperMarkdown card that brings distinct abstract genes together by
 - [[meta/concepts/nucleus|Nucleus]]
 - [[meta/concepts/runtime|Runtime]]
 - [[meta/concepts/hive-runtime|Hive runtime]]
+- [[meta/concepts/protocol|Protocol]]
 - [[meta/concepts/generational-strange-loop|Generational strange loop]]
 - [[meta/concepts/invocation|Invocation]]
 - [[meta/concepts/prompt|Prompt]]

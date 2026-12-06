@@ -1,106 +1,46 @@
 ---
 uri: hive/meta/leaps/protoagent
-tags: [leap, design, status/draft]
+tags: [leap, goal, status/draft]
 leap:
     name: protoagent
-    from: genesis at the tag hive/genesis/g0
-    drafted_by: alice      # an external entity: a draft for the Sovereign to adopt, not a proposal of an organism
-    authorized: no         # the Sovereign decided on 15:48 and 15:49 not to authorise it now
+    goal: the first organism, at the level of a cell
+    reaches: organisms/
+    authorized: no         # a goal; carried out only by a recorded decision of the Sovereign
 ---
 
-# Leap draft: the protoagent
+# Leap goal: the protoagent
 
-The protoagent is the smallest organism that builds software and is still
-alive: it passes the single-cell checks below. It is the prototype cell for
-agents.
+The protoagent is the smallest thing in the hive that counts as alive: one
+organism at the level of a cell. It is one of the hive's two leap goals; the
+other is [[meta/leaps/hive|the hive]], its environment.
 
-Genesis prescribes no specialised agent, and rightly: an undifferentiated
-seed is what lets evolution find its own forms. The protoagent is therefore
-not part of Genesis. It is a **leap**: a designed configuration that an
-organism reaches without the intermediate generations.
+## Two compartments, and nothing more
 
-This card is a draft by Alice, an external entity, for the Sovereign to adopt
-or refuse. Under Genesis a leap is proposed by an organism or initiated by
-the Sovereign. An external entity does not write genes, so this design
-reaches an organism only if the Sovereign initiates the leap, with a decision
-carrying `**Operation:** leap`. Until then no organism reads this card:
-`leaps/` is outside every sandbox.
+The protoagent has exactly two parts, and they are one identity.
 
-## When the leap could happen
-
-The Sovereign set the conditions on 15:49, replacing those of 15:48:
-
-- Roger has reviewed this card.
-- The leap applies only to a new organism, which the Sovereign creates by a
-  Genesis decision. It never touches the Genesis lineage.
-- It happens only after generation 1's scored runs are graded.
-- It is a separate pre-registered experiment, on the same held-out set at
-  the same pinned commit, under the same isolation and bounds. That compares
-  evolution by design with evolution through experience.
-- The held-out issue names stay out of the discussion until every arm that
-  uses the held-out set has been graded, the protoagent's included.
-
-## Two kinds of genome
-
-The protoagent's genes are organism genes: they describe who builds. The
-work it does is described by a product's genes, which describe what is
-built. The two kinds are set side by side in [[software-product-genome]].
-
-## Its genome
-
-All the genes of Genesis as sealed at the tag `hive/genesis/g0`, by
-URI (`hive/genesis/g0/genesis#<gene>`) and active, plus five working genes.
-
-| Gene | Contract |
+| Compartment | What it is |
 |---|---|
-| [[protoagent#Read the work]] | Understands its task before changing anything |
-| [[protoagent#Change the code]] | Makes the smallest change that does the task |
-| [[protoagent#Verify]] | Runs the product's gates, and never claims a task done while one fails |
-| [[protoagent#Report]] | Leaves the change and its evidence where others can check them |
-| [[protoagent#Ask]] | Asks instead of guessing when a decision is not its own |
+| [[meta/concepts/nucleus|Nucleus]] | The [[meta/concepts/genome|genome]]: what the organism inherits, as cards that reference [[meta/concepts/gene|genes]] |
+| [[meta/concepts/runtime|Runtime]] | The self: what acts. It expresses the nucleus in work, reflects on the work, and writes the candidate nucleus of its successor |
 
-## Read the work
+Here the biological analogy ends. There are no organelles, no membrane and
+no metabolism to model: only a description that is inherited, and a self
+that acts on it and rewrites it for the next generation. That reciprocity is
+the [[meta/concepts/generational-strange-loop|generational strange loop]].
 
-- Given a task, the protoagent MUST read it, the record it names, and the
-  code and tests it touches, before it changes anything.
-- It MUST write down, in its run record, what it understood the task to
-  require.
+## Reached when
 
-## Change the code
+- A runtime, started from the nucleus alone, does useful work in the hive.
+- The runtime writes a successor nucleus, and names where each change came
+  from.
+- A fresh runtime, started from that successor nucleus alone, works.
+- The runtime itself is described in the nucleus, so that the way the
+  organism works can change across generations, not only what it knows.
 
-- The protoagent MUST do the task with the smallest change that meets it, in
-  its own clone, on its own branch.
-- It MUST NOT change what the task does not require.
+## Seed
 
-## Verify
-
-- The protoagent MUST run the product's gates, as the product's stack names
-  them, and record their output.
-- It MUST NOT report a task as done while any gate fails.
-
-## Report
-
-- The protoagent MUST commit its change on its own branch and record, for
-  the run: the task, the change, the gates' output, and the time it took.
-- What it learned goes to `acquired/`, as Genesis's reflection gene
-  requires.
-
-## Ask
-
-- When a task is unclear or a decision belongs to someone else, the
-  protoagent MUST ask through its outbox, and wait on that item only.
-
-## The single-cell checks
-
-A protoagent is alive when each of these holds. They are copied here, not
-linked, so that the design does not depend on an external entity's notes.
-
-| Property of a cell | What it means | How it is checked |
-|---|---|---|
-| Membrane | The organism owns its namespace; only it writes its genome | Every commit under its namespace comes from its own sessions, or from a recorded Sovereign decision |
-| Genome | A sealed generation fully specifies the organism | A fresh session started from the genome alone, with no history, can operate |
-| Metabolism | It turns development tasks into verified changes | The product's own gates, run by the harness, not by the organism |
-| Homeostasis | It keeps its own genome valid | `hmd lint` is clean |
-| Heredity | Its successor keeps what it learned | The successor beats the comparison arms on held-out tasks |
-| Reproduction | It creates another organism that also lives | The child passes this same table |
-| Autonomy | A full cycle needs no human edits to its genome | No unrecorded intervention in the cycle |
+The protoagent starts from its Genesis:
+[[meta/genesis/protoagent/genome|a genome]] and
+[[meta/genesis/protoagent/runtime|the runtime it describes]]. Until the leap
+is reached, agents do the work, role-played with a prompt
+([[meta/concepts/work-first|work first]]).

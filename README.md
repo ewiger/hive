@@ -11,7 +11,7 @@
 [![LEN](https://img.shields.io/badge/reasoning-LEN-b9ff2c)](https://len-lang.org/)
 [![Status](https://img.shields.io/badge/status-experimental-ff6a3d)](meta/experiments/)
 
-[Architecture](meta/concepts/hive-architecture.hmd) · [Genesis](meta/genesis/index.hmd) · [Concepts](meta/concepts/) · [Experiments](meta/experiments/)
+[Architecture](meta/concepts/hive-architecture.hmd) · [Roadmap](meta/roadmap.hmd) · [Genesis](meta/genesis/index.hmd) · [Concepts](meta/concepts/) · [Experiments](meta/experiments/)
 
 </div>
 

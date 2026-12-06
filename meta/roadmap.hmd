@@ -1,0 +1,81 @@
+---
+uri: hive/meta/roadmap
+tags: [roadmap, status/draft]
+---
+
+# Roadmap
+
+The way from where the hive stands to its two [[meta/concepts/leap|leap]] goals: [[meta/leaps/hive|the hive]], a biome with its own runtime, and [[meta/leaps/protoagent|the protoagent]], the first organism to live in it. The goals say where the hive is going. This card says in what order, and what each step is done by.
+
+It follows [[meta/concepts/work-first|work first]]: each step makes something work, and nothing is measured, sealed or isolated before the work it concerns has been done.
+
+## Where the hive stands
+
+As of 2026-12-06. What can change is not copied here: the genes the hive selects, and which of them are implemented, are computed in [[meta/genesis/hive/runtime|the hive's runtime]].
+
+- **The form is settled.** Whatever lives in the hive is a [[meta/concepts/genome|genome]] and a [[meta/concepts/runtime|runtime]]: the hive, each agent and each gene. [[genes/hive/integrity/consistency/formula/genome|The Formula gene]] states it and checks it.
+- **The hive's runtime exists and has carried no work.** The bus has a file for each agent and no entry. The clock has its query and its prompt, and nothing runs it. The trace is in use by the sessions at the meta level.
+- **Three agents are defined and none has been woken:** Alice the orchestrator, Bob the builder, Carol the reviewer.
+- **The checks pass.** `hmd lint` is clean, and every card lies in a level, is a card and has its path as its address.
+- **LEN is used once,** for the Formula gene's ontology. The other genomes are in words, some with mathematics.
+- **There is no organism.** `organisms/` is empty, and the protoagent's seed still mixes genome and runtime.
+- **The first attempt is over.** It is kept in the tags `hive/genesis/g0`, `hive/ada/g0` and `hive/ada/g1`. The hive's present generation is not sealed.
+
+## Steps
+
+Each step names what it is done by. A step is not started to satisfy a later one.
+
+### 1. One task travels the whole bus
+
+A person writes a task for a software product on the bus and runs the clock's tick by hand. Alice gives the task to Bob, Bob builds it, Carol reviews it.
+
+Done when one task on [[biomes/hive/environment/external/software-products/tab/index|Tab]] is closed and accepted on the bus, with the product's own checks passing. This is the first verification of the bus, the clock, the trace and the three roles together, and it fills their Reflection sections with what was found.
+
+### 2. The clock runs without a person
+
+The tick is started on a schedule, and the [[meta/concepts/protocol|protocol]] becomes a card that states the minutes of a session.
+
+Done when an agent with an entry waiting is woken and no person started it. With steps 1 and 2 the first two conditions of [[meta/leaps/hive#Reached when|the hive's leap]] hold.
+
+### 3. Every selected gene is implemented or let go
+
+The hive waits on the Sovereign, Work first and Protection genes. Each is implemented, or the genome stops selecting it. The mark `implemented` is set by a gene's Verification section and no longer by hand.
+
+Done when the hive waits on nothing, by LEN's own answer.
+
+### 4. The genomes become true contracts
+
+Each genome that can be made precise gets its ontology in LEN, beside its words and its mathematics. LEN's records are given a place in the hive, so that goals can be resolved and their results kept.
+
+Done when a goal about the hive is resolved by LEN and its record is a card or lies where the hive admits it.
+
+### 5. The hive's generation is sealed
+
+The Sovereign seals the hive's genesis generation with a tag. Protection, from step 3, keeps it.
+
+Done when the tag exists. With it the third condition of the hive's leap holds, and the leap can be put to the Sovereign.
+
+### 6. The protoagent's seed is divided
+
+The seed's genes become gene directories, each a genome and a runtime. Its genome keeps only the selection and the words; its runtime keeps what runs. The word nucleus is either the genome or dropped.
+
+Done when the Formula gene's queries list no card of the seed.
+
+### 7. The first organism
+
+An agent that has done real work writes its successor: a genome and a runtime. A fresh runtime, started from that successor alone, does work in turn.
+
+Done when [[meta/leaps/protoagent#Reached when|the protoagent's leap]] conditions hold. Carrying out the leap is the Sovereign's decision.
+
+### Beyond
+
+Reproduction, horizontal exchange between organisms, and the genome of a software product come after the first organism. They are concepts today and no step yet.
+
+## The Sovereign's decisions on the way
+
+- Which task is the first, in step 1.
+- Whether a generation is one finished task.
+- Where LEN's records may live, in step 4.
+- Sealing the hive's generation, in step 5.
+- What the nucleus is, in step 6.
+- The genesis of the first organism's lineage, in step 7.

@@ -28,6 +28,6 @@ The repository has [[meta/concepts/levels|four levels]].
 | `biomes/<name>/environment/external/<category>/<name>/` | Forces from outside the biome. The first category is `software-products/`, with `tab/` |
 | `organisms/` | Organisms the hive itself produces. Empty: the hive has produced none yet |
 | `genes/` | Genes by category and function, referenced by genome cards |
-| `meta/` | Everything about the hive rather than in it: `goat/`, `genesis/`, `experiments/`, `leaps/`, `concepts/` and `report/` |
+| `meta/` | Everything about the hive rather than in it: `goat/`, `genesis/`, `experiments/`, `leaps/`, `concepts/`, `report/` and the roadmap |
 
 Every card's `uri` is `hive/` plus its path without the extension.

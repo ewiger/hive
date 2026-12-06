@@ -13,11 +13,11 @@ Can experience become heritable knowledge, so that a new realization recovers or
 
 ## Repository
 
-There are exactly three levels: `biomes/<name>/` holds each biome, `organisms/` holds what the hive produces and is empty for now, and `meta/` holds everything about the hive. The hive is a biome, not an organism, and depends on no external product for its definition or runtime.
+There are exactly four levels: `biomes/<name>/` holds each biome, `organisms/` holds what the hive produces and is empty for now, `genes/` holds the genes that genome cards reference, and `meta/` holds everything about the hive. The hive is a biome, not an organism, and depends on no external product for its definition or runtime.
 
 ## Genetic model
 
-A genome is a HyperMarkdown card that brings distinct abstract genes together by reference. Genes use `genes/<category>/<function>/geneXYZ/` within their owner's namespace, with descriptions stored as `.hmd` cards. The [[meta/concepts/gene#Layout|layout]] organizes the material; composition and runtime expression remain an open genetic process.
+A genome is a HyperMarkdown card that brings distinct abstract genes together by reference. Genes use `genes/<category>/<function>/geneXYZ/` from the repository root, with descriptions stored as `.hmd` cards. The [[meta/concepts/gene#Layout|layout]] organizes the material; composition and runtime expression remain an open genetic process.
 
 ## Concepts
 

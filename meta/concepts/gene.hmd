@@ -15,7 +15,7 @@ Genes should be understandable separately. Their expressions can still depend on
 
 ## Layout
 
-Genes are organized as `genes/<category>/<function>/geneXYZ/` within their owner's namespace.
+Genes in the hive are organized as `genes/<category>/<function>/geneXYZ/` from the repository root.
 
 - `<category>` groups related kinds of capability.
 - `<function>` names the purpose served within that category.
@@ -23,7 +23,7 @@ Genes are organized as `genes/<category>/<function>/geneXYZ/` within their owner
 
 Each gene directory holds its description as `.hmd` cards. The [[meta/concepts/genome|genome card]] composes genes by linking to their cards. Categories and functions organize the material without prescribing a fixed taxonomy or a runtime workflow.
 
-This is a relative layout, not another [[meta/concepts/levels|repository level]]. Actor genes and product genes remain in their respective owners' records under the [[meta/concepts/knowledge-boundary|knowledge boundary]].
+The `genes/` directory is its own [[meta/concepts/levels|repository level]], alongside `biomes/`, `organisms/` and `meta/`. Genome cards select genes by reference; storing a gene here does not automatically include it in any genome or grant another actor write authority. Product-specific features remain in the product's own records under the [[meta/concepts/knowledge-boundary|knowledge boundary]].
 
 ## Expression
 

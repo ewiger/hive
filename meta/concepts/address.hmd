@@ -11,7 +11,7 @@ An address is the identity used to refer to a card independently of the knowledg
 
 A concept card records `hive/meta/concepts/<slug>` in its front matter. Wikilinks use the card path, as in [[meta/concepts/gene#Validation|gene validation]], with an optional heading and display text.
 
-Gene cards use the [[meta/concepts/gene#Layout|gene layout]] within their owner's namespace. For cards in the hive, `uri` is `hive/` plus the full repository-relative card path without its extension; the category and function do not replace the owner's namespace.
+Gene cards use the [[meta/concepts/gene#Layout|gene layout]] under the repository's `genes/` directory. For cards in the hive, `uri` is `hive/` plus the full repository-relative card path without its extension, so gene-card addresses begin with `hive/genes/`.
 
 ## Persistence
 

@@ -11,7 +11,7 @@ The nucleus is the intended compartment of an organism that holds and organizes 
 
 The nucleus contains the organism's [[meta/concepts/genome|genome]] and the relations needed to interpret what it inherits. It is not a separate organism.
 
-Its own organization, as well as the organism's [[meta/concepts/runtime|runtime]], is intended to have a hereditary description. This does not require a particular directory tree or a separate card for every gene.
+Its own organization, as well as the organism's [[meta/concepts/runtime|runtime]], is intended to have a hereditary description. Genes follow the [[meta/concepts/gene#Layout|gene layout]]; the nucleus's wider organization remains open.
 
 ## Construction
 

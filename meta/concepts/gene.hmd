@@ -13,6 +13,18 @@ The intended boundary of a gene is an independently expressible contract: what i
 
 Genes should be understandable separately. Their expressions can still depend on, reinforce or conflict with one another; conceptual separation does not imply mathematical independence.
 
+## Layout
+
+Genes are organized as `genes/<category>/<function>/geneXYZ/` within their owner's namespace.
+
+- `<category>` groups related kinds of capability.
+- `<function>` names the purpose served within that category.
+- `geneXYZ` stands for the individual gene's directory name, not a prescribed numbering scheme.
+
+Each gene directory holds its description as `.hmd` cards. The [[meta/concepts/genome|genome card]] composes genes by linking to their cards. Categories and functions organize the material without prescribing a fixed taxonomy or a runtime workflow.
+
+This is a relative layout, not another [[meta/concepts/levels|repository level]]. Actor genes and product genes remain in their respective owners' records under the [[meta/concepts/knowledge-boundary|knowledge boundary]].
+
 ## Expression
 
 Identity, representation, selection and realized behavior are different concerns. Selecting a feature does not implement it. An actor's gene must pass the [[meta/concepts/knowledge-boundary#Gene test|gene test]]; a product feature belongs to its product.
@@ -23,4 +35,4 @@ Evidence must establish that a realization satisfies the contract. Separate vali
 
 ## Open
 
-Individual genes are not yet operationally defined. Their granularity, storage, composition rules and validation of equivalent or refined contracts remain open.
+The category vocabulary, function boundaries, gene naming, cards within each gene directory, composition rules and validation of equivalent or refined contracts remain open. The directory layout does not define the genetic process.

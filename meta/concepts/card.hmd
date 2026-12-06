@@ -15,4 +15,4 @@ Each concept card has `uri: hive/meta/concepts/<slug>` and `tags: [concept]`. Th
 
 ## Granularity
 
-A card can describe several abstract features. A [[meta/concepts/gene|gene]] is a conceptual unit, not automatically a file, heading or separately stored card.
+A genome card brings together several abstract features through references. A [[meta/concepts/gene|gene]] has its own directory in the [[meta/concepts/gene#Layout|gene layout]], with its description stored as `.hmd` cards. A directory groups cards; it is not itself a card, and one gene need not equal one file.

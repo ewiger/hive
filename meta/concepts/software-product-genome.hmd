@@ -11,7 +11,7 @@ A software product genome is a description of what is built, organized conceptua
 
 A product gene describes a distinct feature and the behavior it requires. A feature is active when it is in scope; it is expressed when implemented and validated against the product's own requirements and tests.
 
-The [[meta/concepts/genome|genome card]] can describe several abstract features before any separate gene representation or genetic process exists.
+The [[meta/concepts/genome|genome card]] brings features together through references to gene cards. The [[meta/concepts/gene#Layout|gene layout]] organizes those descriptions without defining a genetic process.
 
 ## Ownership and inheritance
 
@@ -21,4 +21,4 @@ Product features never become the builder's genes merely because it implemented 
 
 ## Open
 
-Feature decomposition, separate gene representation and inheritance mechanics remain open.
+Feature decomposition, the cards within each feature's gene directory and inheritance mechanics remain open.

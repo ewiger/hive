@@ -11,6 +11,8 @@ A genome is a HyperMarkdown card describing an actor's way of working or, separa
 
 The intended mental model breaks a genome into several [[meta/concepts/gene|genes]]: abstract features that can be understood and expressed separately. The genome collects the selected features and their relationships; the runtime realizes them.
 
+The genome remains a card and references gene cards in the [[meta/concepts/gene#Layout|gene directory layout]]. A gene's presence in that tree does not itself mean a genome selects or expresses it.
+
 Individual genes and the genetic process are not yet defined as operational machinery. A genome card does not by itself provide gene extraction, activation, inheritance or execution.
 
 ## Reconstruction and ownership
@@ -21,4 +23,4 @@ The [[meta/concepts/knowledge-boundary|actor and product genomes]] remain separa
 
 ## Open
 
-Gene representation, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
+The genome's gene-reference format, composition, activation, revision and the process connecting a genome card to runtime expression remain open.

@@ -19,13 +19,13 @@ Open questions are the unresolved design choices whose answers are not yet part 
 - [[meta/concepts/agent#Open|Agent]]: The transition is subject to the open [[meta/concepts/organism#Open|organism criteria]].
 - [[meta/concepts/population#Open|Population]]: Population governance and the representation of lineage relationships remain open.
 - [[meta/concepts/software-product#Open|Software product]]: How actors discover the relevant product records without copying them remains open.
-- [[meta/concepts/software-product-genome#Open|Software product genome]]: Feature decomposition, separate gene representation and inheritance mechanics remain open.
+- [[meta/concepts/software-product-genome#Open|Software product genome]]: Feature decomposition, the cards within each feature's gene directory and inheritance mechanics remain open.
 
 ## Heredity
 
 - [[meta/concepts/address#Open|Address]]: Address derivation, revision selection, relocation, archival resolution and integrity mechanisms remain open.
-- [[meta/concepts/genome#Open|Genome]]: Gene representation, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
-- [[meta/concepts/gene#Open|Gene]]: Individual genes are not yet operationally defined. Their granularity, storage, composition rules and validation of equivalent or refined contracts remain open.
+- [[meta/concepts/genome#Open|Genome]]: The genome's gene-reference format, composition, activation, revision and the process connecting a genome card to runtime expression remain open.
+- [[meta/concepts/gene#Open|Gene]]: The category vocabulary, function boundaries, gene naming, cards within each gene directory, composition rules and validation of equivalent or refined contracts remain open. The directory layout does not define the genetic process.
 - [[meta/concepts/expression#Open|Expression]]: How a genome card's abstract features are selected, composed and realized remains open.
 - [[meta/concepts/mutation#Open|Mutation]]: The distinction between an ordinary edit and a new semantic identity, and the mechanics of activation and structural change, remain open.
 - [[meta/concepts/reflection#Open|Reflection]]: What evidence is sufficient to promote a reflected claim into candidate hereditary material remains open.

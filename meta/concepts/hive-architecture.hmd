@@ -17,7 +17,7 @@ There are exactly three levels: `biomes/<name>/` holds each biome, `organisms/` 
 
 ## Genetic model
 
-A genome is currently a HyperMarkdown card. Distinct abstract genes, their composition into a genome and their expression in runtime are the intended mental model; the genetic process and individual gene representation remain open.
+A genome is a HyperMarkdown card that brings distinct abstract genes together by reference. Genes use `genes/<category>/<function>/geneXYZ/` within their owner's namespace, with descriptions stored as `.hmd` cards. The [[meta/concepts/gene#Layout|layout]] organizes the material; composition and runtime expression remain an open genetic process.
 
 ## Concepts
 

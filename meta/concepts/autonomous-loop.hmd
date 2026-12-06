@@ -1,0 +1,22 @@
+---
+uri: hive/meta/concepts/autonomous-loop
+tags: [concept]
+---
+
+# Autonomous loop
+
+An autonomous loop is the capacity to observe results and initiate further action without requiring a new external instruction for every step.
+
+## Scope
+
+It can support useful work, reflection and construction of candidate hereditary material. These are capabilities, not compulsory stages in a fixed flowchart.
+
+An initial script can bootstrap continuation without defining the eventual architecture. A stored plan claiming to continue is not evidence that continuation happens.
+
+## Limits
+
+The loop respects the [[meta/concepts/time-budget|time budget]], [[meta/concepts/write-authority|write authority]] and sovereign decisions. It is not genetic search over activation vectors and requires no universal fitness function.
+
+## Open
+
+Continuation triggers, scheduling, stopping conditions and the minimum evidence of autonomous operation remain open.

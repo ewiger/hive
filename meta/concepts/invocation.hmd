@@ -1,0 +1,24 @@
+---
+uri: hive/meta/concepts/invocation
+tags: [concept]
+---
+
+# Invocation
+
+Invocation is the act of requesting action from an actor using a prompt and the values supplied for that execution.
+
+## Execution
+
+Stored knowledge does not act by itself. The runtime reads a [[meta/concepts/prompt|prompt card]], invokes only its body and supplies values at invocation time.
+
+Front matter holds the address and contract; it is not part of the invoked body. Filling in values never edits the stored text.
+
+## Continuation
+
+A single invocation can produce work. An [[meta/concepts/autonomous-loop|autonomous loop]] can observe results and invoke again within its authority and time budget.
+
+Invoking a genome card does not by itself demonstrate gene expression or inheritance.
+
+## Open
+
+The value-binding format, contract checks and execution interface remain open.

@@ -58,10 +58,24 @@ A genome is currently a HyperMarkdown card. Distinct abstract genes, their compo
 - [[meta/concepts/write-authority|Write authority]]
 - [[meta/concepts/evolutionary-compactification|Evolutionary compactification]]
 
+### Operation
+
+- [[meta/concepts/nucleus|Nucleus]]
+- [[meta/concepts/runtime|Runtime]]
+- [[meta/concepts/hive-runtime|Hive runtime]]
+- [[meta/concepts/generational-strange-loop|Generational strange loop]]
+- [[meta/concepts/invocation|Invocation]]
+- [[meta/concepts/prompt|Prompt]]
+- [[meta/concepts/autonomous-loop|Autonomous loop]]
+- [[meta/concepts/genesis|Genesis]]
+- [[meta/concepts/leap|Leap]]
+- [[meta/concepts/evaluation|Evaluation]]
+
 ### Principles
 
 - [[meta/concepts/knowledge-boundary|Knowledge boundary]]
 - [[meta/concepts/roles-not-instances|Roles not instances]]
+- [[meta/concepts/analogies|Analogies]]
 - [[meta/concepts/work-first|Work first]]
 - [[meta/concepts/time-budget|Time budget]]
 

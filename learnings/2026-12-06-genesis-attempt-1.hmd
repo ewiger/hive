@@ -57,53 +57,58 @@ work around in the next attempt.
    part in it. An organism that cannot hear or speak on the hive's bus is
    not living in the hive.
 
+7. **Homeostasis was never checked.** Two of ada's own lesson cards in
+   generation 1 have invalid front matter, which `hmd lint` rejects. Nothing
+   in her runtime made her lint what she wrote, and the harness sealed the
+   generation anyway. A generation should be sealed only if it is valid.
+
 ## The process
 
-7. **Life first, rigour later.** We designed a rigorous experiment before
+8. **Life first, rigour later.** We designed a rigorous experiment before
    anything was alive. The first thing to build is a living organism doing
    useful work; isolation and evaluation can follow once there is something
    to measure.
-8. **Decisions churned.** The tag was renamed four times, and the budget
+9. **Decisions churned.** The tag was renamed four times, and the budget
    went from dollars to effort to time. Decisions arrived in the chat, on
    Yy's line, on God's line and in reviews, and they contradicted each
    other. One decision-maker per question, and fewer questions, would have
    saved hours.
-9. **Relaying added distortion.** Twice Alice relayed decisions with her own
+10. **Relaying added distortion.** Twice Alice relayed decisions with her own
    additions mixed in (held-out issues as product genes; the `organisms/`
    prefix). A relay must carry only what was said.
-10. **Review loops without a stopping rule.** Each review found new must-fix
+11. **Review loops without a stopping rule.** Each review found new must-fix
     points, because each fix enlarged the design. Reviews need a fixed scope
     and an end.
-11. **The orchestrator waited instead of building.** Alice asked for
+12. **The orchestrator waited instead of building.** Alice asked for
     permission at steps that needed none, and the runtime, the one blocking
     piece, was built last.
 
 ## The runtime and the infrastructure
 
-12. **Invented constraints cost real time.** A dollar budget (the runs use a
+13. **Invented constraints cost real time.** A dollar budget (the runs use a
     Pro subscription), a login token (the keychain login works), and a
     copied build cache (worktrees are enough) were all unnecessary.
-13. **The sandbox blocked the work.** It kept the organism away from what it
+14. **The sandbox blocked the work.** It kept the organism away from what it
     needed to verify its work, `cargo`, and from a writable temporary folder.
     Isolation that prevents the work defeats the point of the organism.
-14. **Clones and caches were the wrong tools.** A git worktree of Tab on the
+15. **Clones and caches were the wrong tools.** A git worktree of Tab on the
     organism's branch is simpler and shares the build.
-15. **The successor's genome was read-only.** The genome was given
+16. **The successor's genome was read-only.** The genome was given
     read-only, and the copy the organism made for its successor kept that,
     so it could not edit it. The harness must give the successor writable.
-16. **A test ran as a real generation.** A test block sealed generation 0
+17. **A test ran as a real generation.** A test block sealed generation 0
     with a throwaway task, and had to be undone by hand. Tests need their own
     namespace.
 
 ## What worked
 
-17. **The loop is real.** Ada read her genome, did actual work, recorded
+18. **The loop is real.** Ada read her genome, did actual work, recorded
     lessons with their sources, and wrote successors that named where each
     change came from.
-18. **Lessons were good.** Ada's acquired cards were specific, sourced and
+19. **Lessons were good.** Ada's acquired cards were specific, sourced and
     useful: the existing workflow nearly overwritten, heredocs failing,
     where the issue stands.
-19. **Product genomes, URIs and sealing by tag hold up** as ideas, and are
+20. **Product genomes, URIs and sealing by tag hold up** as ideas, and are
     worth keeping.
 
 ## Open for the next attempt

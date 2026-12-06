@@ -192,12 +192,21 @@ hive/<path>#<heading>                          a gene or section in it
 hive/genesis/g0                                the seed's sealed generation (a tag)
 hive/organisms/<name>/g<N>                     an organism's sealed generation (a tag)
 hive/organisms/<name>/g<N>/genome              that generation's genome card
+hive/organisms/<name>/g<N>-genome              its genome fixed before sealing (a tag)
 ```
 
-- A sealed generation's tag is the prefix of every card URI in it, so the
-  tag and its cards name the same thing.
-- A gene listed as inherited MUST be given by its URI, so that every
-  successor names exactly the version it inherits.
+- A sealed generation's tag names a commit, and the cards under that
+  generation's folder are read from it: the tag is the prefix of their URIs.
+  Only those cards are versioned by a tag. A card outside a generation's
+  folder, such as a concept card, has a URI but no sealed version.
+- `hive/organisms/<name>/g<N>-genome` is a tag that fixes generation N's
+  genome before the generation itself is sealed, so that its scored runs
+  load it by URI from that tag while the generation goes on.
+- The hive's own card, `hive/index.hmd`, has the URI `hive/hive/index`: the
+  first `hive/` is the scheme, the second its folder.
+- A gene listed as inherited MUST be given by its URI, read from a sealed
+  tag, so that every successor names exactly the version it inherits. A gene
+  can be inherited only from a card under a sealed generation's folder.
 - A URI, once its generation is sealed, MUST NOT be moved or reused. Change
   is copy-on-write: a changed card is a new card, in a new generation, with
   a new URI.
@@ -224,10 +233,16 @@ whatever the account it runs as can read.
 | Model | `claude-opus-5-5`, in headless Claude Code |
 | Wall-clock time per session | 60 minutes |
 | Sessions in generation 0 | 3 |
+| Sessions in the evaluation | 15: 3 arms × 5 runs |
+| Sessions in all | 18 |
+| Pacing | One session at a time. When Yy's Pro allowance runs out, the harness waits for the next usage window and resumes |
 | Starting state of Tab | the pinned commit `3fd7cf9` on `feat/hive`, for every run of every arm |
 
 Time is the only budget, by Yy's decision on the human line: there are no
-money bounds. A run that reaches a bound ends, and counts as it stands.
+money bounds. Every arm gets the same time limit. A session that reaches its
+own time limit ends, and counts as it stands. A session cut off by Yy's
+usage allowance, not by its own time limit, is void: it is recorded, not
+scored, and run again from the same start.
 
 ### Before the first session
 

@@ -6,6 +6,7 @@
 ;; Cargo download cache. Parameters:
 ;;   WS    the session's workspace, absolute
 ;;   HOME  the real home folder, absolute
+;;   CACHE the hive's build cache, shared by blocks, absolute
 ;;
 ;; Later rules take precedence over earlier ones.
 
@@ -24,6 +25,7 @@
   (literal "/Users")
   (literal (param "HOME"))
   (subpath (param "WS"))
+  (subpath (param "CACHE"))
   (subpath (string-append (param "HOME") "/.local/share/claude"))
   (subpath (string-append (param "HOME") "/.local/bin"))
   (subpath (string-append (param "HOME") "/.cargo"))
@@ -33,13 +35,9 @@
   ;; through the keychain service and its access rules.
   (subpath (string-append (param "HOME") "/Library/Keychains")))
 
-;; Writes: only the workspace, Cargo's download cache, and devices.
-(deny file-write*
-  (subpath "/Users")
-  (subpath "/private/tmp")
-  (subpath "/private/var/folders")
-  (subpath "/Volumes"))
+;; Writes: only the workspace, the hive's build cache, and devices.
+(deny file-write*)
 (allow file-write*
   (subpath (param "WS"))
-  (subpath (string-append (param "HOME") "/.cargo/registry"))
-  (subpath (string-append (param "HOME") "/.cargo/git")))
+  (subpath (param "CACHE"))
+  (subpath "/dev"))

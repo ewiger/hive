@@ -48,7 +48,11 @@ experiment:                # pre-registered by the Sovereign, 15:40 and 15:42; f
 # Genesis: the generation-0 genome
 
 This card is the seed. It holds the genes from which the first organisms
-develop, and the protocol for generation 0. What the organism is, and why, is
+develop, and the protocol for generation 0.
+
+The organism is born differentiated: this card is its **nucleus genome**,
+and [[genesis/g0/runtime/genome|its runtime genome]] holds the prompts by
+which it acts. What the organism is, and why, is
 written in [[proposal|the Genesis proposal]], which the first gene, the
 founding idea, holds.
 
@@ -149,6 +153,23 @@ is what is inherited, and the disagreement is worth reflecting on.
   decision.
 
 ## Generation-0 protocol
+
+### Now: role-play, and the block clock
+
+Two later decisions take precedence over the rest of this protocol for now.
+
+- **Yy, 16:50:** we role-play first. Organisms may run outside individual
+  environments, cooperate, and see the project's memory. The isolation rules
+  below wait until the hive restarts cleanly from Genesis in a later
+  generation. Value first.
+- **The Sovereign, 16:30:** the clock is a block of 10 minutes of wall-clock
+  time, setup included, with a hard stop. Every block yields a new
+  generation: the session writes its successor, and the harness seals the
+  generation under `hive/<name>/g<N>` and starts the successor in the next
+  block. A block without a successor is sealed anyway, and the successor
+  inherits unchanged. A block cut off by Yy's usage allowance is void and
+  runs again.
+
 
 This protocol holds for generation 0 only. A later generation MAY replace it
 through mutation, because Genesis leaves success criteria and the triggers of
